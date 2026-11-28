@@ -248,7 +248,9 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     <Floating.Root open={visibleOpen} onOpenChange={next => { setOpen(next); if (!next) setQuery(""); }}><div ref={rootRef} className={styles.field}>
       <label htmlFor={controlId}>{label}</label>
       <Floating.Anchor asChild><div className={[styles.control, visibleOpen ? styles.open : "", disabled ? styles.disabled : "", className ?? ""].filter(Boolean).join(" ")}>
-        <Search className={styles.searchIcon} size="var(--rams-detail-motion-button-glyph-size)" strokeWidth="var(--rams-detail-motion-button-glyph-stroke)" aria-hidden="true" />
+        <label className={styles.searchIcon} htmlFor={controlId} aria-hidden="true" onMouseDown={event => { if (inputRef.current === document.activeElement) event.preventDefault(); }}>
+          <Search size="var(--rams-detail-motion-button-glyph-size)" strokeWidth="var(--rams-detail-motion-button-glyph-stroke)" aria-hidden="true" />
+        </label>
         <OwnInput
           {...inputProps}
           ref={inputRef}

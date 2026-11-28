@@ -347,23 +347,33 @@
   line-height: var(--rams-detail-menu-leading);
 }
 .rams-command__input-wrap {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: var(--rams-detail-menu-command-item-gap);
   min-inline-size: 0;
-  padding: var(--rams-detail-menu-input-wrap-padding);
+  padding: min(var(--rams-detail-menu-input-wrap-padding), var(--rams-detail-surface-padding));
   border-block-end: var(--rams-detail-menu-control-border);
 }
 .rams-command__input-wrap > svg {
-  flex: none;
+  grid-area: 1 / 1;
+  font-size: var(--type-input-size, 1rem);
+  justify-self: start;
+  margin-inline-start: var(--rams-detail-menu-control-padding-inline);
   inline-size: var(--rams-detail-menu-item-icon-size);
   block-size: var(--rams-detail-menu-item-icon-size);
+  order: var(--rams-detail-layout-order-following);
+  pointer-events: none;
 }
 .rams-command__input-wrap .rams-command__input {
-  flex: var(--rams-detail-layout-flex-fill);
+  grid-area: 1 / 1;
   min-inline-size: 0;
   min-block-size: var(--rams-detail-menu-control-height-compact);
   padding: var(--rams-detail-menu-control-padding-block) var(--rams-detail-menu-control-padding-inline);
+  padding-inline-start: calc(
+    var(--rams-detail-menu-control-padding-inline)
+    + var(--rams-detail-menu-item-icon-size)
+    + var(--rams-detail-menu-command-item-gap)
+  );
   border: 0;
   background: transparent;
   color: inherit;
