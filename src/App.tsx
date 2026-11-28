@@ -22,7 +22,6 @@ import { Button } from "./primitives/button";
 import { Input } from "./primitives/input";
 import { NativeSelect, NativeSelectOption } from "./primitives/native-select";
 import * as Sheet from "./primitives/sheet";
-import * as Dialog from "./primitives/dialog";
 import * as Command from "./primitives/command";
 
 const loadingPreview = <p role="status">Loading preview…</p>;
@@ -444,42 +443,43 @@ export default function App() {
           </div>
         </Sheet.SheetContent>
       </Sheet.Sheet>
-      <Dialog.Dialog open={search} onOpenChange={setSearch}>
-        <Dialog.DialogContent onCloseAutoFocus={(event) => restoreOverlayFocus(event, searchReturn.current, searchPath.current)}>
-          <Dialog.DialogTitle>Search documentation</Dialog.DialogTitle>
-          <Dialog.DialogDescription>
-            Search by name or function.
-          </Dialog.DialogDescription>
-          <Command.Command label="Search documentation">
-            <Command.CommandInput
-              aria-label="Search documentation"
-              placeholder="Find a component or documentation page…"
-            />
-            <Command.CommandList>
-              <Command.CommandEmpty>No results.</Command.CommandEmpty>
-              <Command.CommandGroup heading="Documentation">
-                {documentationPages.map(page => <Command.CommandItem key={page.href} value={`${page.label} ${page.type}`} onSelect={() => { location.hash = page.href; setSearch(false); }}>
-                  <span>{page.label}</span><span className="ml-auto text-xs text-muted-foreground">{page.type}</span>
-                </Command.CommandItem>)}
-              </Command.CommandGroup>
-              <Command.CommandGroup heading="Components">
-                {componentCatalog.map((c) => (
-                  <Command.CommandItem
-                    key={c.id}
-                    value={`${c.name} ${c.group} ${c.description}`}
-                    onSelect={() => {
-                      location.hash = `/components/${c.id}`;
-                      setSearch(false);
-                    }}
-                  >
-                    {c.name}
-                  </Command.CommandItem>
-                ))}
-              </Command.CommandGroup>
-            </Command.CommandList>
-          </Command.Command>
-        </Dialog.DialogContent>
-      </Dialog.Dialog>
+      <Command.CommandDialog
+        open={search}
+        onOpenChange={setSearch}
+        title="Search documentation"
+        description="Search by name or function."
+        className="docs-search-dialog"
+        contentProps={{
+          onCloseAutoFocus: (event) => restoreOverlayFocus(event, searchReturn.current, searchPath.current),
+        }}
+      >
+        <Command.CommandInput
+          aria-label="Search documentation"
+          placeholder="Find a component or documentation page…"
+        />
+        <Command.CommandList>
+          <Command.CommandEmpty>No results.</Command.CommandEmpty>
+          <Command.CommandGroup heading="Documentation">
+            {documentationPages.map(page => <Command.CommandItem key={page.href} value={`${page.label} ${page.type}`} onSelect={() => { location.hash = page.href; setSearch(false); }}>
+              <span>{page.label}</span><span className="ml-auto text-xs text-muted-foreground">{page.type}</span>
+            </Command.CommandItem>)}
+          </Command.CommandGroup>
+          <Command.CommandGroup heading="Components">
+            {componentCatalog.map((c) => (
+              <Command.CommandItem
+                key={c.id}
+                value={`${c.name} ${c.group} ${c.description}`}
+                onSelect={() => {
+                  location.hash = `/components/${c.id}`;
+                  setSearch(false);
+                }}
+              >
+                {c.name}
+              </Command.CommandItem>
+            ))}
+          </Command.CommandGroup>
+        </Command.CommandList>
+      </Command.CommandDialog>
     </div>
   );
 }
