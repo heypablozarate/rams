@@ -18,7 +18,8 @@ export type PublicHeaderProps = {
 };
 
 /** Document-level fixed navigation. The glass layer and its parameters are shared with the shell. */
-export function PublicHeader({ currentPath, navItems, wordmark, copy, linkComponent: Link = "a" }: PublicHeaderProps) {
+export function PublicHeader({ currentPath, navItems, wordmark, copy, linkComponent }: PublicHeaderProps) {
+  const Link = linkComponent ?? "a";
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
