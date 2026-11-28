@@ -1,22 +1,18 @@
 # RAMS skills for coding agents
 
-Add the skills you want to each application that uses RAMS. They work with the component code and design rules already in the application. A site visitor can read the instructions, and installing RAMS components uses its own command.
+RAMS skills work with the component code and design rules already in your project. Install them separately from RAMS components.
 
 ## Install in your application
 
-1. Clone or update the [RAMS GitHub repository](https://github.com/heypablozarate/rams).
-2. From the checkout, copy a skill folder from `public/rams-source/skills/` to the application's `.agents/skills/` directory. Each folder contains a `SKILL.md`. Review any existing folder with the same name before replacing it.
-3. Open the application in Codex. Type the skill's name with a dollar sign and name the part of the interface you want to work on.
-
-Example from the RAMS checkout, for an application at `/path/to/app`:
+Clone or update the [RAMS GitHub repository](https://github.com/heypablozarate/rams). From its root, run this command with Node.js 22 or newer:
 
 ```sh
-mkdir -p /path/to/app/.agents/skills
-test ! -e /path/to/app/.agents/skills/rams-interface-review &&
-  cp -R public/rams-source/skills/rams-interface-review /path/to/app/.agents/skills/
+node public/rams-source/skills/install.mjs --target "/path/to/app"
 ```
 
-Then use `$rams-interface-review review the action hierarchy on my settings screen`. Codex can also select an installed skill when its description matches the task. With another coding agent, open the skill file and ask it to follow the instructions using the application's files. Browser verification requires a browser tool or a way to run the project's tests.
+The command installs all seven skills in the project's `.agents/skills/`. It keeps identical copies. If a skill was edited locally, it reports the conflicting file before copying anything. Review that file before rerunning the command. To install just one skill, you can still copy its folder by hand.
+
+Open the project in Codex and try `$rams-interface-review review the action hierarchy on my settings screen`. Codex can also select an installed skill when its description matches the task. With another coding agent, open the skill file and ask it to follow the instructions using the application's files. Browser verification requires a browser tool or a way to run the project's tests.
 
 ## Choose a skill
 

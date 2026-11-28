@@ -26,6 +26,7 @@ for (const variant of variants) {
 const sdk = json("/rams-source/rams.json");
 const expectedSkills = [
   "skills/README.md",
+  "skills/install.mjs",
   "skills/rams-interface-review/SKILL.md",
   "skills/rams-learn-criteria/SKILL.md",
   "skills/rams-motion-performance/SKILL.md",

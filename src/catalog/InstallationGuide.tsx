@@ -98,9 +98,18 @@ export default function InstallationGuide() {
         <section>
           <h2 className="docs-section-title">Add RAMS skills</h2>
           <p className="mt-3 text-muted-foreground">
-            Copy the skills you want into <code>.agents/skills/</code> in your application.
+            From the RAMS checkout, install all seven skills into <code>.agents/skills/</code> in your project.
+            The installer keeps identical copies and reports any local edits before copying.
+          </p>
+          <div className="mt-4">
+            <CodeBlock
+              label="Terminal · install RAMS skills"
+              code={'node public/rams-source/skills/install.mjs --target "/path/to/app"'}
+            />
+          </div>
+          <p className="mt-3 text-muted-foreground">
             In Codex, try <code>$rams-interface-review</code> and name the screen to review.
-            Component installation is a separate step.
+            Skills and components are installed separately.
           </p>
         </section>
         <section>

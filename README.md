@@ -22,7 +22,13 @@ The build generates the catalog documents and source listings, checks TypeScript
 
 ## Use RAMS skills
 
-[Choose and install skills](public/rams-source/skills/README.md) for interface review, prototyping, edge cases, touch and motion. Copy the selected folders into your application's `.agents/skills/` directory, then invoke them in Codex.
+Install all seven RAMS skills into your project with Node.js 22 or newer. From this checkout, run:
+
+```sh
+node public/rams-source/skills/install.mjs --target "/path/to/app"
+```
+
+Then open the project in Codex and try `$rams-interface-review`. See the [skills guide](public/rams-source/skills/README.md) for the full list and how to handle local edits.
 
 ## Use a component
 

@@ -1,0 +1,74 @@
+import { createHash } from "node:crypto";
+import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+const usage = "Usage: node public/rams-source/skills/install.mjs --target <project-directory>";
+const source = fileURLToPath(new URL("../", import.meta.url));
+const skillPath = /^skills\/(rams-[a-z0-9-]+)\/SKILL\.md$/;
+
+function checkDirectory(path) {
+  const entry = lstatSync(path, { throwIfNoEntry: false });
+  if (entry && !entry.isDirectory()) throw new Error(`Expected a directory without a symbolic link: ${path}`);
+}
+
+function existingSkill(path, bytes) {
+  const entry = lstatSync(path, { throwIfNoEntry: false });
+  if (!entry) return false;
+  if (!entry.isFile() || !readFileSync(path).equals(bytes)) {
+    throw new Error(`Existing skill differs or is not a regular file: ${path}. Review it before rerunning the installer.`);
+  }
+  return true;
+}
+
+function install(target) {
+  const project = realpathSync(resolve(target));
+  if (!lstatSync(project).isDirectory()) throw new Error(`Target must be a project directory: ${project}`);
+  const agents = join(project, ".agents");
+  const destination = join(agents, "skills");
+  checkDirectory(agents);
+  checkDirectory(destination);
+
+  const manifest = JSON.parse(readFileSync(join(source, "rams.json"), "utf8"));
+  if (manifest.format !== "rams-source-manifest" || manifest.schemaVersion !== 1) {
+    throw new Error("Unsupported RAMS source manifest.");
+  }
+  const plan = [];
+  for (const [path, entry] of Object.entries(manifest.files)) {
+    const match = path.match(skillPath);
+    if (!match) continue;
+    const bytes = readFileSync(join(source, path));
+    if (bytes.length !== entry.bytes || createHash("sha256").update(bytes).digest("hex") !== entry.sha256) {
+      throw new Error(`Source hash mismatch: ${path}`);
+    }
+    const folder = join(destination, match[1]);
+    checkDirectory(folder);
+    const output = join(folder, "SKILL.md");
+    plan.push({ folder, output, bytes, keep: existingSkill(output, bytes) });
+  }
+  if (!plan.length) throw new Error("No RAMS skills in the source manifest.");
+
+  let installed = 0;
+  for (const { folder, output, bytes, keep } of plan) {
+    if (keep) continue;
+    mkdirSync(folder, { recursive: true });
+    try {
+      writeFileSync(output, bytes, { flag: "wx" });
+      installed += 1;
+    } catch (error) {
+      if (error.code !== "EEXIST" || !existingSkill(output, bytes)) throw error;
+    }
+  }
+  console.log(`RAMS skills: ${installed} installed, ${plan.length - installed} already present in ${destination}`);
+}
+
+try {
+  const { values } = parseArgs({ options: { target: { type: "string" }, help: { type: "boolean" } } });
+  if (values.help) console.log(usage);
+  else if (!values.target) throw new Error(usage);
+  else install(values.target);
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
