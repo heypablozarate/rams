@@ -1,3 +1,4 @@
+import { catalogAsset } from "@/catalog/catalog-asset";
 import { CodeBlock } from "./CodeBlock";
 import { RamsName } from "../brand/RamsName";
 
@@ -15,7 +16,7 @@ export default function InstallationGuide() {
           <p className="mt-3 text-muted-foreground">Browse components and usage here. Clone the GitHub repository to install the components you need, with their shared styles and licensed Geist fonts.</p>
           <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <a className="docs-underlined-link" href="https://github.com/heypablozarate/rams">View source on GitHub</a>
-            <a className="docs-underlined-link text-sm" href="/rams-source/skills/README.md">Browse RAMS skills</a>
+            <a className="docs-underlined-link text-sm" href={catalogAsset("/rams-source/skills/README.md")}>Browse RAMS skills</a>
           </div>
           <div className="mt-4">
             <CodeBlock
@@ -32,9 +33,9 @@ export default function InstallationGuide() {
             manifest for Node and React requirements and component IDs.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-3 text-sm">
-            <a className="underline" href="/rams-source/rams.json">Source manifest</a>
-            <a className="underline" href="/rams-source/README.md">Source README</a>
-            <a className="underline" href="/components.json">Component catalog</a>
+            <a className="underline" href={catalogAsset("/rams-source/rams.json")}>Source manifest</a>
+            <a className="underline" href={catalogAsset("/rams-source/README.md")}>Source README</a>
+            <a className="underline" href={catalogAsset("/components.json")}>Component catalog</a>
           </div>
         </section>
         <section>
@@ -122,9 +123,9 @@ export default function InstallationGuide() {
             <CodeBlock label="Agent installation prompt" code={installationPrompt} />
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-3 text-sm">
-            <a className="underline" href="/rams-source/AGENTS.md">Agent instructions</a>
-            <a className="underline" href="/rams-source/docs/install-prompt.md">Installation prompt</a>
-            <a className="underline" href="/llms.txt">Agent reference</a>
+            <a className="underline" href={catalogAsset("/rams-source/AGENTS.md")}>Agent instructions</a>
+            <a className="underline" href={catalogAsset("/rams-source/docs/install-prompt.md")}>Installation prompt</a>
+            <a className="underline" href={catalogAsset("/llms.txt")}>Agent reference</a>
           </div>
         </section>
       </div>

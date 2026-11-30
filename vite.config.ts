@@ -2,9 +2,21 @@ import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { catalogBase, rebaseCatalogDocuments } from "./scripts/catalog-base.mts";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base: catalogBase,
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "rams-catalog-documents",
+      apply: "build",
+      writeBundle(options) {
+        if (options.dir) rebaseCatalogDocuments(options.dir);
+      },
+    },
+  ],
   resolve: {
     alias: {
       "next/link": fileURLToPath(new URL("./src/hosting/link.tsx", import.meta.url)),

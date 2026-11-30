@@ -1,3 +1,4 @@
+import { catalogAsset } from "@/catalog/catalog-asset";
 import { shapeRadii, shapeRadiiAt16, type ShapeRadiusRole } from "./shape-tokens";
 import { shapeRoleDescriptions } from "../lib/shape";
 import { Button } from "../primitives/button";
@@ -87,11 +88,11 @@ export function ShapeGuide() {
           Customize shape roles and check controls, menus, and dialogs
           at rest, while opening, and while closing.
         </p>
-        <a className="underline" href="/shape-guide.md">
+        <a className="underline" href={catalogAsset("/shape-guide.md")}>
           Customize radii
         </a>{" "}
         ·{" "}
-        <a className="underline" href="/design-system.json">
+        <a className="underline" href={catalogAsset("/design-system.json")}>
           Role reference · JSON
         </a>
       </div>

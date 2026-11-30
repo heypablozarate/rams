@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, posix } from "node:path";
+import { catalogBase } from "./catalog-base.mts";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 function asset(path) {
@@ -19,7 +20,8 @@ assert.equal(families.variantCount, variants.length);
 assert.equal(new Set(variants.map(row => row.id)).size, variants.length);
 for (const variant of variants) {
   for (const source of variant.sources) {
-    assert.equal(sha(asset(source.url)), source.sha256, source.url);
+    assert.ok(source.url.startsWith(catalogBase), source.url);
+    assert.equal(sha(asset("/" + source.url.slice(catalogBase.length))), source.sha256, source.url);
   }
 }
 

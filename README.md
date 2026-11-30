@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-The build generates the catalog documents and source listings, checks TypeScript, and writes the static site to `dist/`. It verifies the code listings, the source package manifest, and the fonts in the finished site. A static host can serve that directory at the domain root. Component pages use hash routes such as `/#/components/signature-pad`.
+The build generates the catalog documents and source listings, checks TypeScript, and writes the static site to `dist/`. It verifies the code listings, the source package manifest, and the fonts in the finished site. A static host can serve that directory at the domain root. For deployment at a mounted path, set `RAMS_CATALOG_BASE=/rams/ npm run build` and serve the index at `/rams` with files beneath `/rams/`. Component pages use hash routes such as `/rams#/components/signature-pad`.
 
 ## Use RAMS skills
 
