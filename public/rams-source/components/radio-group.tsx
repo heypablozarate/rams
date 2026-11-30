@@ -67,8 +67,8 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       name === undefined || name === "" ? `rams-radio-${id}` : name;
     const root = React.useRef<HTMLDivElement>(null);
     const composedRef = useComposedRefs(root, ref);
-    const initial = React.useRef(defaultValue);
-    const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
+    const [initialValue] = React.useState(() => defaultValue);
+    const [uncontrolled, setUncontrolled] = React.useState(initialValue);
     const controlled = value !== undefined;
     const selected = controlled ? value : uncontrolled;
     const latest = React.useRef({ controlled, selected, onValueChange });
@@ -132,7 +132,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
                 latest.current.controlled
               )
                 return;
-              setUncontrolled(initial.current);
+              setUncontrolled(initialValue);
             });
           };
           // Cleanup invalidates an already queued reset as well as the listener.
@@ -163,7 +163,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
         entry.detach();
         forms.current.delete(owner);
       };
-    }, []);
+    }, [initialValue]);
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
       onKeyDown?.(event);
@@ -216,7 +216,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
         value={{
           id,
           value: selected,
-          resetValue: controlled ? selected : initial.current,
+          resetValue: controlled ? selected : initialValue,
           name: groupName,
           form,
           required,

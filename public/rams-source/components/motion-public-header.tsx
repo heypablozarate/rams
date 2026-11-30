@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { AnchorHTMLAttributes, ComponentType, ReactNode } from "react";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { publicHeaderGeometry } from "./public-header-geometry";
 import "./public-header-header.css";
@@ -10,6 +10,7 @@ const desktopQuery = `(min-width: ${publicHeaderGeometry.desktopMinRem}rem)`;
 
 type NavItem = { href: string; label: string };
 export type PublicHeaderProps = {
+  linkComponent?: ComponentType<AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }>;
   currentPath: string;
   navItems: NavItem[];
   wordmark: ReactNode;
@@ -17,7 +18,8 @@ export type PublicHeaderProps = {
 };
 
 /** Document-level fixed navigation. The glass layer and its parameters are shared with the shell. */
-export function PublicHeader({ currentPath, navItems, wordmark, copy }: PublicHeaderProps) {
+export function PublicHeader({ currentPath, navItems, wordmark, copy, linkComponent }: PublicHeaderProps) {
+  const Link = linkComponent ?? "a";
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -71,9 +73,9 @@ export function PublicHeader({ currentPath, navItems, wordmark, copy }: PublicHe
     <header className="rams-public-header-bar">
       <GlassHeaderLayer active={scrolled && !open} hairline={scrolled && !open} />
       <div className="rams-public-header-inner">
-        <a href="/" className="site-logo-link">{wordmark}</a>
+        <Link href="/" className="site-logo-link">{wordmark}</Link>
         <nav aria-label={copy.primaryNavigationLabel} className="rams-public-header-desktop">
-          <ul>{navItems.map(item => <li key={item.href}><a href={item.href} aria-current={currentPath === item.href ? "page" : undefined} className="site-nav-link">{item.label}</a></li>)}</ul>
+          <ul>{navItems.map(item => <li key={item.href}><Link href={item.href} aria-current={currentPath === item.href ? "page" : undefined} className="site-nav-link">{item.label}</Link></li>)}</ul>
         </nav>
         <button ref={menuButtonRef} type="button" className="rams-public-header-toggle" aria-expanded={open} aria-controls={id} aria-label={open ? copy.closeNavigationLabel : copy.openNavigationLabel}
           onClick={toggle} onTouchEnd={event => { event.preventDefault(); toggle(); }}>
@@ -83,7 +85,7 @@ export function PublicHeader({ currentPath, navItems, wordmark, copy }: PublicHe
       </div>
     </header>
     <div id={id} hidden={!open} className="rams-public-header-mobile">
-      <nav aria-label={copy.mobileNavigationLabel}><ul>{navItems.map(item => <li key={item.href}><a href={item.href} onClick={() => close(true)} aria-current={currentPath === item.href ? "page" : undefined} className="mobile-nav-link">{item.label}</a></li>)}</ul></nav>
+      <nav aria-label={copy.mobileNavigationLabel}><ul>{navItems.map(item => <li key={item.href}><Link href={item.href} onClick={() => close(true)} aria-current={currentPath === item.href ? "page" : undefined} className="mobile-nav-link">{item.label}</Link></li>)}</ul></nav>
     </div>
   </div>;
 }
