@@ -32,7 +32,7 @@ Then open the project in Codex and try `$rams-interface-review`. See the [skills
 
 ## Use a component
 
-Browse the [component catalog](https://rams-design-system.heypablozarate.chatgpt.site) and install selected components from this GitHub checkout:
+Browse the [component catalog](https://lab.pablozarate.com/rams) and install selected components from this GitHub checkout:
 
 ```sh
 node public/rams-source/tools/install.mjs --target /path/to/app --items button,input,label --dry-run
