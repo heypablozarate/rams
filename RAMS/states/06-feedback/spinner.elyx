@@ -1,0 +1,154 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/06-feedback/spinner.elyx" as library
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineSpinnerDemo,
+    specimenBaselineSpinnerSize,
+    specimenBaselineSpinnerButton
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Spinner",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineSpinnerDemo = frame {
+  title: "Loading indicator",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Loading indicator",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineSpinnerDemo {}
+}
+
+specimenBaselineSpinnerSize = frame {
+  title: "Sizes",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Sizes",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineSpinnerSize {}
+}
+
+specimenBaselineSpinnerButton = frame {
+  title: "Button loading state",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Button loading state",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineSpinnerButton {}
+}

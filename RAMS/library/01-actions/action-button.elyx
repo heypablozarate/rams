@@ -1,0 +1,224 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/5e26c3858d2ec6.svg" as artaaa035ba3ccf94
+import "resources/assets/catalog/vectors/402f4b5cc3a111.svg" as artf7ac619d3bf37f
+
+// Action Button
+export motionActionButton = frame {
+  title: "Async action with status feedback",
+  meta: {family: "action-button", variant: "motion-action-button"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: 429.28px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 381.28px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 448px,
+      height: 381.28px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 15px}
+      },
+      children: [
+        layerHeader,
+        layerLabel,
+        layerDiv,
+        layerCordobaTileStudyFourInterlockingQuarterCircles,
+        layerStatus
+      ],
+
+      layerHeader = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 169.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Print room / Argentina",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 255.13px,
+            fill: palette.semantic.foreground,
+            contents: "Tile study / proof fingerprint",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerLabel = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12.69px}},
+        padding: [2px, 0px, 0px],
+        children: [layerText, layerInput],
+
+        layerText = text {
+          width: 127.18px,
+          fill: palette.semantic.foreground,
+          contents: "Edition name",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerInput = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 14.01px],
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            width: 451.99px,
+            fill: palette.semantic.foreground,
+            contents: "Córdoba / Tile study 08",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 448px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        padding: [0px, 0px, 0px, 150.17px],
+        children: layerButton,
+
+        layerButton = frame {
+          width: 147.66px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.primary,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [11.61px, 0px, 0px, 16.56px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 114.53px,
+            height: 21.78px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            padding: 0px,
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 91.19px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 91.2px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 114.18px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Check proof",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 15.56px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artf7ac619d3bf37f
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerCordobaTileStudyFourInterlockingQuarterCircles = asset {
+        width: 240px,
+        height: 126.94px,
+        fill: palette.semantic.foreground,
+        contents: artaaa035ba3ccf94
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 448px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 231.73px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Tile study 08 · four quarter turns",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

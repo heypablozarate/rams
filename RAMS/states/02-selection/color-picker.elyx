@@ -1,0 +1,4594 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/02-selection/color-picker.elyx" as library
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/241a7895a7c55c.svg" as art241a7895a7c55c
+import "resources/assets/states/b2a520ff16b3eb.svg" as artb2a520ff16b3eb
+import "resources/assets/states/d215fd7fba5d1c.svg" as artd215fd7fba5d1c
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionColorPicker
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Color Picker",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionColorPicker = frame {
+  title: "Color controls, swatches and contrast",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Color controls, swatches and contrast",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionColorPicker {}
+
+  stateCaption2 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Color no válido en edición",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Color no válido en edición",
+    meta: {
+      source: "recipe",
+      state: "invalid-draft",
+      variant: "motion-color-picker",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 356.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 316.98px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerBuenosAiresInkProofSwatches,
+
+      layerBuenosAiresInkProofSwatches = frame {
+        width: 640px,
+        height: 302.98px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerDiv,
+          layerP,
+          layerOriginalSampleInkValues,
+          layerP2,
+          layerP3
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -14.03px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.45px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Buenos Aires",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 189.53px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof swatches",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 47.48px,
+          children: [layerButton, layerDiv],
+
+          layerButton = frame {
+            left: 0px,
+            top: 0px,
+            width: 136.86px,
+            height: 47.48px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            fill: palette.semantic.card,
+            border: palette.semantic.border,
+            shadow: {
+              drop-shadow: {
+                color: statePaint.colors.tone-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 999px,
+            padding: [0px, 0px, 0px, 7px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 32px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 16px,
+              overflow: .clip,
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32px,
+                fill: rgb(12.549%, 12.549%, 12.549%),
+                shadow: {
+                  inner-shadow: {
+                    color: rgb(0%, 0%, 0%, 10%),
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                },
+                corner-radius: 16px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 33.48px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 70.86px,
+                height: 15.59px,
+                layout: {stack: {align-items: .end}},
+                padding: [0px, 0px, 0.59px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 64.96px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Proof ink",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 70.86px,
+                height: 17.89px,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: -1px,
+                  width: 82.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "#202020",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            left: -1px,
+            top: -1px,
+            width: 304px,
+            height: 446.17px,
+            layout: {stack: {direction: .column}},
+            children: layerDialog,
+
+            layerDialog = frame {
+              width: 304px,
+              height: 446.17px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.panel,
+              overflow: .clip,
+              padding: [1px, 0px, 0px, 1px],
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                width: 302px,
+                height: 45.48px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                padding: [0px, 0px, 0px, 6px],
+                children: [layerSpan, layerSpan2, layerSpan3],
+
+                layerSpan = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 16px,
+                  overflow: .clip,
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: 32px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: {
+                      inner-shadow: {
+                        color: rgb(0%, 0%, 0%, 10%),
+                        offset: point(0px, 0px),
+                        blur-radius: 0px,
+                        spread: 1px
+                      }
+                    },
+                    corner-radius: 16px
+                  }
+                }
+
+                layerSpan2 = frame {
+                  width: 172px,
+                  height: 33.48px,
+                  layout: {stack: {direction: .column, item-gap: 0.01px}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 172px,
+                    height: 15.59px,
+                    layout: {stack: {align-items: .end}},
+                    padding: [0px, 0px, 0.59px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 64.96px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "Proof ink",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 172px,
+                    height: 17.89px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -1px,
+                      width: 82.78px,
+                      fill: palette.semantic.foreground,
+                      contents: "#202020",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+
+                layerSpan3 = frame {
+                  width: 66px,
+                  height: 32px,
+                  layout: {stack: {item-gap: 2px}},
+                  children: [layerPickAColorFromTheScreen, layerDone],
+
+                  layerPickAColorFromTheScreen = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artb2a520ff16b3eb
+                    }
+                  }
+
+                  layerDone = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: art241a7895a7c55c
+                    }
+                  }
+                }
+              }
+
+              layerDiv2 = frame {
+                width: 302px,
+                height: 384.69px,
+                layout: {stack: {direction: .column, align-items: .center}},
+                padding: [8px, 0px, 0px],
+                children: [
+                  layerDiv,
+                  layoutGap1,
+                  layerDiv2,
+                  layoutGap2,
+                  layerDiv3,
+                  layoutGap3,
+                  layerDiv4,
+                  layoutGap4,
+                  layerDiv5,
+                  layoutGap5,
+                  layerDiv6
+                ],
+
+                layoutGap1 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap2 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap3 = frame {
+                  width: 0px,
+                  height: 16px
+                }
+
+                layoutGap4 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap5 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layerDiv = frame {
+                  width: 274px,
+                  height: 164px,
+                  layout: {stack: {direction: .column, align-items: .end}},
+                  fill: [
+                    .red,
+                    {
+                      linear-gradient: {
+                        angle: 0deg,
+                        stops: [
+                          stop(0%, .black),
+                          stop(33.33%, .transparent),
+                          stop(66.67%, .white),
+                          stop(100%, .transparent)
+                        ]
+                      }
+                    }
+                  ],
+                  shadow: {
+                    inner-shadow: {
+                      color: rgb(0%, 0%, 0%, 8%),
+                      offset: point(0px, 0px),
+                      blur-radius: 0px,
+                      spread: 1px
+                    }
+                  },
+                  corner-radius: 10px,
+                  padding: [132.4px, 263px, 0px, 0px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  width: 252px,
+                  height: 14px,
+                  corner-radius: 999px,
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    left: -11px,
+                    top: -4px,
+                    width: layoutRoles.colorPicker.thumb-size,
+                    height: layoutRoles.colorPicker.thumb-size,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv3 = frame {
+                  width: 252px,
+                  height: 14px,
+                  layout: {stack: {align-items: .center}},
+                  corner-radius: 999px,
+                  padding: [0px, 0px, 0px, 241px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv4 = frame {
+                  width: 274px,
+                  height: 40px,
+                  layout: {stack: {}},
+                  fill: palette.semantic.secondary,
+                  border: palette.semantic.border,
+                  corner-radius: 18px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: [layerFormatHexSwitchFormat, layerSpan],
+
+                  layerFormatHexSwitchFormat = frame {
+                    width: 56px,
+                    height: 38px,
+                    layout: {stack: {direction: .column}},
+                    border: {color: palette.semantic.border, sides: .right},
+                    padding: [7.33px, 0px, 0px, 13.13px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 28.75px,
+                      height: 23.34px,
+                      children: layerSpan,
+
+                      layerSpan = frame {
+                        left: -3.11px,
+                        top: -7.78px,
+                        width: 39.64px,
+                        height: 38.91px,
+                        layout: {stack: {direction: .column}},
+                        padding: [7.78px, 0px, 0px, 3.11px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: .auto,
+                          height: .auto,
+                          layout: {stack: {}},
+                          children: [layerSpan, layerSpan2, layerSpan3],
+
+                          layerSpan = frame {
+                            width: 11.72px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 15.36px,
+                              fill: palette.semantic.foreground,
+                              contents: "H",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan2 = frame {
+                            width: 8.75px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 11.98px,
+                              fill: palette.semantic.foreground,
+                              contents: "e",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan3 = frame {
+                            width: 8.28px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 11.44px,
+                              fill: palette.semantic.foreground,
+                              contents: "x",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    width: .auto,
+                    height: .auto,
+                    layout: {stack: {direction: .column}},
+                    children: layerProofInkInHex,
+
+                    layerProofInkInHex = frame {
+                      width: 216px,
+                      height: 38px,
+                      layout: {stack: {direction: .column}},
+                      border: {
+                        color: statePaint.colors.tone-524b170d25f7f5,
+                        position: .outside
+                      },
+                      overflow: .clip,
+                      padding: [9.74px, 0px, 0px, 10px],
+                      children: layerValue,
+
+                      layerValue = text {
+                        meta: {sourceWeight: 400},
+                        width: 218px,
+                        fill: palette.semantic.foreground,
+                        contents: "invalid",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv5 = frame {
+                  width: .auto,
+                  height: 40.69px,
+                  layout: {stack: {align-items: .center, item-gap: 10px}},
+                  padding: [0px, 0px, 0.01px],
+                  children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+                  layerSpan = frame {
+                    width: 36px,
+                    height: 28px,
+                    layout: {stack: {direction: .column}},
+                    fill: rgb(95.6863%, 92.1569%, 86.6667%),
+                    border: palette.semantic.border,
+                    corner-radius: 10px,
+                    padding: [4.33px, 0px, 0px, 8.34px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 24.01px,
+                      fill: rgb(12.549%, 12.549%, 12.549%),
+                      contents: "Aa",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 50.55px,
+                    height: 23.34px,
+                    layout: {stack: {}},
+                    padding: [2px, 0px, 0px],
+                    children: [layerSpan, layerText],
+
+                    layerSpan = frame {
+                      width: 39.31px,
+                      height: 19px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        width: 46.81px,
+                        fill: palette.semantic.foreground,
+                        contents: "13.79",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+
+                    layerText = text {
+                      width: 14.8px,
+                      fill: palette.semantic.foreground,
+                      contents: ":1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    width: .auto,
+                    height: 40.69px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 88.2px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "against\nbackground",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular",
+                      line-height: 1.5
+                    }
+                  }
+
+                  layerSpan4 = frame {
+                    width: 69.25px,
+                    height: 22px,
+                    layout: {stack: {direction: .column}},
+                    fill: statePaint.colors.tone-c57eb0d3544db8,
+                    corner-radius: 999px,
+                    padding: [0.83px, 0px, 0px, 8px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 53.25px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px, 12.41px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 34.42px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "AAA",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv6 = frame {
+                  width: .auto,
+                  height: 32px,
+                  layout: {stack: {item-gap: 6px}},
+                  padding: [1px, 0px, 0px],
+                  children: [layerSave202020, layerListbox],
+
+                  layerSave202020 = frame {
+                    width: 30px,
+                    height: 30px,
+                    layout: {stack: {direction: .column}},
+                    border: {
+                      color: statePaint.colors.tone-ded0cf43bfb231,
+                      dash: [4px, 3px]
+                    },
+                    corner-radius: 15px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artd215fd7fba5d1c
+                    }
+                  }
+
+                  layerListbox = frame {
+                    width: 238px,
+                    height: 30px,
+                    layout: {stack: {item-gap: 6px}},
+                    children: [layerDiv, layerDiv2, layerDiv3],
+
+                    layerDiv = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        shadow: {
+                          inner-shadow: {
+                            color: palette.semantic.foreground,
+                            offset: point(0px, 0px),
+                            blur-radius: 0px,
+                            spread: 2px
+                          }
+                        },
+                        corner-radius: 15px,
+                        padding: [4.86px, 0px, 0px, 4.86px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 20.28px,
+                          height: 20.28px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 10.14px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 20.28px,
+                            fill: rgb(12.549%, 12.549%, 12.549%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 10.14px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv2 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(9.0196%, 41.96%, 52.94%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv3 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(72.1569%, 27.84%, 17.6471%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerCode],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 151.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Selected sample ink:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerCode = frame {
+            left: 131.22px,
+            top: 1px,
+            width: 57.16px,
+            height: 16px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 67.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerOriginalSampleInkValues = frame {
+          width: 640px,
+          height: 45.69px,
+          layout: {stack: {item-gap: 10px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 206.66px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.66px,
+              height: 20px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 123.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 62.08px,
+                fill: palette.semantic.muted-foreground,
+                contents: "deep ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 52.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 62.91px,
+                top: 0px,
+                width: 71.41px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(9.0196%, 41.96%, 52.94%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 125.75px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 67.78px,
+                fill: palette.semantic.muted-foreground,
+                contents: "river blue",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 57.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 67.9px,
+                top: 0px,
+                width: 67.94px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#176B87",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(72.1569%, 27.84%, 17.6471%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 172.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 115.5px,
+                fill: palette.semantic.muted-foreground,
+                contents: "poster vermilion",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 99.56px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 109.76px,
+                top: 0px,
+                width: 73.85px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#B8472D",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 24px,
+          children: [layerSpan, layerText, layerText2],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 24px,
+            height: 24px,
+            fill: rgb(95.6863%, 92.1569%, 86.6667%),
+            border: palette.semantic.muted-foreground
+          }
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 32px,
+            top: 3.5px,
+            width: 47.21px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Paper",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 71.66px,
+            top: 3.5px,
+            width: 75.85px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#F4EBDD",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 576.03px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Selector de color abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Selector de color abierto",
+    meta: {
+      source: "recipe",
+      state: "open",
+      variant: "motion-color-picker",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 356.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 316.98px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerBuenosAiresInkProofSwatches,
+
+      layerBuenosAiresInkProofSwatches = frame {
+        width: 640px,
+        height: 302.98px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerDiv,
+          layerP,
+          layerOriginalSampleInkValues,
+          layerP2,
+          layerP3
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -14.03px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.45px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Buenos Aires",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 189.53px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof swatches",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 47.48px,
+          children: [layerButton, layerDiv],
+
+          layerButton = frame {
+            left: 0px,
+            top: 0px,
+            width: 136.86px,
+            height: 47.48px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            fill: palette.semantic.card,
+            border: palette.semantic.border,
+            shadow: {
+              drop-shadow: {
+                color: statePaint.colors.tone-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 999px,
+            padding: [0px, 0px, 0px, 7px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 32px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 16px,
+              overflow: .clip,
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32px,
+                fill: rgb(12.549%, 12.549%, 12.549%),
+                shadow: {
+                  inner-shadow: {
+                    color: rgb(0%, 0%, 0%, 10%),
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                },
+                corner-radius: 16px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 33.48px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 70.86px,
+                height: 15.59px,
+                layout: {stack: {align-items: .end}},
+                padding: [0px, 0px, 0.59px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 64.96px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Proof ink",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 70.86px,
+                height: 17.89px,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: -1px,
+                  width: 82.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "#202020",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            left: -1px,
+            top: -1px,
+            width: 304px,
+            height: 446.17px,
+            layout: {stack: {direction: .column}},
+            children: layerDialog,
+
+            layerDialog = frame {
+              width: 304px,
+              height: 446.17px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.panel,
+              overflow: .clip,
+              padding: [1px, 0px, 0px, 1px],
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                width: 302px,
+                height: 45.48px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                padding: [0px, 0px, 0px, 6px],
+                children: [layerSpan, layerSpan2, layerSpan3],
+
+                layerSpan = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 16px,
+                  overflow: .clip,
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: 32px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: {
+                      inner-shadow: {
+                        color: rgb(0%, 0%, 0%, 10%),
+                        offset: point(0px, 0px),
+                        blur-radius: 0px,
+                        spread: 1px
+                      }
+                    },
+                    corner-radius: 16px
+                  }
+                }
+
+                layerSpan2 = frame {
+                  width: 172px,
+                  height: 33.48px,
+                  layout: {stack: {direction: .column, item-gap: 0.01px}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 172px,
+                    height: 15.59px,
+                    layout: {stack: {align-items: .end}},
+                    padding: [0px, 0px, 0.59px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 64.96px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "Proof ink",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 172px,
+                    height: 17.89px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -1px,
+                      width: 82.78px,
+                      fill: palette.semantic.foreground,
+                      contents: "#202020",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+
+                layerSpan3 = frame {
+                  width: 66px,
+                  height: 32px,
+                  layout: {stack: {item-gap: 2px}},
+                  children: [layerPickAColorFromTheScreen, layerDone],
+
+                  layerPickAColorFromTheScreen = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artb2a520ff16b3eb
+                    }
+                  }
+
+                  layerDone = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: art241a7895a7c55c
+                    }
+                  }
+                }
+              }
+
+              layerDiv2 = frame {
+                width: 302px,
+                height: 384.69px,
+                layout: {stack: {direction: .column, align-items: .center}},
+                padding: [8px, 0px, 0px],
+                children: [
+                  layerDiv,
+                  layoutGap1,
+                  layerDiv2,
+                  layoutGap2,
+                  layerDiv3,
+                  layoutGap3,
+                  layerDiv4,
+                  layoutGap4,
+                  layerDiv5,
+                  layoutGap5,
+                  layerDiv6
+                ],
+
+                layoutGap1 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap2 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap3 = frame {
+                  width: 0px,
+                  height: 16px
+                }
+
+                layoutGap4 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap5 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layerDiv = frame {
+                  width: 274px,
+                  height: 164px,
+                  layout: {stack: {direction: .column, align-items: .end}},
+                  fill: [
+                    .red,
+                    {
+                      linear-gradient: {
+                        angle: 0deg,
+                        stops: [
+                          stop(0%, .black),
+                          stop(33.33%, .transparent),
+                          stop(66.67%, .white),
+                          stop(100%, .transparent)
+                        ]
+                      }
+                    }
+                  ],
+                  shadow: {
+                    inner-shadow: {
+                      color: rgb(0%, 0%, 0%, 8%),
+                      offset: point(0px, 0px),
+                      blur-radius: 0px,
+                      spread: 1px
+                    }
+                  },
+                  corner-radius: 10px,
+                  padding: [132.4px, 263px, 0px, 0px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  width: 252px,
+                  height: 14px,
+                  corner-radius: 999px,
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    left: -11px,
+                    top: -4px,
+                    width: layoutRoles.colorPicker.thumb-size,
+                    height: layoutRoles.colorPicker.thumb-size,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv3 = frame {
+                  width: 252px,
+                  height: 14px,
+                  layout: {stack: {align-items: .center}},
+                  corner-radius: 999px,
+                  padding: [0px, 0px, 0px, 241px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv4 = frame {
+                  width: 274px,
+                  height: 40px,
+                  layout: {stack: {}},
+                  fill: palette.semantic.secondary,
+                  border: palette.semantic.border,
+                  corner-radius: 18px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: [layerFormatHexSwitchFormat, layerSpan],
+
+                  layerFormatHexSwitchFormat = frame {
+                    width: 56px,
+                    height: 38px,
+                    layout: {stack: {direction: .column}},
+                    border: {color: palette.semantic.border, sides: .right},
+                    padding: [7.33px, 0px, 0px, 13.13px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 28.75px,
+                      height: 23.34px,
+                      children: layerSpan,
+
+                      layerSpan = frame {
+                        left: -3.11px,
+                        top: -7.78px,
+                        width: 39.64px,
+                        height: 38.91px,
+                        layout: {stack: {direction: .column}},
+                        padding: [7.78px, 0px, 0px, 3.11px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: .auto,
+                          height: .auto,
+                          layout: {stack: {}},
+                          children: [layerSpan, layerSpan2, layerSpan3],
+
+                          layerSpan = frame {
+                            width: 11.72px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 15.36px,
+                              fill: palette.semantic.foreground,
+                              contents: "H",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan2 = frame {
+                            width: 8.75px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 11.98px,
+                              fill: palette.semantic.foreground,
+                              contents: "e",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan3 = frame {
+                            width: 8.28px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 11.44px,
+                              fill: palette.semantic.foreground,
+                              contents: "x",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    width: .auto,
+                    height: .auto,
+                    layout: {stack: {direction: .column}},
+                    children: layerProofInkInHex,
+
+                    layerProofInkInHex = frame {
+                      width: 216px,
+                      height: 38px,
+                      layout: {stack: {direction: .column}},
+                      overflow: .clip,
+                      padding: [9.74px, 0px, 0px, 10px],
+                      children: layerValue,
+
+                      layerValue = text {
+                        meta: {sourceWeight: 400},
+                        width: 218px,
+                        fill: palette.semantic.foreground,
+                        contents: "#202020",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv5 = frame {
+                  width: .auto,
+                  height: 40.69px,
+                  layout: {stack: {align-items: .center, item-gap: 10px}},
+                  padding: [0px, 0px, 0.01px],
+                  children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+                  layerSpan = frame {
+                    width: 36px,
+                    height: 28px,
+                    layout: {stack: {direction: .column}},
+                    fill: rgb(95.6863%, 92.1569%, 86.6667%),
+                    border: palette.semantic.border,
+                    corner-radius: 10px,
+                    padding: [4.33px, 0px, 0px, 8.34px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 24.01px,
+                      fill: rgb(12.549%, 12.549%, 12.549%),
+                      contents: "Aa",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 50.55px,
+                    height: 23.34px,
+                    layout: {stack: {}},
+                    padding: [2px, 0px, 0px],
+                    children: [layerSpan, layerText],
+
+                    layerSpan = frame {
+                      width: 39.31px,
+                      height: 19px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        width: 46.81px,
+                        fill: palette.semantic.foreground,
+                        contents: "13.79",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+
+                    layerText = text {
+                      width: 14.8px,
+                      fill: palette.semantic.foreground,
+                      contents: ":1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    width: .auto,
+                    height: 40.69px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 88.2px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "against\nbackground",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular",
+                      line-height: 1.5
+                    }
+                  }
+
+                  layerSpan4 = frame {
+                    width: 69.25px,
+                    height: 22px,
+                    layout: {stack: {direction: .column}},
+                    fill: statePaint.colors.tone-c57eb0d3544db8,
+                    corner-radius: 999px,
+                    padding: [0.83px, 0px, 0px, 8px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 53.25px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px, 12.41px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 34.42px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "AAA",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv6 = frame {
+                  width: .auto,
+                  height: 32px,
+                  layout: {stack: {item-gap: 6px}},
+                  padding: [1px, 0px, 0px],
+                  children: [layerSave202020, layerListbox],
+
+                  layerSave202020 = frame {
+                    width: 30px,
+                    height: 30px,
+                    layout: {stack: {direction: .column}},
+                    border: {
+                      color: statePaint.colors.tone-ded0cf43bfb231,
+                      dash: [4px, 3px]
+                    },
+                    corner-radius: 15px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artd215fd7fba5d1c
+                    }
+                  }
+
+                  layerListbox = frame {
+                    width: 238px,
+                    height: 30px,
+                    layout: {stack: {item-gap: 6px}},
+                    children: [layerDiv, layerDiv2, layerDiv3],
+
+                    layerDiv = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        shadow: {
+                          inner-shadow: {
+                            color: palette.semantic.foreground,
+                            offset: point(0px, 0px),
+                            blur-radius: 0px,
+                            spread: 2px
+                          }
+                        },
+                        corner-radius: 15px,
+                        padding: [4.86px, 0px, 0px, 4.86px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 20.28px,
+                          height: 20.28px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 10.14px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 20.28px,
+                            fill: rgb(12.549%, 12.549%, 12.549%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 10.14px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv2 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(9.0196%, 41.96%, 52.94%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv3 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(72.1569%, 27.84%, 17.6471%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerCode],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 151.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Selected sample ink:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerCode = frame {
+            left: 131.22px,
+            top: 1px,
+            width: 57.16px,
+            height: 16px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 67.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerOriginalSampleInkValues = frame {
+          width: 640px,
+          height: 45.69px,
+          layout: {stack: {item-gap: 10px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 206.66px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.66px,
+              height: 20px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 123.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 62.08px,
+                fill: palette.semantic.muted-foreground,
+                contents: "deep ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 52.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 62.91px,
+                top: 0px,
+                width: 71.41px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(9.0196%, 41.96%, 52.94%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 125.75px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 67.78px,
+                fill: palette.semantic.muted-foreground,
+                contents: "river blue",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 57.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 67.9px,
+                top: 0px,
+                width: 67.94px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#176B87",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(72.1569%, 27.84%, 17.6471%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 172.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 115.5px,
+                fill: palette.semantic.muted-foreground,
+                contents: "poster vermilion",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 99.56px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 109.76px,
+                top: 0px,
+                width: 73.85px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#B8472D",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 24px,
+          children: [layerSpan, layerText, layerText2],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 24px,
+            height: 24px,
+            fill: rgb(95.6863%, 92.1569%, 86.6667%),
+            border: palette.semantic.muted-foreground
+          }
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 32px,
+            top: 3.5px,
+            width: 47.21px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Paper",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 71.66px,
+            top: 3.5px,
+            width: 75.85px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#F4EBDD",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 576.03px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Formato de color alternativo",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Formato de color alternativo",
+    meta: {
+      source: "recipe",
+      state: "other-format",
+      variant: "motion-color-picker",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 356.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 316.98px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerBuenosAiresInkProofSwatches,
+
+      layerBuenosAiresInkProofSwatches = frame {
+        width: 640px,
+        height: 302.98px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerDiv,
+          layerP,
+          layerOriginalSampleInkValues,
+          layerP2,
+          layerP3
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -14.03px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.45px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Buenos Aires",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 189.53px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof swatches",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 47.48px,
+          children: [layerButton, layerDiv],
+
+          layerButton = frame {
+            left: 0px,
+            top: 0px,
+            width: 136.86px,
+            height: 47.48px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            fill: palette.semantic.card,
+            border: palette.semantic.border,
+            shadow: {
+              drop-shadow: {
+                color: statePaint.colors.tone-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 999px,
+            padding: [0px, 0px, 0px, 7px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 32px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 16px,
+              overflow: .clip,
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32px,
+                fill: rgb(12.549%, 12.549%, 12.549%),
+                shadow: {
+                  inner-shadow: {
+                    color: rgb(0%, 0%, 0%, 10%),
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                },
+                corner-radius: 16px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 33.48px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 70.86px,
+                height: 15.59px,
+                layout: {stack: {align-items: .end}},
+                padding: [0px, 0px, 0.59px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 64.96px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Proof ink",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 70.86px,
+                height: 17.89px,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: -1px,
+                  width: 82.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "#202020",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            left: -1px,
+            top: -1px,
+            width: 304px,
+            height: 446.17px,
+            layout: {stack: {direction: .column}},
+            children: layerDialog,
+
+            layerDialog = frame {
+              width: 304px,
+              height: 446.17px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.panel,
+              overflow: .clip,
+              padding: [1px, 0px, 0px, 1px],
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                width: 302px,
+                height: 45.48px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                padding: [0px, 0px, 0px, 6px],
+                children: [layerSpan, layerSpan2, layerSpan3],
+
+                layerSpan = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 16px,
+                  overflow: .clip,
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: 32px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: {
+                      inner-shadow: {
+                        color: rgb(0%, 0%, 0%, 10%),
+                        offset: point(0px, 0px),
+                        blur-radius: 0px,
+                        spread: 1px
+                      }
+                    },
+                    corner-radius: 16px
+                  }
+                }
+
+                layerSpan2 = frame {
+                  width: 172px,
+                  height: 33.48px,
+                  layout: {stack: {direction: .column, item-gap: 0.01px}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 172px,
+                    height: 15.59px,
+                    layout: {stack: {align-items: .end}},
+                    padding: [0px, 0px, 0.59px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 64.96px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "Proof ink",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 172px,
+                    height: 17.89px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -1px,
+                      width: 82.78px,
+                      fill: palette.semantic.foreground,
+                      contents: "#202020",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+
+                layerSpan3 = frame {
+                  width: 66px,
+                  height: 32px,
+                  layout: {stack: {item-gap: 2px}},
+                  children: [layerPickAColorFromTheScreen, layerDone],
+
+                  layerPickAColorFromTheScreen = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artb2a520ff16b3eb
+                    }
+                  }
+
+                  layerDone = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 18px,
+                      height: 18px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: art241a7895a7c55c
+                    }
+                  }
+                }
+              }
+
+              layerDiv2 = frame {
+                width: 302px,
+                height: 384.69px,
+                layout: {stack: {direction: .column, align-items: .center}},
+                padding: [8px, 0px, 0px],
+                children: [
+                  layerDiv,
+                  layoutGap1,
+                  layerDiv2,
+                  layoutGap2,
+                  layerDiv3,
+                  layoutGap3,
+                  layerDiv4,
+                  layoutGap4,
+                  layerDiv5,
+                  layoutGap5,
+                  layerDiv6
+                ],
+
+                layoutGap1 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap2 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap3 = frame {
+                  width: 0px,
+                  height: 16px
+                }
+
+                layoutGap4 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layoutGap5 = frame {
+                  width: 0px,
+                  height: 14px
+                }
+
+                layerDiv = frame {
+                  width: 274px,
+                  height: 164px,
+                  layout: {stack: {direction: .column, align-items: .end}},
+                  fill: [
+                    .red,
+                    {
+                      linear-gradient: {
+                        angle: 0deg,
+                        stops: [
+                          stop(0%, .black),
+                          stop(33.33%, .transparent),
+                          stop(66.67%, .white),
+                          stop(100%, .transparent)
+                        ]
+                      }
+                    }
+                  ],
+                  shadow: {
+                    inner-shadow: {
+                      color: rgb(0%, 0%, 0%, 8%),
+                      offset: point(0px, 0px),
+                      blur-radius: 0px,
+                      spread: 1px
+                    }
+                  },
+                  corner-radius: 10px,
+                  padding: [132.4px, 263px, 0px, 0px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: rgb(12.549%, 12.549%, 12.549%),
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  width: 252px,
+                  height: 14px,
+                  corner-radius: 999px,
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    left: -11px,
+                    top: -4px,
+                    width: layoutRoles.colorPicker.thumb-size,
+                    height: layoutRoles.colorPicker.thumb-size,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv3 = frame {
+                  width: 252px,
+                  height: 14px,
+                  layout: {stack: {align-items: .center}},
+                  corner-radius: 999px,
+                  padding: [0px, 0px, 0px, 241px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    shadow: [
+                      {
+                        inner-shadow: {
+                          color: rgb(0%, 0%, 0%, 12%),
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 1px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: rgb(0%, 0%, 0%, 30%),
+                          offset: point(0px, 2px),
+                          blur-radius: 8px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: .white,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 3px
+                        }
+                      }
+                    ],
+                    corner-radius: 11px
+                  }
+                }
+
+                layerDiv4 = frame {
+                  width: 274px,
+                  height: 40px,
+                  layout: {stack: {}},
+                  fill: palette.semantic.secondary,
+                  border: palette.semantic.border,
+                  corner-radius: 18px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: [layerFormatRgbSwitchFormat, layerSpan],
+
+                  layerFormatRgbSwitchFormat = frame {
+                    width: 56px,
+                    height: 38px,
+                    layout: {stack: {direction: .column}},
+                    fill: statePaint.colors.tone-84304a48d4b511,
+                    border: {color: palette.semantic.border, sides: .right},
+                    padding: [7.33px, 0px, 0px, 10.98px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 33.02px,
+                      height: 23.34px,
+                      children: layerSpan,
+
+                      layerSpan = frame {
+                        left: -3.1px,
+                        top: -7.78px,
+                        width: 43.91px,
+                        height: 38.91px,
+                        layout: {stack: {direction: .column}},
+                        padding: [7.78px, 0px, 0px, 3.1px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: .auto,
+                          height: .auto,
+                          layout: {stack: {item-gap: 0.01px}},
+                          children: [layerSpan, layerSpan2, layerSpan3],
+
+                          layerSpan = frame {
+                            width: 10.48px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 13.95px,
+                              fill: palette.semantic.foreground,
+                              contents: "R",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan2 = frame {
+                            width: 11.92px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 15.59px,
+                              fill: palette.semantic.foreground,
+                              contents: "G",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+
+                          layerSpan3 = frame {
+                            width: 10.63px,
+                            height: 23.34px,
+                            layout: {stack: {direction: .column}},
+                            padding: [2px, 0px, 0px],
+                            children: layerText,
+
+                            layerText = text {
+                              width: 14.12px,
+                              fill: palette.semantic.foreground,
+                              contents: "B",
+                              font-size: layoutRoles.typeSize.default-860-sm,
+                              font-family: layoutRoles.typeFamily.interface,
+                              font-style: "Medium"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    width: .auto,
+                    height: .auto,
+                    layout: {stack: {direction: .column}},
+                    children: layerProofInkInRgb,
+
+                    layerProofInkInRgb = frame {
+                      width: 216px,
+                      height: 38px,
+                      layout: {stack: {direction: .column}},
+                      overflow: .clip,
+                      padding: [9.74px, 0px, 0px, 10px],
+                      children: layerValue,
+
+                      layerValue = text {
+                        meta: {sourceWeight: 400},
+                        width: 218px,
+                        fill: palette.semantic.foreground,
+                        contents: "rgb(32 32 32)",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv5 = frame {
+                  width: .auto,
+                  height: 40.69px,
+                  layout: {stack: {align-items: .center, item-gap: 10px}},
+                  padding: [0px, 0px, 0.01px],
+                  children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+                  layerSpan = frame {
+                    width: 36px,
+                    height: 28px,
+                    layout: {stack: {direction: .column}},
+                    fill: rgb(95.6863%, 92.1569%, 86.6667%),
+                    border: palette.semantic.border,
+                    corner-radius: 10px,
+                    padding: [4.33px, 0px, 0px, 8.34px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 24.01px,
+                      fill: rgb(12.549%, 12.549%, 12.549%),
+                      contents: "Aa",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 50.55px,
+                    height: 23.34px,
+                    layout: {stack: {}},
+                    padding: [2px, 0px, 0px],
+                    children: [layerSpan, layerText],
+
+                    layerSpan = frame {
+                      width: 39.31px,
+                      height: 19px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        width: 46.81px,
+                        fill: palette.semantic.foreground,
+                        contents: "13.79",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+
+                    layerText = text {
+                      width: 14.8px,
+                      fill: palette.semantic.foreground,
+                      contents: ":1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    width: .auto,
+                    height: 40.69px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 88.2px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "against\nbackground",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular",
+                      line-height: 1.5
+                    }
+                  }
+
+                  layerSpan4 = frame {
+                    width: 69.25px,
+                    height: 22px,
+                    layout: {stack: {direction: .column}},
+                    fill: statePaint.colors.tone-c57eb0d3544db8,
+                    corner-radius: 999px,
+                    padding: [0.83px, 0px, 0px, 8px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 53.25px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px, 12.41px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 34.42px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "AAA",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+
+                layerDiv6 = frame {
+                  width: .auto,
+                  height: 32px,
+                  layout: {stack: {item-gap: 6px}},
+                  padding: [1px, 0px, 0px],
+                  children: [layerSave202020, layerListbox],
+
+                  layerSave202020 = frame {
+                    width: 30px,
+                    height: 30px,
+                    layout: {stack: {direction: .column}},
+                    border: {
+                      color: statePaint.colors.tone-ded0cf43bfb231,
+                      dash: [4px, 3px]
+                    },
+                    corner-radius: 15px,
+                    padding: [7px, 0px, 0px, 7px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: artd215fd7fba5d1c
+                    }
+                  }
+
+                  layerListbox = frame {
+                    width: 238px,
+                    height: 30px,
+                    layout: {stack: {item-gap: 6px}},
+                    children: [layerDiv, layerDiv2, layerDiv3],
+
+                    layerDiv = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        shadow: {
+                          inner-shadow: {
+                            color: palette.semantic.foreground,
+                            offset: point(0px, 0px),
+                            blur-radius: 0px,
+                            spread: 2px
+                          }
+                        },
+                        corner-radius: 15px,
+                        padding: [4.86px, 0px, 0px, 4.86px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 20.28px,
+                          height: 20.28px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 10.14px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 20.28px,
+                            fill: rgb(12.549%, 12.549%, 12.549%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 10.14px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv2 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(9.0196%, 41.96%, 52.94%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+
+                    layerDiv3 = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerOption,
+
+                      layerOption = frame {
+                        width: 30px,
+                        height: 30px,
+                        layout: {stack: {direction: .column}},
+                        corner-radius: 15px,
+                        padding: [2px, 0px, 0px, 2px],
+                        children: layerSpan,
+
+                        layerSpan = frame {
+                          width: 26px,
+                          height: 26px,
+                          layout: {stack: {direction: .column}},
+                          corner-radius: 13px,
+                          overflow: .clip,
+                          children: layerSpan,
+
+                          layerSpan = frame {
+                            width: 100%,
+                            height: 26px,
+                            fill: rgb(72.1569%, 27.84%, 17.6471%),
+                            shadow: {
+                              inner-shadow: {
+                                color: rgb(0%, 0%, 0%, 10%),
+                                offset: point(0px, 0px),
+                                blur-radius: 0px,
+                                spread: 1px
+                              }
+                            },
+                            corner-radius: 13px
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerCode],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 151.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Selected sample ink:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerCode = frame {
+            left: 131.22px,
+            top: 1px,
+            width: 57.16px,
+            height: 16px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 67.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerOriginalSampleInkValues = frame {
+          width: 640px,
+          height: 45.69px,
+          layout: {stack: {item-gap: 10px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 206.66px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.66px,
+              height: 20px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 123.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 62.08px,
+                fill: palette.semantic.muted-foreground,
+                contents: "deep ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 52.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 62.91px,
+                top: 0px,
+                width: 71.41px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(9.0196%, 41.96%, 52.94%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 125.75px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 67.78px,
+                fill: palette.semantic.muted-foreground,
+                contents: "river blue",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 57.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 67.9px,
+                top: 0px,
+                width: 67.94px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#176B87",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(72.1569%, 27.84%, 17.6471%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 172.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 115.5px,
+                fill: palette.semantic.muted-foreground,
+                contents: "poster vermilion",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 99.56px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 109.76px,
+                top: 0px,
+                width: 73.85px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#B8472D",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 24px,
+          children: [layerSpan, layerText, layerText2],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 24px,
+            height: 24px,
+            fill: rgb(95.6863%, 92.1569%, 86.6667%),
+            border: palette.semantic.muted-foreground
+          }
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 32px,
+            top: 3.5px,
+            width: 47.21px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Paper",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 71.66px,
+            top: 3.5px,
+            width: 75.85px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#F4EBDD",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 576.03px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Proof ink #202020",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Proof ink #202020",
+    meta: {
+      source: "browser-focus",
+      state: "focus-proof-ink-202020-0",
+      variant: "motion-color-picker",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 356.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 316.98px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerBuenosAiresInkProofSwatches,
+
+      layerBuenosAiresInkProofSwatches = frame {
+        width: 640px,
+        height: 302.98px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerDiv,
+          layerP,
+          layerOriginalSampleInkValues,
+          layerP2,
+          layerP3
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -14.03px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.45px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Buenos Aires",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 189.53px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof swatches",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 47.48px,
+          layout: {stack: {direction: .column}},
+          children: layerButton,
+
+          layerButton = frame {
+            width: 136.86px,
+            height: 47.48px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            fill: palette.semantic.card,
+            border: [
+              palette.semantic.border,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            shadow: {
+              drop-shadow: {
+                color: statePaint.colors.tone-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 999px,
+            padding: [0px, 0px, 0px, 7px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 32px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 16px,
+              overflow: .clip,
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32px,
+                fill: rgb(12.549%, 12.549%, 12.549%),
+                shadow: {
+                  inner-shadow: {
+                    color: rgb(0%, 0%, 0%, 10%),
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                },
+                corner-radius: 16px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 33.48px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 70.86px,
+                height: 15.59px,
+                layout: {stack: {align-items: .end}},
+                padding: [0px, 0px, 0.59px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 64.96px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Proof ink",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 70.86px,
+                height: 17.89px,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: -1px,
+                  width: 82.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "#202020",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerCode],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 151.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Selected sample ink:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerCode = frame {
+            left: 131.22px,
+            top: 1px,
+            width: 57.16px,
+            height: 16px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 67.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerOriginalSampleInkValues = frame {
+          width: 640px,
+          height: 45.69px,
+          layout: {stack: {item-gap: 10px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 206.66px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.66px,
+              height: 20px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 123.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 62.08px,
+                fill: palette.semantic.muted-foreground,
+                contents: "deep ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 52.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 62.91px,
+                top: 0px,
+                width: 71.41px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(9.0196%, 41.96%, 52.94%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 125.75px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 67.78px,
+                fill: palette.semantic.muted-foreground,
+                contents: "river blue",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 57.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 67.9px,
+                top: 0px,
+                width: 67.94px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#176B87",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(72.1569%, 27.84%, 17.6471%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 172.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 115.5px,
+                fill: palette.semantic.muted-foreground,
+                contents: "poster vermilion",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 99.56px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 109.76px,
+                top: 0px,
+                width: 73.85px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#B8472D",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 24px,
+          children: [layerSpan, layerText, layerText2],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 24px,
+            height: 24px,
+            fill: rgb(95.6863%, 92.1569%, 86.6667%),
+            border: palette.semantic.muted-foreground
+          }
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 32px,
+            top: 3.5px,
+            width: 47.21px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Paper",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 71.66px,
+            top: 3.5px,
+            width: 75.85px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#F4EBDD",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 576.03px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Proof ink #202020",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Proof ink #202020",
+    meta: {
+      source: "browser-hover",
+      state: "hover-proof-ink-202020-0",
+      variant: "motion-color-picker",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 356.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 316.98px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerBuenosAiresInkProofSwatches,
+
+      layerBuenosAiresInkProofSwatches = frame {
+        width: 640px,
+        height: 302.98px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerDiv,
+          layerP,
+          layerOriginalSampleInkValues,
+          layerP2,
+          layerP3
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -14.03px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.45px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Buenos Aires",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 189.53px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof swatches",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 47.48px,
+          layout: {stack: {direction: .column}},
+          children: layerButton,
+
+          layerButton = frame {
+            width: 136.86px,
+            height: 47.48px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            fill: palette.semantic.card,
+            border: statePaint.colors.tone-ded0cf43bfb231,
+            shadow: {
+              drop-shadow: {
+                color: statePaint.colors.tone-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 999px,
+            padding: [0px, 0px, 0px, 7px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 32px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 16px,
+              overflow: .clip,
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32px,
+                fill: rgb(12.549%, 12.549%, 12.549%),
+                shadow: {
+                  inner-shadow: {
+                    color: rgb(0%, 0%, 0%, 10%),
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                },
+                corner-radius: 16px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 33.48px,
+              layout: {stack: {direction: .column, item-gap: 0.01px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 70.86px,
+                height: 15.59px,
+                layout: {stack: {align-items: .end}},
+                padding: [0px, 0px, 0.59px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 64.96px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Proof ink",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 70.86px,
+                height: 17.89px,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: -1px,
+                  width: 82.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "#202020",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerCode],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 151.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Selected sample ink:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerCode = frame {
+            left: 131.22px,
+            top: 1px,
+            width: 57.16px,
+            height: 16px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 67.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerOriginalSampleInkValues = frame {
+          width: 640px,
+          height: 45.69px,
+          layout: {stack: {item-gap: 10px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 206.66px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.66px,
+              height: 20px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 123.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 62.08px,
+                fill: palette.semantic.muted-foreground,
+                contents: "deep ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 52.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 62.91px,
+                top: 0px,
+                width: 71.41px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(9.0196%, 41.96%, 52.94%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 125.75px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 67.78px,
+                fill: palette.semantic.muted-foreground,
+                contents: "river blue",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 57.7px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 67.9px,
+                top: 0px,
+                width: 67.94px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#176B87",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 206.67px,
+            height: 45.69px,
+            layout: {stack: {direction: .column, item-gap: 5px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 206.67px,
+              height: 20px,
+              fill: rgb(72.1569%, 27.84%, 17.6471%),
+              border: palette.semantic.foreground
+            }
+
+            layerSpan2 = frame {
+              width: 172.8px,
+              height: 16px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 0px,
+                width: 115.5px,
+                fill: palette.semantic.muted-foreground,
+                contents: "poster vermilion",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 99.56px,
+                top: 0px,
+                width: 13.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 109.76px,
+                top: 0px,
+                width: 73.85px,
+                fill: palette.semantic.muted-foreground,
+                contents: "#B8472D",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 24px,
+          children: [layerSpan, layerText, layerText2],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 24px,
+            height: 24px,
+            fill: rgb(95.6863%, 92.1569%, 86.6667%),
+            border: palette.semantic.muted-foreground
+          }
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 32px,
+            top: 3.5px,
+            width: 47.21px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Paper",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 71.66px,
+            top: 3.5px,
+            width: 75.85px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#F4EBDD",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 576.03px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}

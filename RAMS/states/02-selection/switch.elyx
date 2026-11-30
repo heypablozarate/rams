@@ -1,0 +1,888 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/02-selection/switch.elyx" as library
+import "resources/assets/catalog/vectors/a5882809614f40.svg" as arta5882809614f40
+import "resources/assets/catalog/vectors/c7dda8eaf0f540.svg" as artc7dda8eaf0f540
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/40767413355f27.svg" as art40767413355f27
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [specimenBaselineSwitchDemo, specimenMotionSwitch]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Switch",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineSwitchDemo = frame {
+  title: "Sliding thumb",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Sliding thumb",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineSwitchDemo {}
+
+  stateCaption2 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineSwitchDemoOn {}
+
+  stateCaption3 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Interruptor desactivado con foco de teclado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Interruptor desactivado con foco de teclado",
+    meta: {
+      source: "recipe",
+      state: "focus-off",
+      variant: "baseline-switch-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 122.2px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 82.2px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerDiv, layerEditionColophon],
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.secondary,
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 3.7px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 151.53px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 173.53px,
+              fill: palette.semantic.foreground,
+              contents: "Include the colophon",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerEditionColophon = frame {
+          width: 448px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerH3,
+
+          layerH3 = frame {
+            width: 448px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 107.06px,
+              fill: palette.semantic.foreground,
+              contents: "Trama / 12",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Include the colophon",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Activado · Include the colophon",
+    meta: {
+      source: "browser-click",
+      state: "click-include-the-colophon-0",
+      variant: "baseline-switch-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 122.2px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 82.2px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerDiv, layerEditionColophon],
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.secondary,
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 3.7px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 151.53px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 173.53px,
+              fill: palette.semantic.foreground,
+              contents: "Include the colophon",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerEditionColophon = frame {
+          width: 448px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerH3,
+
+          layerH3 = frame {
+            width: 448px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 107.06px,
+              fill: palette.semantic.foreground,
+              contents: "Trama / 12",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Include the colophon",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Include the colophon",
+    meta: {
+      source: "browser-focus",
+      state: "focus-include-the-colophon-0",
+      variant: "baseline-switch-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 152.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 112.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerDiv, layerEditionColophon],
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 15.72px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 151.53px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 173.53px,
+              fill: palette.semantic.foreground,
+              contents: "Include the colophon",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerEditionColophon = frame {
+          width: 448px,
+          height: 55.55px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 448px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 107.06px,
+              fill: palette.semantic.foreground,
+              contents: "Trama / 12",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 448px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 453.27px,
+              fill: palette.semantic.foreground,
+              contents: "Set and printed in Rosario. Two inks on uncoated paper.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenMotionSwitch = frame {
+  title: "Elastic thumb",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3, stateSpecimen4]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Elastic thumb",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionSwitch {}
+
+  stateCaption2 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Interruptor presionado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Interruptor presionado",
+    meta: {
+      source: "recipe",
+      state: "stretch",
+      variant: "motion-switch",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 289.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 249.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPlateCropMarks,
+
+      layerPlateCropMarks = frame {
+        width: 384px,
+        height: 235.34px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerSpan, layerImg],
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 12.5px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 18.77px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 83.77px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 97.5px,
+              fill: palette.semantic.foreground,
+              contents: "Crop marks",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerImg = frame {
+          width: 384px,
+          height: 192px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 192px,
+            opacity: statePaint.artwork.light,
+            contents: arta5882809614f40
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 192px,
+            opacity: statePaint.artwork.dark,
+            contents: artc7dda8eaf0f540
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Crop marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Activado · Crop marks",
+    meta: {
+      source: "browser-click",
+      state: "click-crop-marks-0",
+      variant: "motion-switch",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 289.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 249.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPlateCropMarks,
+
+      layerPlateCropMarks = frame {
+        width: 384px,
+        height: 235.34px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerSpan, layerImg],
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.secondary,
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 3.7px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 83.77px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 97.5px,
+              fill: palette.semantic.foreground,
+              contents: "Crop marks",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerImg = asset {
+          width: 384px,
+          height: 192px,
+          fill: palette.semantic.foreground,
+          contents: art40767413355f27
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Crop marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Crop marks",
+    meta: {
+      source: "browser-focus",
+      state: "focus-crop-marks-0",
+      variant: "motion-switch",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 289.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 249.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPlateCropMarks,
+
+      layerPlateCropMarks = frame {
+        width: 384px,
+        height: 235.34px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerSpan, layerImg],
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 10px}},
+          padding: [0.09px, 0px, 0px],
+          children: [layerSwitch, layerLabel],
+
+          layerSwitch = frame {
+            width: 35.02px,
+            height: 23px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 999px,
+            padding: [3.72px, 0px, 0px, 15.72px],
+            children: layerSwitchThumb,
+
+            layerSwitchThumb = frame {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.background,
+              shadow: {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 13%),
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 7.78px
+            }
+          }
+
+          layerLabel = frame {
+            width: 83.77px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 97.5px,
+              fill: palette.semantic.foreground,
+              contents: "Crop marks",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerImg = frame {
+          width: 384px,
+          height: 192px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 192px,
+            opacity: statePaint.artwork.light,
+            contents: arta5882809614f40
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 192px,
+            opacity: statePaint.artwork.dark,
+            contents: artc7dda8eaf0f540
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,339 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/collapsible.elyx" as library
+import "resources/assets/catalog/vectors/a78a277d8fedb1.svg" as arta78a277d8fedb1
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenBaselineCollapsibleDemo
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Collapsible",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineCollapsibleDemo = frame {
+  title: "Disclosure with rotating indicator",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateSpecimen4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Disclosure with rotating indicator",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineCollapsibleDemo {}
+
+  stateCaption2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Expandido",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineCollapsibleDemoExpanded {}
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Patio / 07 — production notes",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Activado · Patio / 07 — production notes",
+    meta: {
+      source: "browser-click",
+      state: "click-patio-07-production-notes-0",
+      variant: "baseline-collapsible-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 227.97px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 187.97px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCollapsible,
+
+      layerCollapsible = frame {
+        width: 512px,
+        height: 173.97px,
+        layout: {stack: {direction: .column}},
+        children: [layerCollapsibleTrigger, layerCollapsibleContent],
+
+        layerCollapsibleTrigger = frame {
+          width: 512px,
+          height: 53.78px,
+          layout: {stack: {item-gap: 261.44px}},
+          children: [alignLayerText, alignLayerSvg],
+
+          alignLayerText = frame {
+            width: 235px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            padding: [17px, 0px, 0px],
+            children: layerText
+          }
+
+          alignLayerSvg = frame {
+            width: 15.56px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            padding: [19.11px, 0px, 0px],
+            children: layerSvg
+          }
+
+          layerText = text {
+            width: 234.83px,
+            fill: palette.semantic.foreground,
+            contents: "Patio / 07 — production notes",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: arta78a277d8fedb1
+          }
+        }
+
+        layerCollapsibleContent = frame {
+          width: 512px,
+          height: 120.19px,
+          layout: {stack: {direction: .column}},
+          padding: [10px, 0px, 0px],
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: 110.19px,
+            layout: {stack: {direction: .column, item-gap: 8.56px}},
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 295.8px,
+                fill: palette.semantic.foreground,
+                contents: "60 impressions on uncoated stock.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 333.41px,
+                fill: palette.semantic.foreground,
+                contents: "Two inks, printed from the lightest plate.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 309.94px,
+                fill: palette.semantic.foreground,
+                contents: "Fold after the second pass has dried.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Patio / 07 — production notes",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Patio / 07 — production notes",
+    meta: {
+      source: "browser-focus",
+      state: "focus-patio-07-production-notes-0",
+      variant: "baseline-collapsible-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 107.78px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 67.78px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCollapsible,
+
+      layerCollapsible = frame {
+        width: 512px,
+        height: 53.78px,
+        layout: {stack: {direction: .column}},
+        children: layerCollapsibleTrigger,
+
+        layerCollapsibleTrigger = frame {
+          width: 512px,
+          height: 53.78px,
+          layout: {stack: {item-gap: 261.44px}},
+          border: {
+            color: palette.semantic.ring,
+            width: layoutRoles.focus.outline-width,
+            position: .outside
+          },
+          children: [alignLayerText, alignLayerSvg],
+
+          alignLayerText = frame {
+            width: 235px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            padding: [17px, 0px, 0px],
+            children: layerText
+          }
+
+          alignLayerSvg = frame {
+            width: 15.56px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            padding: [19.11px, 0px, 0px],
+            children: layerSvg
+          }
+
+          layerText = text {
+            width: 234.83px,
+            fill: palette.semantic.foreground,
+            contents: "Patio / 07 — production notes",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: arta78a277d8fedb1
+          }
+        }
+      }
+    }
+  }
+}

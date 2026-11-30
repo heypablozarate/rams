@@ -1,0 +1,1230 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/02-selection/toggle.elyx" as family1
+import "library/02-selection/toggle-group.elyx" as family2
+import "library/02-selection/checkbox.elyx" as family3
+import "library/02-selection/radio-group.elyx" as family4
+import "library/02-selection/switch.elyx" as family5
+import "library/02-selection/slider.elyx" as family6
+import "library/02-selection/select.elyx" as family7
+import "library/02-selection/native-select.elyx" as family8
+import "library/02-selection/combobox.elyx" as family9
+import "library/02-selection/calendar.elyx" as family10
+import "library/02-selection/theme-switch.elyx" as family11
+import "library/02-selection/multi-select.elyx" as family12
+import "library/02-selection/segmented-control.elyx" as family13
+import "library/02-selection/color-picker.elyx" as family14
+import "library/02-selection/morph-select.elyx" as family15
+import "library/02-selection/radio-cards.elyx" as family16
+
+export catalogBoard = frame {
+  title: "Selección",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [toggle, toggleGroup]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [checkbox, radioGroup]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [switch, slider]
+  }
+
+  familyRow7 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [calendar, themeSwitch]
+  }
+
+  familyRow8 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [multiSelect, segmentedControl, colorPicker]
+  }
+
+  familyRow9 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [morphSelect, radioCards]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [
+      familyRow1,
+      familyRow2,
+      familyRow3,
+      select,
+      nativeSelect,
+      combobox,
+      familyRow7,
+      familyRow8,
+      familyRow9
+    ]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Selección",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  toggle = frame {
+    meta: {family: "toggle", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Toggle",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Text formatting toggle",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.baselineToggleDemo {}
+
+    label2 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Outlined style",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family1.baselineToggleOutline {}
+
+    label3 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Disabled",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family1.baselineToggleDisabled {}
+  }
+
+  toggleGroup = frame {
+    meta: {family: "toggle-group", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Toggle Group",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Multiple selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.baselineToggleGroupDemo {}
+
+    label2 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Single selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family2.baselineToggleGroupSingle {}
+
+    label3 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Disabled",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family2.baselineToggleGroupDisabled {}
+  }
+
+  checkbox = frame {
+    meta: {family: "checkbox", states: 1, variants: 4},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen4]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Checkbox",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Select all and mixed state",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.baselineCheckboxDemo {}
+
+    label2 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Disabled",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family3.baselineCheckboxDisabled {}
+
+    label3 = text {
+      width: 368.83px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Option with description",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family3.baselineCheckboxWithText {}
+
+    label4 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Animated check mark",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family3.motionCheckbox {}
+  }
+
+  radioGroup = frame {
+    meta: {family: "radio-group", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Radio Group",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Radio options with descriptions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.baselineRadioGroupDemo {}
+
+    label2 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Moving selection highlight",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family4.motionRadioGroup {}
+  }
+
+  switch = frame {
+    meta: {family: "switch", states: 1, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Switch",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Sliding thumb",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.baselineSwitchDemo {}
+
+    label2 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Elastic thumb",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family5.motionSwitch {}
+  }
+
+  slider = frame {
+    meta: {family: "slider", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Slider",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Continuous value",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.baselineSliderDemo {}
+
+    label2 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Marked scale and value bubble",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family6.motionSlider {}
+  }
+
+  select = frame {
+    meta: {family: "select", states: 3, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Select",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Short list",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.baselineSelectDemo {}
+
+    label2 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Grouped, scrollable list",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family7.baselineSelectScrollable {}
+
+    label3 = text {
+      width: 408px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Rolling selected value",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family7.motionSelect {}
+  }
+
+  nativeSelect = frame {
+    meta: {family: "native-select", states: 0, variants: 4},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen4]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Native Select",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Simple selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.baselineNativeSelectDemo {}
+
+    label2 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Grouped options",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family8.baselineNativeSelectGroups {}
+
+    label3 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Invalid state",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family8.baselineNativeSelectInvalid {}
+
+    label4 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Disabled selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family8.baselineNativeSelectDisabled {}
+  }
+
+  combobox = frame {
+    meta: {family: "combobox", states: 5, variants: 5},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen3, specimen4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimenRow2, specimen5]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Combobox",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Search, select and clear",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.baselineComboboxDemo {}
+
+    label2 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Popover or mobile drawer",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family9.baselineComboboxResponsive {}
+
+    label3 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Menu-to-dialog selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family9.baselineComboboxDropdownMenu {}
+
+    label4 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Animated selection and list height",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family9.motionCombobox {}
+
+    label5 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Controlled query and selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family9.integrationCombobox {}
+  }
+
+  calendar = frame {
+    meta: {family: "calendar", states: 3, variants: 5},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimenRow4 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen4, specimen5]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimen1, specimen2, specimen3, specimenRow4]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Calendar",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Month and year navigation",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family10.baselineCalendarDemo {}
+
+    label2 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Date picker in a popover",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family10.baselineDatePickerDemo {}
+
+    label3 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Two-month range selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family10.baselineDatePickerWithRange {}
+
+    label4 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Presets and custom date",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family10.baselineDatePickerWithPresets {}
+
+    label5 = text {
+      width: 608px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Bounded weekday selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family10.motionCalendar {}
+  }
+
+  themeSwitch = frame {
+    meta: {family: "theme-switch", states: 0, variants: 4},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2,
+      layoutGap5,
+      label3,
+      layoutGap6,
+      example3,
+      layoutGap7,
+      label4,
+      layoutGap8,
+      example4
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap5 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap6 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap7 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap8 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Theme Switcher",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Circular reveal",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family11.motionThemeSwitch {}
+
+    label2 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Offscreen circular reveal",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family11.motionThemeSwitchEclipse {}
+
+    label3 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Center-out reveal",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family11.motionThemeSwitchSplit {}
+
+    label4 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Bottom-up reveal",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family11.motionThemeSwitchRise {}
+  }
+
+  multiSelect = frame {
+    meta: {family: "multi-select", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Multi Select",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Multiple selection with overflow",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family12.motionMultiSelect {}
+  }
+
+  segmentedControl = frame {
+    meta: {family: "segmented-control", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Segmented Control",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Sliding selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family13.motionSegmentedControl {}
+  }
+
+  colorPicker = frame {
+    meta: {family: "color-picker", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Color Picker",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Color controls, swatches and contrast",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family14.motionColorPicker {}
+  }
+
+  morphSelect = frame {
+    meta: {family: "morph-select", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Morph Select",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Grouped searchable morphing select",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family15.motionMorphSelect {}
+  }
+
+  radioCards = frame {
+    meta: {family: "radio-cards", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Radio Cards",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Single selection in a list",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family16.motionRadioCards {}
+  }
+}

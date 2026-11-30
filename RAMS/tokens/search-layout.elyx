@@ -1,0 +1,58 @@
+import "./layout-roles.elyx" as roles
+
+// RAMS Command geometry at a 16px root. heights: 8 × density spacing.
+// Command wrappers use min(3 × density spacing, surface padding).
+// The glyph is 1em, its inline inset 0.5em, and its gap 0.75em.
+// Desktop values resolve at the catalog viewport, documentation at 828px.
+// At 390px, the input role resolves to the 1rem mobile minimum.
+export geometry = tokens {
+  default-height: roles.command.default-field-height,
+  compact-height: roles.command.compact-field-height,
+  default-glyph: roles.command.default-860-glyph,
+  default-inline-padding: roles.command.default-860-field-inline-inset,
+  default-gap: roles.command.default-860-input-gap,
+  documentation-glyph: roles.command.default-828-glyph,
+  documentation-inline-padding: roles.command.default-828-field-inline-inset,
+  documentation-gap: 11.67,
+  mobile-glyph: roles.command.compact-390-glyph,
+  mobile-inline-padding: roles.command.compact-390-field-inline-inset,
+  mobile-gap: roles.command.compact-390-input-gap,
+  focus-width: roles.focus.outline-width,
+  command-wrap-padding: roles.command.default-860-wrap-inset,
+  compact-wrap-padding: roles.command.compact-390-wrap-inset,
+  command-list-inset: roles.command.list-inset,
+  command-list-max-block: roles.command.list-max-block,
+  preview-field-gap: roles.command.preview-field-gap
+}
+
+export typeSize = tokens {
+  default: roles.typeSize.default-860-input,
+  documentation: 15.52,
+  mobile: roles.typeSize.compact-390-input
+}
+
+// Dialog width caps at 32rem. Compact uses 390px less the 4-step viewport inset.
+// Title, result, and group sizes resolve the RAMS title, control, and caption roles.
+export documentationGeometry = tokens {
+  dialog-width: roles.command.dialog-max-inline,
+  compact-dialog-width: roles.command.compact-390-dialog-inline,
+  header-gap: roles.command.header-gap,
+  result-inset: roles.menu.default-828-row-inline-inset,
+  compact-result-inset: roles.menu.compact-390-row-inline-inset,
+  result-height: 41.25,
+  compact-result-height: 37.5,
+  group-inset: 10.15,
+  compact-group-inset: roles.command.compact-390-group-inline,
+  group-height: 32,
+  compact-group-height: 29
+}
+
+export documentationType = tokens {
+  title: roles.typeSize.default-828-title,
+  compact-title: roles.typeSize.compact-390-title,
+  result: typeSize.documentation,
+  compact-result: roles.typeSize.compact-390-control,
+  group: roles.typeSize.default-828-caption,
+  compact-group: roles.typeSize.compact-390-caption,
+  menu-leading: roles.command.leading
+}

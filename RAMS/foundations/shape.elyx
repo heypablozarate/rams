@@ -1,0 +1,556 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+export Shape = frame {
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 36px}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: 56px,
+  children: [intro, roles, nesting],
+
+  intro = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [name, description],
+
+    name = text {
+      fill: palette.semantic.foreground,
+      contents: "Forma",
+      font-size: 48,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Bold",
+      letter-spacing: -3.5%
+    }
+
+    description = text {
+      width: 100%,
+      fill: palette.semantic.muted-foreground,
+      contents: "Roles compartidos entre controles, paneles y superficies. Valores para una raíz de 16 px.",
+      font-size: 18,
+      font-family: layoutRoles.typeFamily.interface,
+      line-height: 1.35
+    }
+  }
+
+  roles = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Radios",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [control, panel, surface, select-panel, select-item],
+
+      control = frame {
+        doc: "Buttons, fields, selectors, and tooltips.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Control",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "18 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      panel = frame {
+        doc: "Cards and contextual panels.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.panel
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Panel",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "26 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      surface = frame {
+        doc: "Dialogs and expanded surfaces.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.surface
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Superficie",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "34 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      select-panel = frame {
+        doc: "Selector option list; contains its options.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.select-panel
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Panel Select",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "20 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      select-item = frame {
+        doc: "Option within the selector list.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.select-item
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Opción Select",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "14 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [menu-item, tab-item, indicator, inset, pill],
+
+      menu-item = frame {
+        doc: "Inner row and highlight in a menu.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.menu-item
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Opción de menú",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "20 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      tab-item = frame {
+        doc: "Inner tab, concentric with its container.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.tab-item
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Pestaña",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "15 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      indicator = frame {
+        doc: "Small indicators, such as a checkbox mark.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 44px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.indicator
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Indicador",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "5 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      inset = frame {
+        doc: "Small details and inset surfaces.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 44px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Detalle",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "10 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      pill = frame {
+        doc: "Pills; circular shapes retain their own geometry.",
+        width: 164.8px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 7px}},
+        children: [specimen, label, value],
+
+        specimen = frame {
+          width: 100%,
+          height: 84px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.pill
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Cápsula",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        value = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "radio completo",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+    }
+  }
+
+  nesting = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, examples],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [name, description],
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Esquinas anidadas",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+
+      description = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "El radio interior se deriva del contenedor. Menús y Select usan 5 px de inset más 1 px de borde. Tabs usa 3 px.",
+        font-size: 15,
+        font-family: layoutRoles.typeFamily.interface,
+        line-height: 1.35
+      }
+    }
+
+    examples = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 18px}},
+      children: [select, menu, tabs],
+
+      select = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        children: [outer, label],
+
+        outer = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.popover,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.select-panel,
+          padding: 6px,
+          children: inner,
+
+          inner = frame {
+            width: 100%,
+            height: 43px,
+            layout: {stack: {align-items: .center}},
+            fill: palette.semantic.accent,
+            corner-radius: metrics.radii.select-item,
+            padding: [0px, 14px],
+            children: label,
+
+            label = text {
+              fill: palette.semantic.accent-foreground,
+              contents: "Montevideo",
+              font-size: 15,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Panel Select / Opción Select",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+
+      menu = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        children: [outer, label],
+
+        outer = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.popover,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.panel,
+          padding: 6px,
+          children: inner,
+
+          inner = frame {
+            width: 100%,
+            height: 43px,
+            layout: {stack: {align-items: .center}},
+            fill: palette.semantic.accent,
+            corner-radius: metrics.radii.menu-item,
+            padding: [0px, 14px],
+            children: label,
+
+            label = text {
+              fill: palette.semantic.accent-foreground,
+              contents: "Duplicar edición",
+              font-size: 15,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Panel / Opción de menú",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+
+      tabs = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        children: [outer, label],
+
+        outer = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.popover,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: 3px,
+          children: inner,
+
+          inner = frame {
+            width: 100%,
+            height: 43px,
+            layout: {stack: {align-items: .center}},
+            fill: palette.semantic.accent,
+            corner-radius: metrics.radii.tab-item,
+            padding: [0px, 14px],
+            children: label,
+
+            label = text {
+              fill: palette.semantic.accent-foreground,
+              contents: "Vista previa",
+              font-size: 15,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Control / Pestaña",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+    }
+  }
+}

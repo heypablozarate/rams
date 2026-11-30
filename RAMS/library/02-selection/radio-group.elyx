@@ -1,0 +1,799 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/56562e18428fe9.svg" as artbaf5ef3e2d8bac
+
+// Radio Group
+export baselineRadioGroupDemo = frame {
+  title: "Radio options with descriptions",
+  meta: {family: "radio-group", variant: "baseline-radio-group-demo"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: 772.72px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 724.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerForm,
+
+    layerForm = frame {
+      width: 448px,
+      height: 724.72px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [
+        layerHeader,
+        layerParallelFoldDiagramThreePanelsFollowingTheSameGr,
+        layerLabel,
+        layerRadioGroup,
+        layerDiv
+      ],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 210.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Buenos Aires / paper studies",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 266.08px,
+            fill: palette.semantic.foreground,
+            contents: "One sheet, three openings",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerParallelFoldDiagramThreePanelsFollowingTheSameGr = asset {
+        width: 448px,
+        height: 274.55px,
+        fill: palette.semantic.foreground,
+        contents: artbaf5ef3e2d8bac
+      }
+
+      layerLabel = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerNativeSelect],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 129.98px,
+            fill: palette.semantic.foreground,
+            contents: "Selection tone",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          title: "native-select",
+          width: 174px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 14.01px],
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            width: 154.51px,
+            fill: palette.semantic.foreground,
+            contents: "System selection",
+            font-size: layoutRoles.typeSize.default-860-input,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerRadioGroup = frame {
+        title: "radio-group",
+        width: 448px,
+        height: 222.98px,
+        layout: {
+          stack: {
+            direction: .column,
+            item-gap: layoutRoles.selection.radio-group-gap
+          }
+        },
+        children: [layerLabel, layerLabel2, layerLabel3],
+
+        layerLabel = frame {
+          width: 448px,
+          height: 66.33px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          padding: 11px,
+          children: [layerRadioGroupItem, layerSpan],
+
+          layerRadioGroupItem = frame {
+            title: "radio-group-item",
+            width: layoutRoles.selection.default-860-radio-size,
+            height: layoutRoles.selection.default-860-radio-size,
+            corner-radius: 9.64px
+          }
+
+          layerSpan = frame {
+            width: 238.03px,
+            height: 44.33px,
+            layout: {stack: {direction: .column, item-gap: 2.01px}},
+            children: [layerStrong, layerSpan],
+
+            layerStrong = frame {
+              width: 238.03px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 105.66px,
+                fill: palette.semantic.foreground,
+                contents: "Parallel fold",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan = frame {
+              width: 238.03px,
+              height: 18.98px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 270.03px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Three panels following the same grain.",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerLabel2 = frame {
+          width: 448px,
+          height: 66.33px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          padding: 11px,
+          children: [layerRadioGroupItem, layerSpan],
+
+          layerRadioGroupItem = frame {
+            title: "radio-group-item",
+            width: layoutRoles.selection.default-860-radio-size,
+            height: layoutRoles.selection.default-860-radio-size,
+            corner-radius: 9.64px
+          }
+
+          layerSpan = frame {
+            width: 268.75px,
+            height: 44.33px,
+            layout: {stack: {direction: .column, item-gap: 2.01px}},
+            children: [layerStrong, layerSpan],
+
+            layerStrong = frame {
+              width: 268.75px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 92.95px,
+                fill: palette.semantic.foreground,
+                contents: "Cross fold",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan = frame {
+              width: 268.75px,
+              height: 18.98px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 300.75px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Four panels around a central meeting point.",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerLabel3 = frame {
+          width: 448px,
+          height: 66.33px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          padding: 11px,
+          children: [layerRadioGroupItem, layerSpan],
+
+          layerRadioGroupItem = frame {
+            title: "radio-group-item",
+            width: layoutRoles.selection.default-860-radio-size,
+            height: layoutRoles.selection.default-860-radio-size,
+            corner-radius: 9.64px
+          }
+
+          layerSpan = frame {
+            width: 254.63px,
+            height: 44.33px,
+            layout: {stack: {direction: .column, item-gap: 2px}},
+            children: [layerStrong, layerSpan],
+
+            layerStrong = frame {
+              width: 254.63px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 83.14px,
+                fill: palette.semantic.foreground,
+                contents: "Gate fold",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan = frame {
+              width: 254.63px,
+              height: 18.98px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 286.63px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Two narrow leaves open to a wide centre.",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center, item-gap: 142.11px}},
+        padding: [0px, 0px, 0.01px],
+        children: [layerStatus, layerButton],
+
+        layerStatus = frame {
+          title: "status",
+          width: 199.98px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -19.09px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 90.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Parallel fold",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 159.54px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· crease lines shown",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 105.91px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.57px],
+          children: layerText,
+
+          layerText = text {
+            width: 91.52px,
+            fill: palette.semantic.foreground,
+            contents: "Reset fold",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionRadioGroup = frame {
+  title: "Moving selection highlight",
+  meta: {family: "radio-group", variant: "motion-radio-group"},
+  left: 608px,
+  top: 84px,
+  width: 496px,
+  height: 832.06px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 784.06px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerForm,
+
+    layerForm = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [
+        layerHeader,
+        layerParallelFoldDiagramThreePanelsFollowingTheSameGr,
+        layerLabel,
+        layerFieldset,
+        layerDiv
+      ],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 210.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Buenos Aires / paper studies",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 266.08px,
+            fill: palette.semantic.foreground,
+            contents: "One sheet, three openings",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerParallelFoldDiagramThreePanelsFollowingTheSameGr = asset {
+        width: 448px,
+        height: 274.55px,
+        fill: palette.semantic.foreground,
+        contents: artbaf5ef3e2d8bac
+      }
+
+      layerLabel = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerNativeSelect],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 129.98px,
+            fill: palette.semantic.foreground,
+            contents: "Selection tone",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          title: "native-select",
+          width: 174px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 14.01px],
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            width: 154.51px,
+            fill: palette.semantic.foreground,
+            contents: "System selection",
+            font-size: layoutRoles.typeSize.default-860-input,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerFieldset = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10.01px}},
+        children: [layerLegend, layerRadioGroup],
+
+        layerLegend = frame {
+          width: 87.59px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 109.74px,
+            fill: palette.semantic.foreground,
+            contents: "Fold pattern",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerRadioGroup = frame {
+          title: "radio-group",
+          width: 448px,
+          height: 248.98px,
+          children: [layerSpan, layerLabel, layerLabel2, layerLabel3],
+
+          layerSpan = frame {
+            left: 0px,
+            top: 0px,
+            width: 448px,
+            height: 76px,
+            fill: specimenPaint.colors.pair-125bc04d351cd7,
+            border: palette.semantic.primary,
+            corner-radius: 18px
+          }
+
+          layerLabel = frame {
+            left: 0px,
+            top: 0px,
+            width: 448px,
+            height: 76.33px,
+            layout: {stack: {align-items: .center, item-gap: 15px}},
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            padding: 16px,
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 17px,
+              height: 17px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: 8.5px,
+              padding: [5px, 0px, 0px, 5px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 7px,
+                height: 7px,
+                fill: palette.semantic.primary-foreground,
+                corner-radius: 3.5px
+              }
+            }
+
+            layerSpan2 = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 2px}},
+              children: [layerStrong, layerSmall],
+
+              layerStrong = frame {
+                width: 238.03px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 105.66px,
+                  fill: palette.semantic.foreground,
+                  contents: "Parallel fold",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+
+              layerSmall = frame {
+                width: 238.03px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 270.03px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Three panels following the same grain.",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+
+          layerLabel2 = frame {
+            left: 0px,
+            top: 86.33px,
+            width: 448px,
+            height: 76.33px,
+            layout: {stack: {align-items: .center, item-gap: 15px}},
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            padding: 16px,
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 17px,
+              height: 17px,
+              border: specimenPaint.colors.pair-ded0cf43bfb231,
+              corner-radius: 8.5px
+            }
+
+            layerSpan2 = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 2px}},
+              children: [layerStrong, layerSmall],
+
+              layerStrong = frame {
+                width: 268.75px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 92.95px,
+                  fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  contents: "Cross fold",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+
+              layerSmall = frame {
+                width: 268.75px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 300.75px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Four panels around a central meeting point.",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+
+          layerLabel3 = frame {
+            left: 0px,
+            top: 172.65px,
+            width: 448px,
+            height: 76.33px,
+            layout: {stack: {align-items: .center, item-gap: 15px}},
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            padding: 16px,
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 17px,
+              height: 17px,
+              border: specimenPaint.colors.pair-ded0cf43bfb231,
+              corner-radius: 8.5px
+            }
+
+            layerSpan2 = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 2.01px}},
+              children: [layerStrong, layerSmall],
+
+              layerStrong = frame {
+                width: 254.63px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 83.14px,
+                  fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  contents: "Gate fold",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+
+              layerSmall = frame {
+                width: 254.63px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 286.63px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Two narrow leaves open to a wide centre.",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center, item-gap: 142.11px}},
+        padding: [0px, 0px, 0.01px],
+        children: [layerStatus, layerButton],
+
+        layerStatus = frame {
+          title: "status",
+          width: 199.98px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -19.09px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 90.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Parallel fold",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 159.54px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· crease lines shown",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 105.91px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.57px],
+          children: layerText,
+
+          layerText = text {
+            width: 91.52px,
+            fill: palette.semantic.foreground,
+            contents: "Reset fold",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}

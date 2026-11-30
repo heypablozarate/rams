@@ -1,0 +1,770 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/01-actions/copy-button.elyx" as library
+import "resources/assets/catalog/vectors/be765ea89e188f.svg" as artbe765ea89e188f
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/08c4e0da882d7d.svg" as art08c4e0da882d7d
+import "resources/assets/states/85b00afa9ec8ee.svg" as art85b00afa9ec8ee
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionCopyButton
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Copy Button",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionCopyButton = frame {
+  title: "Clipboard copy with feedback",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 631px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 56px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 57px}},
+    children: [stateSpecimen4, stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Clipboard copy with feedback",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 624px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionCopyButton {}
+
+  stateCaption2 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Referencia copiada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Referencia copiada",
+    meta: {
+      source: "recipe",
+      state: "copied",
+      variant: "motion-copy-button",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 139.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 99.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCopyEditionReference,
+
+      layerCopyEditionReference = frame {
+        width: 576px,
+        height: 85.69px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerP, layerButton, layerStatus],
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "ROS-24 / River fold",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 576px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 7.79px}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 16.56px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: statePaint.colors.tone-177926a490118b,
+                contents: art85b00afa9ec8ee
+              }
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 519.53px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 52px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 61.28px,
+                fill: palette.semantic.foreground,
+                contents: "Copied",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 207.73px,
+            fill: palette.semantic.foreground,
+            contents: "Copy reference: Copied",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Error de copia · reintentar",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Error de copia · reintentar",
+    meta: {
+      source: "recipe",
+      state: "copy-failed",
+      variant: "motion-copy-button",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 139.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 99.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCopyEditionReference,
+
+      layerCopyEditionReference = frame {
+        width: 576px,
+        height: 85.69px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerP, layerButton, layerStatus],
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "ROS-24 / River fold",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 576px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 7.79px}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 16.56px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.destructive,
+                contents: art08c4e0da882d7d
+              }
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 519.53px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 43.44px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 51.52px,
+                fill: palette.semantic.foreground,
+                contents: "Failed",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 270.41px,
+            fill: palette.semantic.foreground,
+            contents: "Copy reference: Could not copy",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Copy reference",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Copy reference",
+    meta: {
+      source: "browser-click",
+      state: "click-copy-reference-0",
+      variant: "motion-copy-button",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 139.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 99.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCopyEditionReference,
+
+      layerCopyEditionReference = frame {
+        width: 576px,
+        height: 85.69px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerP, layerButton, layerStatus],
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "ROS-24 / River fold",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 576px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 7.79px}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 16.56px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: statePaint.colors.tone-177926a490118b,
+                contents: art85b00afa9ec8ee
+              }
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 519.53px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 52px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 61.28px,
+                fill: palette.semantic.foreground,
+                contents: "Copied",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 207.73px,
+            fill: palette.semantic.foreground,
+            contents: "Copy reference: Copied",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Copy reference",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Copy reference",
+    meta: {
+      source: "browser-focus",
+      state: "focus-copy-reference-0",
+      variant: "motion-copy-button",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 139.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 99.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCopyEditionReference,
+
+      layerCopyEditionReference = frame {
+        width: 576px,
+        height: 85.69px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "ROS-24 / River fold",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 576px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 7.79px}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 16.56px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: artbe765ea89e188f
+              }
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 519.53px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 111.16px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 128.72px,
+                fill: palette.semantic.foreground,
+                contents: "Copy reference",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Copy reference",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Copy reference",
+    meta: {
+      source: "browser-hover",
+      state: "hover-copy-reference-0",
+      variant: "motion-copy-button",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 139.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 99.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCopyEditionReference,
+
+      layerCopyEditionReference = frame {
+        width: 576px,
+        height: 85.69px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "ROS-24 / River fold",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 576px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 7.79px}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 16.56px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: artbe765ea89e188f
+              }
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 519.53px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 111.16px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 128.72px,
+                fill: palette.semantic.foreground,
+                contents: "Copy reference",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

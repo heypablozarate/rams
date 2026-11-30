@@ -1,0 +1,3188 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/03-forms/input-group.elyx" as library
+import "resources/assets/catalog/vectors/b7927001bd7784.svg" as artb7927001bd7784
+import "resources/assets/states/ad6c37a8f2913f.svg" as artad6c37a8f2913f
+import "resources/assets/catalog/vectors/ff23ece8e4db8c.svg" as artff23ece8e4db8c
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineInputGroupDemo,
+    specimenBaselineInputGroupDropdown,
+    specimenBaselineInputGroupSpinner
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Input Group",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineInputGroupDemo = frame {
+  title: "Search with result count",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 567px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Search with result count",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineInputGroupDemo {}
+
+  stateCaption2 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Coincidencias de búsqueda",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Coincidencias de búsqueda",
+    meta: {
+      source: "recipe",
+      state: "filtered",
+      variant: "baseline-input-group-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 172.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 132.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerMatchingPrints],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 94.66px,
+            fill: palette.semantic.foreground,
+            contents: "Find a print",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput, layerInputGroupAddon2],
+
+          layerInput = frame {
+            width: 417.36px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 411.35px,
+              fill: palette.semantic.foreground,
+              contents: "Patio",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 53.73px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerInputGroupText,
+
+            layerInputGroupText = frame {
+              width: 30.39px,
+              height: 21.78px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 1px,
+                width: 9.64px,
+                fill: palette.semantic.muted-foreground,
+                contents: "1",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 6.7px,
+                top: 1px,
+                width: 17.32px,
+                fill: palette.semantic.muted-foreground,
+                contents: "/",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 20.14px,
+                top: 1px,
+                width: 13.69px,
+                fill: palette.semantic.muted-foreground,
+                contents: "4",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerMatchingPrints = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerLi,
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 88.39px,
+                fill: palette.semantic.foreground,
+                contents: "Patio / 07",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Sin impresos coincidentes",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Sin impresos coincidentes",
+    meta: {
+      source: "recipe",
+      state: "no-results",
+      variant: "baseline-input-group-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 172.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 132.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerMatchingPrints],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 94.66px,
+            fill: palette.semantic.foreground,
+            contents: "Find a print",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput, layerInputGroupAddon2],
+
+          layerInput = frame {
+            width: 414.13px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 408.12px,
+              fill: palette.semantic.foreground,
+              contents: "no matching result",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 56.97px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerInputGroupText,
+
+            layerInputGroupText = frame {
+              width: 33.63px,
+              height: 21.78px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 1px,
+                width: 13.33px,
+                fill: palette.semantic.muted-foreground,
+                contents: "0",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 9.94px,
+                top: 1px,
+                width: 17.32px,
+                fill: palette.semantic.muted-foreground,
+                contents: "/",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 23.38px,
+                top: 1px,
+                width: 13.69px,
+                fill: palette.semantic.muted-foreground,
+                contents: "4",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerMatchingPrints = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          children: layerP,
+
+          layerP = frame {
+            width: 512px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 175.91px,
+              fill: palette.semantic.foreground,
+              contents: "No matching prints.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Find a print",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Find a print",
+    meta: {
+      source: "browser-focus",
+      state: "focus-find-a-print-0",
+      variant: "baseline-input-group-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 249.09px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 209.09px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerMatchingPrints],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 94.66px,
+            fill: palette.semantic.foreground,
+            contents: "Find a print",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 413.81px}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 1px],
+          children: [layerInputGroupAddon, layerInputGroupAddon2],
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 57.28px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerInputGroupText,
+
+            layerInputGroupText = frame {
+              width: 33.94px,
+              height: 21.78px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 1px,
+                width: 13.69px,
+                fill: palette.semantic.muted-foreground,
+                contents: "4",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 10.25px,
+                top: 1px,
+                width: 17.32px,
+                fill: palette.semantic.muted-foreground,
+                contents: "/",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 23.69px,
+                top: 1px,
+                width: 13.69px,
+                fill: palette.semantic.muted-foreground,
+                contents: "4",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerMatchingPrints = frame {
+          width: 512px,
+          height: 102.75px,
+          layout: {stack: {direction: .column}},
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2, layerLi3, layerLi4],
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 124.17px,
+                fill: palette.semantic.foreground,
+                contents: "Barranca / 03",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 88.39px,
+                fill: palette.semantic.foreground,
+                contents: "Patio / 07",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 125.53px,
+                fill: palette.semantic.foreground,
+                contents: "River grid / 14",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi4 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 106.75px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace / 12",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Con valor · Find a print",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Con valor · Find a print",
+    meta: {
+      source: "browser-input",
+      state: "input-find-a-print-0",
+      variant: "baseline-input-group-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 172.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 132.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerMatchingPrints],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 94.66px,
+            fill: palette.semantic.foreground,
+            contents: "Find a print",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput, layerInputGroupAddon2],
+
+          layerInput = frame {
+            width: 414.13px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 408.12px,
+              fill: palette.semantic.foreground,
+              contents: "Edición de prueba",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 56.97px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerInputGroupText,
+
+            layerInputGroupText = frame {
+              width: 33.63px,
+              height: 21.78px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 1px,
+                width: 13.33px,
+                fill: palette.semantic.muted-foreground,
+                contents: "0",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 9.94px,
+                top: 1px,
+                width: 17.32px,
+                fill: palette.semantic.muted-foreground,
+                contents: "/",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 23.38px,
+                top: 1px,
+                width: 13.69px,
+                fill: palette.semantic.muted-foreground,
+                contents: "4",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerMatchingPrints = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          children: layerP,
+
+          layerP = frame {
+            width: 512px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 175.91px,
+              fill: palette.semantic.foreground,
+              contents: "No matching prints.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineInputGroupDropdown = frame {
+  title: "Input with a unit menu",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 567px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    min-width: 747px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen4, stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state6]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state7]
+  }
+
+  stateSpecimen9 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption9, state8]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen7, stateSpecimen8, stateSpecimen9]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Input with a unit menu",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineInputGroupDropdown {}
+
+  stateCaption2 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Cantidad vacía",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Cantidad vacía",
+    meta: {
+      source: "recipe",
+      state: "empty",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 172.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 132.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 419.63px],
+          children: layerInputGroupAddon,
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Cantidad fuera de rango",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Cantidad fuera de rango",
+    meta: {
+      source: "recipe",
+      state: "invalid",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 203.02px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 163.02px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerFieldError],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.destructive,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "0",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerFieldError = frame {
+          width: 512px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 249.5px,
+            fill: palette.semantic.destructive,
+            contents: "Use a whole number from 1 to 9,999.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Cantidad en secciones de cuatro hojas",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Cantidad en secciones de cuatro hojas",
+    meta: {
+      source: "recipe",
+      state: "sections",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 209.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 169.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 405.78px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 399.77px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 104.22px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 96.22px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              border: {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              },
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 73.92px,
+                fill: palette.semantic.foreground,
+                contents: "Sections",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -5.16px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 26.9px,
+            fill: palette.semantic.foreground,
+            contents: "48",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 732px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Menú de unidades",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Menú de unidades",
+    meta: {
+      source: "recipe",
+      state: "unit-menu",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 732px,
+    height: 231.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 692px,
+      height: 191.44px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        left: 7px,
+        top: 7px,
+        width: 512px,
+        height: 155.72px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -5.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 22.43px,
+            fill: palette.semantic.foreground,
+            contents: "12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        left: 365px,
+        top: 90px,
+        width: 320px,
+        height: 94.44px,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDropdownMenuRadioItem, layerDropdownMenuRadioItem2],
+
+            layerDropdownMenuRadioItem = frame {
+              width: 308px,
+              height: 41.22px,
+              corner-radius: 20px,
+              children: [layerText, layerMenuItemIndicator],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: layoutRoles.menu.default-860-indicator-clearance,
+                top: 10.72px,
+                width: 138.2px,
+                fill: palette.semantic.foreground,
+                contents: "Individual sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerMenuItemIndicator = frame {
+                left: layoutRoles.menu.default-860-indicator-inset,
+                top: 12.83px,
+                width: layoutRoles.menu.default-860-indicator-size,
+                height: layoutRoles.menu.default-860-indicator-size,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artff23ece8e4db8c
+                }
+              }
+            }
+
+            layerDropdownMenuRadioItem2 = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 20px,
+              padding: [10.72px, 0px, 0px, 33.06px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 164.36px,
+                fill: palette.semantic.foreground,
+                contents: "Four-sheet sections",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Print quantity",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Print quantity",
+    meta: {
+      source: "browser-focus",
+      state: "focus-print-quantity-0",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 209.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 169.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -5.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 22.43px,
+            fill: palette.semantic.foreground,
+            contents: "12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Sheets",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Foco · Sheets",
+    meta: {
+      source: "browser-focus",
+      state: "focus-sheets-1",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 209.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 169.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              border: {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              },
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -5.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 22.43px,
+            fill: palette.semantic.foreground,
+            contents: "12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Sheets",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Puntero encima · Sheets",
+    meta: {
+      source: "browser-hover",
+      state: "hover-sheets-1",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 209.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 169.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.secondary,
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -5.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 22.43px,
+            fill: palette.semantic.foreground,
+            contents: "12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption9 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Con valor · Print quantity",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state8 = frame {
+    title: "Con valor · Print quantity",
+    meta: {
+      source: "browser-input",
+      state: "input-print-quantity-0",
+      variant: "baseline-input-group-dropdown",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 209.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 169.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerP, layerPaperTotal],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.89px,
+            fill: palette.semantic.foreground,
+            contents: "Print quantity",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerInput, layerInputGroupAddon],
+
+          layerInput = frame {
+            width: 418.63px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 412.62px,
+              fill: palette.semantic.foreground,
+              contents: "4",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 91.38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px, 4px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 83.38px,
+              height: 35px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 13px,
+              padding: [7.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 59.29px,
+                fill: palette.semantic.foreground,
+                contents: "Sheets",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 290.56px,
+            fill: palette.semantic.foreground,
+            contents: "Each section contains four sheets.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPaperTotal = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -3.72px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 14.86px,
+            fill: palette.semantic.foreground,
+            contents: "4",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 199.56px,
+            fill: palette.semantic.foreground,
+            contents: "sheets for this edition.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineInputGroupSpinner = frame {
+  title: "Debounced search with loading state",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 567px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Debounced search with loading state",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineInputGroupSpinner {}
+
+  stateCaption2 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Búsqueda completada sin coincidencias",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Búsqueda completada sin coincidencias",
+    meta: {
+      source: "recipe",
+      state: "no-results",
+      variant: "baseline-input-group-spinner",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 172.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 132.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerArchiveResults],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 193.97px,
+            fill: palette.semantic.foreground,
+            contents: "Search the print archive",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput],
+
+          layerInput = frame {
+            width: 471.09px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 465.08px,
+              fill: palette.semantic.foreground,
+              contents: "unlisted print",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+        }
+
+        layerArchiveResults = frame {
+          width: 512px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          children: layerP,
+
+          layerP = frame {
+            width: 512px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 175.91px,
+              fill: palette.semantic.foreground,
+              contents: "No matching prints.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Búsqueda en curso",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Búsqueda en curso",
+    meta: {
+      source: "recipe",
+      state: "pending",
+      variant: "baseline-input-group-spinner",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 249.09px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 209.09px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerArchiveResults],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 193.97px,
+            fill: palette.semantic.foreground,
+            contents: "Search the print archive",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput, layerInputGroupAddon2],
+
+          layerInput = frame {
+            width: 432.19px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 426.18px,
+              fill: palette.semantic.foreground,
+              contents: "Patio",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.68px],
+            children: layerSpinner,
+
+            layerSpinner = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artad6c37a8f2913f
+            }
+          }
+        }
+
+        layerArchiveResults = frame {
+          width: 512px,
+          height: 102.75px,
+          layout: {stack: {direction: .column}},
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2, layerLi3, layerLi4],
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 124.17px,
+                fill: palette.semantic.foreground,
+                contents: "Barranca / 03",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 88.39px,
+                fill: palette.semantic.foreground,
+                contents: "Patio / 07",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 125.53px,
+                fill: palette.semantic.foreground,
+                contents: "River grid / 14",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi4 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 106.75px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace / 12",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Search the print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Search the print archive",
+    meta: {
+      source: "browser-focus",
+      state: "focus-search-the-print-archive-0",
+      variant: "baseline-input-group-spinner",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 249.09px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 209.09px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerArchiveResults],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 193.97px,
+            fill: palette.semantic.foreground,
+            contents: "Search the print archive",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [14.72px, 0px, 0px, 1px],
+          children: layerInputGroupAddon,
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+        }
+
+        layerArchiveResults = frame {
+          width: 512px,
+          height: 102.75px,
+          layout: {stack: {direction: .column}},
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2, layerLi3, layerLi4],
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 124.17px,
+                fill: palette.semantic.foreground,
+                contents: "Barranca / 03",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 88.39px,
+                fill: palette.semantic.foreground,
+                contents: "Patio / 07",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 125.53px,
+                fill: palette.semantic.foreground,
+                contents: "River grid / 14",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi4 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 106.75px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace / 12",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Con valor · Search the print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Con valor · Search the print archive",
+    meta: {
+      source: "browser-input",
+      state: "input-search-the-print-archive-0",
+      variant: "baseline-input-group-spinner",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 249.09px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 209.09px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [layerLabel, layerInputGroup, layerArchiveResults],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 193.97px,
+            fill: palette.semantic.foreground,
+            contents: "Search the print archive",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerInputGroup = frame {
+          width: 512px,
+          height: 45px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, layoutRoles.border.primitive-width],
+          children: [layerInputGroupAddon, layerInput, layerInputGroupAddon2],
+
+          layerInput = frame {
+            width: 432.19px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [12.24px, 0px, 0px, 14.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 426.18px,
+              fill: palette.semantic.foreground,
+              contents: "Edición de prueba",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerInputGroupAddon = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.67px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artb7927001bd7784
+            }
+          }
+
+          layerInputGroupAddon2 = frame {
+            width: 38.91px,
+            height: 15.56px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 11.68px],
+            children: layerSpinner,
+
+            layerSpinner = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: artad6c37a8f2913f
+            }
+          }
+        }
+
+        layerArchiveResults = frame {
+          width: 512px,
+          height: 102.75px,
+          layout: {stack: {direction: .column}},
+          children: layerUl,
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2, layerLi3, layerLi4],
+
+            layerLi = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 124.17px,
+                fill: palette.semantic.foreground,
+                contents: "Barranca / 03",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 88.39px,
+                fill: palette.semantic.foreground,
+                contents: "Patio / 07",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 125.53px,
+                fill: palette.semantic.foreground,
+                contents: "River grid / 14",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi4 = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 106.75px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace / 12",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1043 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Table
+export baselineTableDemo = frame {
+  title: "Read-only table",
+  meta: {family: "table", variant: "baseline-table-demo"},
+  left: 48px,
+  top: 84px,
+  width: 434.56px,
+  height: 284.86px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 386.56px,
+    height: 236.86px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerRosarioPrintRegister,
+
+    layerRosarioPrintRegister = frame {
+      title: "Rosario print register",
+      width: 386.56px,
+      height: 236.86px,
+      layout: {stack: {direction: .column}},
+      overflow: .clip,
+      children: layerTable,
+
+      layerTable = frame {
+        width: 100%,
+        height: 236.86px,
+        children: [layerTableCaption, layerTableHeader, layerTableBody],
+
+        layerTableCaption = frame {
+          title: "table-caption",
+          left: 0px,
+          top: 190.75px,
+          width: 386.56px,
+          height: 46.11px,
+          layout: {stack: {direction: .column}},
+          padding: [14.56px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 247.92px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Three editions from the print room.",
+            font-size: layoutRoles.typeSize.default-860-caption,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerTableHeader = frame {
+          title: "table-header",
+          left: 0px,
+          top: 0px,
+          width: 386.56px,
+          height: 47.19px,
+          layout: {stack: {direction: .column}},
+          children: layerTableRow,
+
+          layerTableRow = frame {
+            title: "table-row",
+            width: 386.56px,
+            height: 47.19px,
+            layout: {stack: {}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerTableHead, layerTableHead2, layerTableHead3],
+
+            layerTableHead = frame {
+              title: "table-head",
+              width: 203.38px,
+              height: 47.19px,
+              layout: {stack: {direction: .column}},
+              padding: [13.67px, 0px, 0px, 15.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 64.77px,
+                fill: palette.semantic.foreground,
+                contents: "Edition",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "SemiBold"
+              }
+            }
+
+            layerTableHead2 = frame {
+              title: "table-head",
+              width: 100.89px,
+              height: 47.19px,
+              layout: {stack: {direction: .column}},
+              padding: [13.67px, 0px, 0px, 15.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 54.48px,
+                fill: palette.semantic.foreground,
+                contents: "Stock",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "SemiBold"
+              }
+            }
+
+            layerTableHead3 = frame {
+              title: "table-head",
+              width: 82.3px,
+              height: 47.19px,
+              layout: {stack: {direction: .column}},
+              padding: [13.67px, 0px, 0px, 15.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 64.94px,
+                fill: palette.semantic.foreground,
+                contents: "Copies",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "SemiBold"
+              }
+            }
+          }
+        }
+
+        layerTableBody = frame {
+          title: "table-body",
+          left: 0px,
+          top: 47.19px,
+          width: 386.56px,
+          height: 143.06px,
+          layout: {stack: {direction: .column}},
+          children: [layerTableRow, layerTableRow2, layerTableRow3],
+
+          layerTableRow = frame {
+            title: "table-row",
+            width: 386.56px,
+            height: 47.69px,
+            layout: {stack: {}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerTableCell, layerTableCell2, layerTableCell3],
+
+            layerTableCell = frame {
+              title: "table-cell",
+              width: 203.38px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 138.16px,
+                fill: palette.semantic.foreground,
+                contents: "Trama / Terrace",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell2 = frame {
+              title: "table-cell",
+              width: 100.89px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 87.82px,
+                fill: palette.semantic.foreground,
+                contents: "Uncoated",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell3 = frame {
+              title: "table-cell",
+              width: 82.3px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 47.11px],
+              children: layerText,
+
+              layerText = text {
+                width: 26.14px,
+                fill: palette.semantic.foreground,
+                contents: "60",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerTableRow2 = frame {
+            title: "table-row",
+            width: 386.56px,
+            height: 47.69px,
+            layout: {stack: {}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerTableCell, layerTableCell2, layerTableCell3],
+
+            layerTableCell = frame {
+              title: "table-cell",
+              width: 203.38px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 176.95px,
+                fill: palette.semantic.foreground,
+                contents: "Barranca / Long fold",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell2 = frame {
+              title: "table-cell",
+              width: 100.89px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 62.16px,
+                fill: palette.semantic.foreground,
+                contents: "Cotton",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell3 = frame {
+              title: "table-cell",
+              width: 82.3px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 40.52px],
+              children: layerText,
+
+              layerText = text {
+                width: 34.25px,
+                fill: palette.semantic.foreground,
+                contents: "120",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerTableRow3 = frame {
+            title: "table-row",
+            width: 386.56px,
+            height: 47.69px,
+            layout: {stack: {}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerTableCell, layerTableCell2, layerTableCell3],
+
+            layerTableCell = frame {
+              title: "table-cell",
+              width: 203.38px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 204.25px,
+                fill: palette.semantic.foreground,
+                contents: "Pasaje / Window rhythm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell2 = frame {
+              title: "table-cell",
+              width: 100.89px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 15.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 49.95px,
+                fill: palette.semantic.foreground,
+                contents: "Linen",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerTableCell3 = frame {
+              title: "table-cell",
+              width: 82.3px,
+              height: 47.69px,
+              layout: {stack: {direction: .column}},
+              padding: [14.17px, 0px, 0px, 46.57px],
+              children: layerText,
+
+              layerText = text {
+                width: 26.81px,
+                fill: palette.semantic.foreground,
+                contents: "40",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineDataTableDemo = frame {
+  title: "Filter, sort and selection",
+  meta: {family: "table", variant: "baseline-data-table-demo"},
+  left: 546.56px,
+  top: 84px,
+  width: 860px,
+  height: 390.41px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 342.41px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerDiv, layerSelectablePrintRegister, layerDiv2],
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {item-gap: 294.81px}},
+        children: [layerInput, layerButton],
+
+        layerInput = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 14.01px],
+          children: layerPlaceholder,
+
+          layerPlaceholder = text {
+            title: "Placeholder",
+            width: 387.99px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Find a print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 133.19px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.57px],
+          children: layerText,
+
+          layerText = text {
+            width: 125.07px,
+            fill: palette.semantic.foreground,
+            contents: "Visible details",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerSelectablePrintRegister = frame {
+        title: "Selectable print register",
+        width: 812px,
+        height: 212.41px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerTable,
+
+        layerTable = frame {
+          width: 100%,
+          height: 212.41px,
+          layout: {stack: {direction: .column}},
+          children: [layerTableHeader, layerTableBody],
+
+          layerTableHeader = frame {
+            title: "table-header",
+            width: 812px,
+            height: 68.84px,
+            layout: {stack: {direction: .column}},
+            children: layerTableRow,
+
+            layerTableRow = frame {
+              title: "table-row",
+              width: 812px,
+              height: 68.84px,
+              layout: {stack: {}},
+              border: {color: palette.semantic.border, sides: .bottom},
+              children: [
+                layerTableHead,
+                layerTableHead2,
+                layerTableHead3,
+                layerTableHead4,
+                layerTableHead5
+              ],
+
+              layerTableHead = frame {
+                title: "table-head",
+                width: 70.05px,
+                height: 68.84px,
+                layout: {stack: {direction: .column}},
+                padding: [23px, 0px, 0px, 15.56px],
+                children: layerCheckbox,
+
+                layerCheckbox = frame {
+                  title: "checkbox",
+                  width: layoutRoles.selection.default-860-checkbox-size,
+                  height: layoutRoles.selection.default-860-checkbox-size,
+                  fill: palette.semantic.background,
+                  border: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  corner-radius: layoutRoles.selection.default-860-checkbox-radius
+                }
+              }
+
+              layerTableHead2 = frame {
+                title: "table-head",
+                width: 291.63px,
+                height: 68.84px,
+                layout: {stack: {direction: .column}},
+                padding: [11.67px, 0px, 0px, 15.56px],
+                children: layerButton,
+
+                layerButton = frame {
+                  width: 98.53px,
+                  height: 45px,
+                  layout: {stack: {item-gap: -15.17px}},
+                  corner-radius: metrics.radii.control,
+                  padding: [12.61px, 0px, 0px, 16.56px],
+                  children: [layerText, layerText2],
+
+                  layerText = text {
+                    width: 68.21px,
+                    fill: palette.semantic.foreground,
+                    contents: "Edition",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+
+                  layerText2 = text {
+                    width: 16.24px,
+                    fill: palette.semantic.foreground,
+                    contents: "↑",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+
+              layerTableHead3 = frame {
+                title: "table-head",
+                width: 144.38px,
+                height: 68.84px,
+                layout: {stack: {direction: .column}},
+                padding: [24.5px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 54.48px,
+                  fill: palette.semantic.foreground,
+                  contents: "Stock",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+
+              layerTableHead4 = frame {
+                title: "table-head",
+                width: 118.64px,
+                height: 68.84px,
+                layout: {stack: {direction: .column}},
+                padding: [24.5px, 0px, 0px, 51.9px],
+                children: layerText,
+
+                layerText = text {
+                  width: 64.94px,
+                  fill: palette.semantic.foreground,
+                  contents: "Copies",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+
+              layerTableHead5 = frame {
+                title: "table-head",
+                width: 187.31px,
+                height: 68.84px,
+                layout: {stack: {direction: .column}},
+                padding: [24.5px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 116.94px,
+                  fill: palette.semantic.foreground,
+                  contents: "Review state",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+            }
+          }
+
+          layerTableBody = frame {
+            title: "table-body",
+            width: 812px,
+            height: 143.06px,
+            layout: {stack: {direction: .column}},
+            children: [layerTableRow, layerTableRow2, layerTableRow3],
+
+            layerTableRow = frame {
+              title: "table-row",
+              width: 812px,
+              height: 47.69px,
+              layout: {stack: {}},
+              border: {color: palette.semantic.border, sides: .bottom},
+              children: [
+                layerTableCell,
+                layerTableCell2,
+                layerTableCell3,
+                layerTableCell4,
+                layerTableCell5
+              ],
+
+              layerTableCell = frame {
+                title: "table-cell",
+                width: 70.05px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [12.68px, 0px, 0px, 15.56px],
+                children: layerCheckbox,
+
+                layerCheckbox = frame {
+                  title: "checkbox",
+                  width: layoutRoles.selection.default-860-checkbox-size,
+                  height: layoutRoles.selection.default-860-checkbox-size,
+                  fill: palette.semantic.background,
+                  border: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  corner-radius: layoutRoles.selection.default-860-checkbox-radius
+                }
+              }
+
+              layerTableCell2 = frame {
+                title: "table-cell",
+                width: 291.63px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.18px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 176.95px,
+                  fill: palette.semantic.foreground,
+                  contents: "Barranca / Long fold",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell3 = frame {
+                title: "table-cell",
+                width: 144.38px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.18px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 62.16px,
+                  fill: palette.semantic.foreground,
+                  contents: "Cotton",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell4 = frame {
+                title: "table-cell",
+                width: 118.64px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.18px, 0px, 0px, 76.86px],
+                children: layerText,
+
+                layerText = text {
+                  width: 34.25px,
+                  fill: palette.semantic.foreground,
+                  contents: "120",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell5 = frame {
+                title: "table-cell",
+                width: 187.31px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.18px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 123.97px,
+                  fill: palette.semantic.foreground,
+                  contents: "In preparation",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerTableRow2 = frame {
+              title: "table-row",
+              width: 812px,
+              height: 47.69px,
+              layout: {stack: {}},
+              border: {color: palette.semantic.border, sides: .bottom},
+              children: [
+                layerTableCell,
+                layerTableCell2,
+                layerTableCell3,
+                layerTableCell4,
+                layerTableCell5
+              ],
+
+              layerTableCell = frame {
+                title: "table-cell",
+                width: 70.05px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [12.67px, 0px, 0px, 15.56px],
+                children: layerCheckbox,
+
+                layerCheckbox = frame {
+                  title: "checkbox",
+                  width: layoutRoles.selection.default-860-checkbox-size,
+                  height: layoutRoles.selection.default-860-checkbox-size,
+                  fill: palette.semantic.background,
+                  border: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  corner-radius: layoutRoles.selection.default-860-checkbox-radius
+                }
+              }
+
+              layerTableCell2 = frame {
+                title: "table-cell",
+                width: 291.63px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 145.81px,
+                  fill: palette.semantic.foreground,
+                  contents: "Corner light / 09",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell3 = frame {
+                title: "table-cell",
+                width: 144.38px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 62.16px,
+                  fill: palette.semantic.foreground,
+                  contents: "Cotton",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell4 = frame {
+                title: "table-cell",
+                width: 118.64px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 83.65px],
+                children: layerText,
+
+                layerText = text {
+                  width: 25.89px,
+                  fill: palette.semantic.foreground,
+                  contents: "50",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell5 = frame {
+                title: "table-cell",
+                width: 187.31px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 44.41px,
+                  fill: palette.semantic.foreground,
+                  contents: "Filed",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerTableRow3 = frame {
+              title: "table-row",
+              width: 812px,
+              height: 47.69px,
+              layout: {stack: {}},
+              border: {color: palette.semantic.border, sides: .bottom},
+              children: [
+                layerTableCell,
+                layerTableCell2,
+                layerTableCell3,
+                layerTableCell4,
+                layerTableCell5
+              ],
+
+              layerTableCell = frame {
+                title: "table-cell",
+                width: 70.05px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [12.67px, 0px, 0px, 15.56px],
+                children: layerCheckbox,
+
+                layerCheckbox = frame {
+                  title: "checkbox",
+                  width: layoutRoles.selection.default-860-checkbox-size,
+                  height: layoutRoles.selection.default-860-checkbox-size,
+                  fill: palette.semantic.background,
+                  border: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                  corner-radius: layoutRoles.selection.default-860-checkbox-radius
+                }
+              }
+
+              layerTableCell2 = frame {
+                title: "table-cell",
+                width: 291.63px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 204.25px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pasaje / Window rhythm",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell3 = frame {
+                title: "table-cell",
+                width: 144.38px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 49.95px,
+                  fill: palette.semantic.foreground,
+                  contents: "Linen",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell4 = frame {
+                title: "table-cell",
+                width: 118.64px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 82.9px],
+                children: layerText,
+
+                layerText = text {
+                  width: 26.81px,
+                  fill: palette.semantic.foreground,
+                  contents: "40",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerTableCell5 = frame {
+                title: "table-cell",
+                width: 187.31px,
+                height: 47.69px,
+                layout: {stack: {direction: .column}},
+                padding: [14.17px, 0px, 0px, 15.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 44.41px,
+                  fill: palette.semantic.foreground,
+                  contents: "Filed",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center, item-gap: 286.7px}},
+        padding: [0px, 0px, 0.01px],
+        children: [layerStatus, layerDiv],
+
+        layerStatus = frame {
+          title: "status",
+          width: 154.97px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3, layerText4],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 15.43px,
+            fill: palette.semantic.foreground,
+            contents: "0",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 10.92px,
+            top: 2px,
+            width: 105.49px,
+            fill: palette.semantic.foreground,
+            contents: "selected ·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 95.06px,
+            top: 2px,
+            width: 15.12px,
+            fill: palette.semantic.foreground,
+            contents: "6",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 105.73px,
+            top: 2px,
+            width: 62.55px,
+            fill: palette.semantic.foreground,
+            contents: "prints",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerDiv = frame {
+          width: .auto,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerButton, layerSpan, layerButton2],
+
+          layerButton = frame {
+            width: 141.25px,
+            height: 45px,
+            opacity: 0.5,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            border: palette.semantic.border,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 16.56px],
+            children: layerText,
+
+            layerText = text {
+              width: 135px,
+              fill: palette.semantic.foreground,
+              contents: "Previous prints",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerSpan = frame {
+            width: 85.92px,
+            height: 25.69px,
+            children: [layerText, layerText2, layerText3, layerText4],
+
+            layerText = text {
+              left: 0px,
+              top: 2px,
+              width: 55.89px,
+              fill: palette.semantic.foreground,
+              contents: "Page",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              left: 43.81px,
+              top: 2px,
+              width: 11.08px,
+              fill: palette.semantic.foreground,
+              contents: "1",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText3 = text {
+              left: 51.19px,
+              top: 2px,
+              width: 31.75px,
+              fill: palette.semantic.foreground,
+              contents: "of",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText4 = text {
+              left: 75.38px,
+              top: 2px,
+              width: 14.98px,
+              fill: palette.semantic.foreground,
+              contents: "2",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerButton2 = frame {
+            width: 113.16px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            border: palette.semantic.border,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 16.57px],
+            children: layerText,
+
+            layerText = text {
+              width: 100.44px,
+              fill: palette.semantic.foreground,
+              contents: "Next prints",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+}

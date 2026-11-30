@@ -1,0 +1,893 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/06-feedback/alert.elyx" as family1
+import "library/06-feedback/progress.elyx" as family2
+import "library/06-feedback/spinner.elyx" as family3
+import "library/06-feedback/skeleton.elyx" as family4
+import "library/06-feedback/badge.elyx" as family5
+import "library/06-feedback/empty.elyx" as family6
+import "library/06-feedback/toast.elyx" as family7
+import "library/06-feedback/usage-meter.elyx" as family8
+import "library/06-feedback/onboarding-checklist.elyx" as family9
+import "library/06-feedback/stepper.elyx" as family10
+import "library/06-feedback/countdown.elyx" as family11
+import "library/06-feedback/cookie-consent.elyx" as family12
+import "library/06-feedback/announcement-bar.elyx" as family13
+
+export catalogBoard = frame {
+  title: "Respuesta del sistema",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [alert, progress]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [spinner, skeleton]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [badge, empty]
+  }
+
+  familyRow4 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [toast, usageMeter]
+  }
+
+  familyRow5 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [onboardingChecklist, stepper, countdown]
+  }
+
+  familyRow6 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [cookieConsent, announcementBar]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [
+      familyRow1,
+      familyRow2,
+      familyRow3,
+      familyRow4,
+      familyRow5,
+      familyRow6
+    ]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Respuesta del sistema",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  alert = frame {
+    meta: {family: "alert", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Alert",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "With and without description",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.baselineAlertDemo {}
+
+    label2 = text {
+      width: 641.73px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Destructive message",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family1.baselineAlertDestructive {}
+
+    label3 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Changing tone and message",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family1.motionAlert {}
+  }
+
+  progress = frame {
+    meta: {family: "progress", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Progress",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Determinate progress",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.baselineProgressDemo {}
+
+    label2 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Animated progress with value",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family2.motionProgress {}
+  }
+
+  spinner = frame {
+    meta: {family: "spinner", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Spinner",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Loading indicator",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.baselineSpinnerDemo {}
+
+    label2 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Sizes",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family3.baselineSpinnerSize {}
+
+    label3 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Button loading state",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family3.baselineSpinnerButton {}
+  }
+
+  skeleton = frame {
+    meta: {family: "skeleton", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Skeleton",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Avatar and text loading",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.baselineSkeletonDemo {}
+
+    label2 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Card loading",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family4.baselineSkeletonCard {}
+
+    label3 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Placeholder-to-content transition",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family4.motionSkeleton {}
+  }
+
+  badge = frame {
+    meta: {family: "badge", states: 0, variants: 5},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      width: 477.64px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen4, specimen5]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimenRow2]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Badge",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 477.64px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Styles",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.baselineBadgeDemo {}
+
+    label2 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Secondary",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family5.baselineBadgeSecondary {}
+
+    label3 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Outline",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family5.baselineBadgeOutline {}
+
+    label4 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Destructive",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family5.baselineBadgeDestructive {}
+
+    label5 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Animated label and tone",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family5.motionBadge {}
+  }
+
+  empty = frame {
+    meta: {family: "empty", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Empty State",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Empty state with creation actions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.baselineEmptyDemo {}
+
+    label2 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "No results with search",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family6.baselineEmptyInputGroup {}
+
+    label3 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Empty-to-content transition",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family6.motionEmptyState {}
+  }
+
+  toast = frame {
+    meta: {family: "toast", states: 2, variants: 4},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen3, specimen4]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimenRow2]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Toast",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Single dismissible notification",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.motionToast {}
+
+    label2 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Notification with undo action",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family7.baselineSonnerDemo {}
+
+    label3 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Notification states",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family7.baselineSonnerTypes {}
+
+    label4 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expandable stack with actions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family7.motionToastStack {}
+  }
+
+  usageMeter = frame {
+    meta: {family: "usage-meter", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Usage Meter",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Segmented usage and remaining capacity",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.motionUsageMeter {}
+  }
+
+  onboardingChecklist = frame {
+    meta: {family: "onboarding-checklist", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Onboarding Checklist",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expandable completion checklist",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.motionOnboardingChecklist {}
+  }
+
+  stepper = frame {
+    meta: {family: "stepper", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Stepper",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Selectable steps and completion",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family10.motionStepper {}
+  }
+
+  countdown = frame {
+    meta: {family: "countdown", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Countdown",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Large time units",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family11.motionCountdown {}
+  }
+
+  cookieConsent = frame {
+    meta: {family: "cookie-consent", states: 1, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Cookie Consent",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Category preferences and consent actions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family12.motionCookieConsent {}
+  }
+
+  announcementBar = frame {
+    meta: {family: "announcement-bar", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Announcement Bar",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Dismissible messages with navigation",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family13.motionAnnouncementBar {}
+  }
+}

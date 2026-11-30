@@ -1,0 +1,1006 @@
+use "resources/fonts/GeistSans-VF.ttf"
+use "resources/fonts/GeistSerif-Regular.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+export Typography = frame {
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 36px}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: 56px,
+  children: [intro, roles, families, scale, actions],
+
+  intro = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [name, description],
+
+    name = text {
+      fill: palette.semantic.foreground,
+      contents: "Tipografía",
+      font-size: 48,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Bold",
+      letter-spacing: -3.5%
+    }
+
+    description = text {
+      width: 100%,
+      fill: palette.semantic.muted-foreground,
+      contents: "Geist para interfaz, Geist Serif para lectura editorial y una fuente monoespaciada para código.",
+      font-size: 18,
+      font-family: layoutRoles.typeFamily.interface,
+      line-height: 1.35
+    }
+  }
+
+  roles = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [
+      section-heading,
+      display,
+      heading,
+      title,
+      body,
+      control,
+      caption,
+      code
+    ],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [name, description],
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Roles de texto",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+
+      description = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "Muestras al extremo mayor de la densidad estándar, con raíz de 16 px. Para los pesos 550 y 650 de RAMS, Elyx usa los estilos Medium y SemiBold de Geist.",
+        font-size: 15,
+        font-family: layoutRoles.typeFamily.interface,
+        line-height: 1.35
+      }
+    }
+
+    display = frame {
+      doc: "Featured figures or headlines. CSS wght 700.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Display",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "44–56 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "Diseño en uso",
+        font-size: metrics.typeSize.default-text-5xl-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        line-height: metrics.typeLineHeight.display-leading,
+        letter-spacing: metrics.typeTracking.display-tracking-large
+      }
+    }
+
+    heading = frame {
+      doc: "Primary headings. CSS wght 650.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Título principal",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "30–36 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "Jerarquía de lectura",
+        font-size: metrics.typeSize.default-text-3xl-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "SemiBold",
+        line-height: metrics.typeLineHeight.heading-leading,
+        letter-spacing: metrics.typeTracking.heading-tracking-large
+      }
+    }
+
+    title = frame {
+      doc: "Card and content region titles. CSS wght 550.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Título de sección",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "18–20 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "Resultado de la búsqueda",
+        font-size: metrics.typeSize.default-text-lg-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium",
+        line-height: metrics.typeLineHeight.title-leading,
+        letter-spacing: metrics.typeTracking.title-tracking-large
+      }
+    }
+
+    body = frame {
+      doc: "Paragraphs and reading content in an interface.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Cuerpo",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "16–18 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "La edición reúne estudios, imágenes y anotaciones de trabajo.",
+        font-size: metrics.typeSize.default-text-base-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular",
+        line-height: metrics.typeLineHeight.body-leading
+      }
+    }
+
+    control = frame {
+      doc: "Input text, menu options, and table labels. Actions share this size with the Action style.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Control",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "15–16 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "Elegir colección",
+        font-size: metrics.typeSize.default-text-sm-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular",
+        line-height: metrics.typeLineHeight.control-leading
+      }
+    }
+
+    caption = frame {
+      doc: "Help text, metadata, notes, and data labels.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Texto auxiliar",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "13–14 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "Actualizado el 28 de noviembre",
+        font-size: metrics.typeSize.default-text-xs-max,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular",
+        line-height: metrics.typeLineHeight.caption-leading
+      }
+    }
+
+    code = frame {
+      doc: "Code and monospace content.",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [12px, 0px],
+      children: [info, sample],
+
+      info = frame {
+        width: 156px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3px}},
+        children: [name, size],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Código",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        size = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "13–14 px",
+          font-size: 12,
+          font-family: "Menlo"
+        }
+      }
+
+      sample = text {
+        width: 704px,
+        fill: palette.semantic.foreground,
+        contents: "const view = \"compact\";",
+        font-size: metrics.typeSize.default-text-xs-max,
+        font-family: "Menlo",
+        font-style: "Regular",
+        line-height: metrics.typeLineHeight.code-leading
+      }
+    }
+  }
+
+  families = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, specimens],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Familias",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    specimens = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 18px}},
+      children: [interface, editorial, code],
+
+      interface = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = text {
+          fill: palette.semantic.foreground,
+          contents: "Una colección abierta",
+          font-size: 26,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Geist",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+
+      editorial = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = text {
+          fill: palette.semantic.foreground,
+          contents: "Una colección abierta",
+          font-size: 26,
+          font-family: layoutRoles.typeFamily.editorial
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Geist Serif",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+
+      code = frame {
+        width: 284px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = text {
+          fill: palette.semantic.foreground,
+          contents: "space: 1rem",
+          font-size: 23,
+          font-family: "Menlo",
+          line-height: 1.3
+        }
+
+        label = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Monoespaciada",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface
+        }
+      }
+    }
+  }
+
+  scale = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [
+      section-heading,
+      head,
+      text-xs,
+      text-sm,
+      text-base,
+      text-lg,
+      text-xl,
+      text-2xl,
+      text-3xl,
+      text-4xl,
+      text-5xl
+    ],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [name, description],
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Escala fluida",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+
+      description = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "La escala interpola entre viewports de 20 y 80 rem. En móvil el texto de entrada tiene un mínimo de 1 rem.",
+        font-size: 15,
+        font-family: layoutRoles.typeFamily.interface,
+        line-height: 1.35
+      }
+    }
+
+    head = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      children: [scale, compact, default, wide],
+
+      scale = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "Tamaño",
+        font-size: 14,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "Compacta",
+        font-size: 14,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "Estándar",
+        font-size: 14,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "Amplia",
+        font-size: 14,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold"
+      }
+    }
+
+    text-xs = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-xs",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "12–13 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "13–14 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "14–16 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-sm = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-sm",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "14–15 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "15–16 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "16–18 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-base = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-base",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "16–17 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "16–18 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "18–20 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-lg = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-lg",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "18–19 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "18–20 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "20–22 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-xl = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-xl",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "20–22 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "22–24 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "24–26 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-2xl = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-2xl",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "24–26 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "26–30 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "28–32 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-3xl = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-3xl",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "28–32 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "30–36 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "34–40 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-4xl = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-4xl",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "32–38 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "36–42 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "40–48 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+
+    text-5xl = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 24px}},
+      border: {color: palette.semantic.border, sides: .bottom},
+      padding: [7px, 0px],
+      children: [label, compact, default, wide],
+
+      label = text {
+        width: 174px,
+        fill: palette.semantic.foreground,
+        contents: "text-5xl",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      compact = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "40–48 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      default = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "44–56 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+
+      wide = text {
+        width: 206px,
+        fill: palette.semantic.foreground,
+        contents: "52–64 px",
+        font-size: 14,
+        font-family: "Menlo"
+      }
+    }
+  }
+
+  actions = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, samples],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [name, description],
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Acciones",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+
+      description = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "El tamaño coincide con Control. Peso 700 en primaria y 500 en secundaria.",
+        font-size: 15,
+        font-family: layoutRoles.typeFamily.interface,
+        line-height: 1.35
+      }
+    }
+
+    samples = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [primary, secondary],
+
+      primary = frame {
+        width: .auto,
+        height: layoutRoles.nativeControlHeight.default-sm,
+        layout: {stack: {align-items: .center}},
+        fill: palette.semantic.primary,
+        corner-radius: metrics.radii.control,
+        padding: [0px, layoutRoles.space.default-3],
+        children: label,
+
+        label = text {
+          fill: palette.semantic.primary-foreground,
+          contents: "Guardar cambios",
+          font-size: metrics.typeSize.default-text-sm-max,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+      }
+
+      secondary = frame {
+        width: .auto,
+        height: layoutRoles.nativeControlHeight.default-sm,
+        layout: {stack: {align-items: .center}},
+        fill: palette.semantic.secondary,
+        corner-radius: metrics.radii.control,
+        padding: [0px, layoutRoles.space.default-3],
+        children: label,
+
+        label = text {
+          fill: palette.semantic.secondary-foreground,
+          contents: "Volver",
+          font-size: metrics.typeSize.default-text-sm-max,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}

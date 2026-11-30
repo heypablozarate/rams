@@ -1,0 +1,641 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/09-text/expandable-text.elyx" as library
+import "resources/assets/catalog/vectors/ca36032a5ee2f7.svg" as artca36032a5ee2f7
+import "tokens/state-colors.elyx" as statePaint
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionExpandableText
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Expandable Text",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionExpandableText = frame {
+  title: "Line-clamped disclosure",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 631px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 56px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 57px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Line-clamped disclosure",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 624px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionExpandableText {}
+
+  stateCaption2 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Texto completo",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Texto completo",
+    meta: {
+      source: "recipe",
+      state: "expanded",
+      variant: "motion-expandable-text",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 208.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 168.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintEditionNotes,
+
+      layerPrintEditionNotes = frame {
+        width: 576px,
+        height: 154.72px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: 154.72px,
+          layout: {
+            stack: {direction: .column, item-gap: layoutRoles.space.default-2}
+          },
+          children: [layerDiv, actionRow],
+
+          layerDiv = frame {
+            width: 576px,
+            height: 116.72px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: 116.72px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 600.31px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "At the Rosario workshop, a two-plate print begins with the lighter ink. The\nuncoated sheet rests against a fixed corner stop while the second plate adds a\ndark line drawing. A narrow margin protects the registration marks, and the\nfinished sheet is folded only after the ink has dried. Each numbered copy is\nchecked against the same paper size and plate alignment.",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular",
+                line-height: 1.5
+              }
+            }
+          }
+
+          actionRow = frame {
+            width: 100%,
+            height: layoutRoles.expandableText.action-min-height,
+            children: layerButton
+          }
+
+          layerButton = frame {
+            left: layoutRoles.expandableText.action-optical-offset,
+            width: 102.27px,
+            height: 28px,
+            layout: {stack: {align-items: .center, item-gap: 5px}},
+            corner-radius: metrics.radii.control,
+            padding: [0px, 0px, 0px, 2px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 77.7px,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 72.55px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 84.71px,
+                  fill: palette.semantic.foreground,
+                  contents: "Show less",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: artca36032a5ee2f7
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Read more Show less",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Read more Show less",
+    meta: {
+      source: "browser-focus",
+      state: "focus-read-more-show-less-0",
+      variant: "motion-expandable-text",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 162.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 122.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintEditionNotes,
+
+      layerPrintEditionNotes = frame {
+        width: 576px,
+        height: 108.03px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 576px,
+          height: 108.03px,
+          layout: {
+            stack: {direction: .column, item-gap: layoutRoles.space.default-2}
+          },
+          children: [layerDiv, actionRow],
+
+          layerDiv = frame {
+            width: 576px,
+            height: 70.03px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: 116.72px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 600.31px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "At the Rosario workshop, a two-plate print begins with the lighter ink. The\nuncoated sheet rests against a fixed corner stop while the second plate adds a\ndark line drawing. A narrow margin protects the registration marks, and the\nfinished sheet is folded only after the ink has dried. Each numbered copy is\nchecked against the same paper size and plate alignment.",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular",
+                line-height: 1.5
+              }
+            }
+          }
+
+          actionRow = frame {
+            width: 100%,
+            height: layoutRoles.expandableText.action-min-height,
+            children: layerButton
+          }
+
+          layerButton = frame {
+            left: layoutRoles.expandableText.action-optical-offset,
+            width: 102.27px,
+            height: 28px,
+            layout: {stack: {align-items: .center, item-gap: 5px}},
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: metrics.radii.control,
+            padding: [0px, 0px, 0px, 2px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 77.7px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 77.7px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 90.58px,
+                  fill: palette.semantic.foreground,
+                  contents: "Read more",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: artca36032a5ee2f7
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Read more Show less",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Puntero encima · Read more Show less",
+    meta: {
+      source: "browser-hover",
+      state: "hover-read-more-show-less-0",
+      variant: "motion-expandable-text",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 162.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 122.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintEditionNotes,
+
+      layerPrintEditionNotes = frame {
+        width: 576px,
+        height: 108.03px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 576px,
+          height: 108.03px,
+          layout: {
+            stack: {direction: .column, item-gap: layoutRoles.space.default-2}
+          },
+          children: [layerDiv, actionRow],
+
+          layerDiv = frame {
+            width: 576px,
+            height: 70.03px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: 116.72px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 600.31px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "At the Rosario workshop, a two-plate print begins with the lighter ink. The\nuncoated sheet rests against a fixed corner stop while the second plate adds a\ndark line drawing. A narrow margin protects the registration marks, and the\nfinished sheet is folded only after the ink has dried. Each numbered copy is\nchecked against the same paper size and plate alignment.",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular",
+                line-height: 1.5
+              }
+            }
+          }
+
+          actionRow = frame {
+            width: 100%,
+            height: layoutRoles.expandableText.action-min-height,
+            children: layerButton
+          }
+
+          layerButton = frame {
+            left: layoutRoles.expandableText.action-optical-offset,
+            width: 102.27px,
+            height: 28px,
+            layout: {stack: {align-items: .center, item-gap: 5px}},
+            corner-radius: metrics.radii.control,
+            padding: [0px, 0px, 0px, 2px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 77.7px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 77.7px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 90.58px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Read more",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: artca36032a5ee2f7
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 630px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Read more Show less",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Presionado · Read more Show less",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-read-more-show-less-0",
+      variant: "motion-expandable-text",
+      viewport: "860"
+    },
+    width: 630px,
+    height: 162.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 590px,
+      height: 122.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintEditionNotes,
+
+      layerPrintEditionNotes = frame {
+        width: 576px,
+        height: 108.03px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 576px,
+          height: 108.03px,
+          layout: {
+            stack: {direction: .column, item-gap: layoutRoles.space.default-2}
+          },
+          children: [layerDiv, actionRow],
+
+          layerDiv = frame {
+            width: 576px,
+            height: 70.03px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: 116.72px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 600.31px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "At the Rosario workshop, a two-plate print begins with the lighter ink. The\nuncoated sheet rests against a fixed corner stop while the second plate adds a\ndark line drawing. A narrow margin protects the registration marks, and the\nfinished sheet is folded only after the ink has dried. Each numbered copy is\nchecked against the same paper size and plate alignment.",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular",
+                line-height: 1.5
+              }
+            }
+          }
+
+          actionRow = frame {
+            width: 100%,
+            height: layoutRoles.expandableText.action-min-height,
+            children: layerButton
+          }
+
+          layerButton = frame {
+            left: layoutRoles.expandableText.action-optical-offset,
+            width: 102.27px,
+            height: 28px,
+            layout: {stack: {align-items: .center, item-gap: 5px}},
+            corner-radius: metrics.radii.control,
+            padding: [0px, 0px, 0px, 2px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 77.7px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 77.7px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 90.58px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Read more",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: artca36032a5ee2f7
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

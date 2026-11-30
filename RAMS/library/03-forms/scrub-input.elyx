@@ -1,0 +1,259 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Scrub Input
+export motionScrubInput = frame {
+  title: "Drag or type a numeric value",
+  meta: {family: "scrub-input", variant: "motion-scrub-input"},
+  left: 48px,
+  top: 84px,
+  width: 688px,
+  height: 233.81px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 185.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerMendozaSheetTrimAllowance,
+
+    layerMendozaSheetTrimAllowance = frame {
+      title: "Mendoza: Sheet trim allowance",
+      width: 640px,
+      height: 185.81px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerDiv, layerP, layerP2],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -15.48px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 72.75px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Mendoza",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 640px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 217.7px,
+            fill: palette.semantic.foreground,
+            contents: "Sheet trim allowance",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: 40px,
+        children: [layerDiv, layerLabel, layerDiv2],
+
+        layerDiv = frame {
+          left: 0px,
+          top: 0px,
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          corner-radius: 12px,
+          overflow: .clip,
+          padding: [1px, 0px, 0px, 1px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 159.5px,
+            height: 38px,
+            fill: specimenPaint.colors.pair-1a50041bc50ac4
+          }
+        }
+
+        layerLabel = frame {
+          left: 0px,
+          top: 0px,
+          width: 156.5px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          padding: [10.33px, 0px, 0px, 10px],
+          children: layerText,
+
+          layerText = text {
+            width: 174.5px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Allowance per edge",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerDiv2 = frame {
+          left: 156.5px,
+          top: 0px,
+          width: 483.5px,
+          height: 40px,
+          layout: {stack: {align-items: .center, item-gap: 2px}},
+          padding: [0px, 10px, 0px, 0px],
+          children: [layerSpinbutton, layerSpan],
+
+          layerSpinbutton = frame {
+            title: "spinbutton",
+            width: 439.55px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [10.74px, 0px, 0px, 4px],
+            children: layerValue,
+
+            layerValue = text {
+              title: "Value",
+              width: 467.55px,
+              fill: palette.semantic.foreground,
+              contents: "3",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerSpan = frame {
+            width: 31.95px,
+            height: 22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 10px,
+            padding: [2.83px, 0px, 0px, 4px],
+            children: layerText,
+
+            layerText = text {
+              width: 31.46px,
+              fill: palette.semantic.muted-foreground,
+              contents: "mm",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 640px,
+        height: 18.98px,
+        children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+        layerText = text {
+          left: 0px,
+          top: 1px,
+          width: 158.58px,
+          fill: palette.semantic.muted-foreground,
+          contents: "320 mm sheet − 2 ×",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 127.3px,
+          top: 1px,
+          width: 26.76px,
+          fill: palette.semantic.muted-foreground,
+          contents: "3.0",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 147.42px,
+          top: 1px,
+          width: 53.59px,
+          fill: palette.semantic.muted-foreground,
+          contents: "mm =",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText4 = text {
+          left: 189.36px,
+          top: 1px,
+          width: 44.98px,
+          fill: palette.semantic.muted-foreground,
+          contents: "314.0",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText5 = text {
+          left: 224.3px,
+          top: 1px,
+          width: 140.09px,
+          fill: palette.semantic.muted-foreground,
+          contents: "mm usable width.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerP2 = frame {
+        width: 640px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 536.91px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Planning calculation for one sample sheet; the allowance is applied to both edges.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

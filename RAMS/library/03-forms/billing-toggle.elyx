@@ -1,0 +1,361 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Billing Toggle
+export motionBillingToggle = frame {
+  title: "Billing periods with savings badge",
+  meta: {family: "billing-toggle", variant: "motion-billing-toggle"},
+  left: 48px,
+  top: 84px,
+  width: 668px,
+  height: 272.48px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 620px,
+    height: 224.48px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerCordobaWorkshopReferencePlan,
+
+    layerCordobaWorkshopReferencePlan = frame {
+      title: "Córdoba: Workshop reference plan",
+      width: 620px,
+      height: 224.48px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerDiv, layerDiv2],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -14.92px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 68.52px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Córdoba",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 620px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 253.27px,
+            fill: palette.semantic.foreground,
+            contents: "Workshop reference plan",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 620px,
+        height: 42px,
+        layout: {stack: {direction: .column}},
+        padding: [0px, 0px, 0px, 29.88px],
+        children: layerSampleBillingPeriod,
+
+        layerSampleBillingPeriod = frame {
+          title: "Sample billing period",
+          width: 560.25px,
+          height: 42px,
+          fill: palette.semantic.muted,
+          border: specimenPaint.colors.pair-d353165f7fa4d1,
+          corner-radius: 21px,
+          children: [layerSpan, layerMonthly, layerAnnual],
+
+          layerSpan = frame {
+            left: 1px,
+            top: 1px,
+            width: 558.25px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 21px,
+            overflow: .clip,
+            padding: [3px, 0px, 0px, 279px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 276px,
+              height: 34px,
+              fill: palette.semantic.card,
+              shadow: [
+                {
+                  drop-shadow: {
+                    color: specimenPaint.colors.pair-25842bf24b3a5f,
+                    offset: point(0px, 2px),
+                    blur-radius: 6px,
+                    spread: 0px
+                  }
+                },
+                {
+                  drop-shadow: {
+                    color: specimenPaint.colors.pair-ea70551b1dc6de,
+                    offset: point(0px, 1px),
+                    blur-radius: 2px,
+                    spread: 0px
+                  }
+                },
+                {
+                  drop-shadow: {
+                    color: specimenPaint.colors.pair-d0c0ad5b8ddb7a,
+                    offset: point(0px, 0px),
+                    blur-radius: 0px,
+                    spread: 1px
+                  }
+                }
+              ],
+              corner-radius: 17px
+            }
+          }
+
+          layerMonthly = frame {
+            title: "Monthly",
+            left: 4px,
+            top: 4px,
+            width: 276.13px,
+            height: 34px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 17px,
+            padding: [5.33px, 0px, 0px, 108.39px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 59.33px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 59.33px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 74.98px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Monthly",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerAnnual = frame {
+            title: "Annual",
+            left: 280.12px,
+            top: 4px,
+            width: 276.13px,
+            height: 34px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 17px,
+            padding: [5.33px, 0px, 0px, 112.84px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 50.44px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 50.44px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 64.04px,
+                  fill: palette.semantic.foreground,
+                  contents: "Annual",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerStrong, layerP, layerP2, layerP3],
+
+        layerStrong = frame {
+          width: 620px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -24.44px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 137.09px,
+            fill: palette.semantic.foreground,
+            contents: "ARS 360,000",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          layerText2 = text {
+            width: 83.35px,
+            fill: palette.semantic.foreground,
+            contents: "per year",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+        }
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -19.97px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 95.52px,
+            fill: palette.semantic.muted-foreground,
+            contents: "ARS 30,000",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 169.91px,
+            fill: palette.semantic.muted-foreground,
+            contents: "per month equivalent.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP2 = frame {
+          width: 620px,
+          height: 18.98px,
+          children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+          layerText = text {
+            left: 0px,
+            top: 1px,
+            width: 125.82px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Annual savings:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 100.67px,
+            top: 1px,
+            width: 95.1px,
+            fill: palette.semantic.muted-foreground,
+            contents: "ARS 72,000",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 176.36px,
+            top: 1px,
+            width: 76.96px,
+            fill: palette.semantic.muted-foreground,
+            contents: "per year (",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 237.3px,
+            top: 1px,
+            width: 33.29px,
+            fill: palette.semantic.muted-foreground,
+            contents: "16.7",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 262.73px,
+            top: 1px,
+            width: 24.48px,
+            fill: palette.semantic.muted-foreground,
+            contents: "%).",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP3 = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 400.83px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Sample figures only; this is not an offer or billing integration.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}

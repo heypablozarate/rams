@@ -1,0 +1,1187 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "controls/command-search.elyx" as search
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/search-layout.elyx" as searchLayout
+import "tokens/elevation.elyx" as elevation
+import "resources/assets/catalog/vectors/189b35ab434d53.svg" as closeGlyph
+
+export documentationSearch = frame {
+  title: "Búsqueda global de documentación",
+  doc: "Global CommandDialog in src/App.tsx. The field shares the Command control and opens focused. Desktop and Compact geometry follows the browser measurements. Specimens show the initial entries, an unmatched query, the Typography result, and the scrolled Components group. The 320px Wide specimen uses a 32px root.",
+  width: .auto,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 108px}},
+  children: [initial, noResults, typography, components, wideText200],
+
+  initial = frame {
+    layout: {stack: {item-gap: 108px}},
+    children: [desktop, compact]
+  }
+
+  noResults = frame {
+    layout: {stack: {item-gap: 108px}},
+    children: [desktopNoResults, compactNoResults]
+  }
+
+  typography = frame {
+    layout: {stack: {item-gap: 108px}},
+    children: [desktopTypography, compactTypography]
+  }
+
+  components = frame {
+    layout: {stack: {item-gap: 108px}},
+    children: [desktopComponents, compactComponents]
+  }
+
+  @variants(desktopNoResults, desktopTypography, desktopComponents, wideText200)
+  desktop = frame {
+    title: "Escritorio",
+    caption: "828 px · Foco inicial en búsqueda",
+    meta: {
+      density: "default",
+      initialFocus: "Search documentation",
+      source: "src/App.tsx#CommandDialog",
+      viewportWidth: 828
+    },
+    width: searchLayout.documentationGeometry.dialog-width,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    shadow: [
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-1,
+          offset: point(0px, elevation.length.floating-1-offset),
+          blur-radius: elevation.length.floating-1-blur
+        }
+      },
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-2,
+          offset: point(0px, elevation.length.floating-2-offset),
+          blur-radius: elevation.length.floating-2-blur
+        }
+      }
+    ],
+    corner-radius: metrics.radii.surface,
+    overflow: .clip,
+    padding: metrics.insets.border,
+    children: [header, command, results],
+
+    header = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          align-items: .center,
+          item-gap: searchLayout.documentationGeometry.header-gap
+        }
+      },
+      padding: [
+        searchLayout.geometry.command-wrap-padding,
+        searchLayout.geometry.command-wrap-padding,
+        0px
+      ],
+      children: [heading, close],
+
+      heading = text {
+        meta: {sourceWeight: 550},
+        width: 100%,
+        fill: palette.semantic.foreground,
+        contents: "Search documentation",
+        font-size: searchLayout.documentationType.title,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium",
+        line-height: metrics.typeLineHeight.title-leading,
+        letter-spacing: metrics.typeTracking.title-tracking-small
+      }
+
+      close = frame {
+        title: "Close",
+        width: layoutRoles.nativeControlHeight.default-sm,
+        height: layoutRoles.nativeControlHeight.default-sm,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: metrics.radii.control,
+        children: glyph,
+
+        glyph = asset {
+          width: searchLayout.geometry.documentation-glyph,
+          height: searchLayout.geometry.documentation-glyph,
+          fill: palette.semantic.foreground,
+          contents: closeGlyph
+        }
+      }
+    }
+
+    command = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.popover,
+      children: [inputWrap, divider],
+
+      inputWrap = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: searchLayout.geometry.command-wrap-padding,
+        children: field,
+
+        field = frame : search.commandSearchField {
+          title: "Búsqueda de documentación",
+          width: 100%,
+          padding-left: searchLayout.geometry.documentation-inline-padding,
+          padding-right: searchLayout.geometry.documentation-inline-padding,
+          border[0].color: palette.semantic.ring,
+          border[0].width: searchLayout.geometry.focus-width,
+          layout.stack.item-gap: searchLayout.geometry.documentation-gap,
+
+          layerSvg {
+            width: searchLayout.geometry.documentation-glyph,
+            height: searchLayout.geometry.documentation-glyph
+          }
+
+          valueSlot {
+            layerValue {
+              contents: "Find a component or documentation page…",
+              font-size: searchLayout.typeSize.documentation
+            }
+          }
+        }
+      }
+
+      divider = frame {
+        width: 100%,
+        height: metrics.insets.border,
+        fill: palette.semantic.border
+      }
+    }
+
+    results = frame {
+      width: 100%,
+      height: .auto,
+      max-height: searchLayout.geometry.command-list-max-block,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.popover,
+      overflow: .clip,
+      padding: searchLayout.geometry.command-list-inset,
+      children: [
+        entryDocumentation,
+        entryInstallation,
+        entryColorGuide,
+        entryTypography,
+        entrySpacing,
+        entryLayoutGuide,
+        entryShape,
+        entryElevationGuide,
+        entryMotion,
+        entryAccessibility,
+        entryBrand,
+        entryLicenses
+      ],
+
+      entryDocumentation = frame {
+        width: 100%,
+        min-height: searchLayout.documentationGeometry.group-height,
+        layout: {stack: {align-items: .center}},
+        padding: [0px, searchLayout.documentationGeometry.group-inset],
+        children: label,
+
+        label = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Documentation",
+          font-size: searchLayout.documentationType.group,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular",
+          line-height: searchLayout.documentationType.menu-leading
+        }
+      }
+
+      entryInstallation = frame : desktopResult {
+        corner-radius: metrics.radii.menu-item,
+        fill[0].color: palette.semantic.accent,
+
+        resultCategory {
+          contents: "Get started"
+        }
+
+        resultLabel {
+          contents: "Installation"
+        }
+      }
+
+      entryColorGuide = frame : desktopResult {
+        resultLabel {
+          contents: "Color"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryTypography = frame : desktopResult {
+        resultLabel {
+          contents: "Typography"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entrySpacing = frame : desktopResult {
+        resultLabel {
+          contents: "Spacing and sizing"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryLayoutGuide = frame : desktopResult {
+        resultLabel {
+          contents: "Grid and responsive layout"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryShape = frame : desktopResult {
+        resultLabel {
+          contents: "Shape and radii"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryElevationGuide = frame : desktopResult {
+        resultLabel {
+          contents: "Elevation"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryMotion = frame : desktopResult {
+        resultLabel {
+          contents: "Motion"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryAccessibility = frame : desktopResult {
+        resultLabel {
+          contents: "Accessibility integration checks"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryBrand = frame : desktopResult {
+        resultLabel {
+          contents: "Brand"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryLicenses = frame : desktopResult {
+        resultLabel {
+          contents: "Licenses and provenance"
+        }
+
+        resultCategory {
+          contents: "Project"
+        }
+      }
+    }
+  }
+
+  @variants(compactNoResults, compactTypography, compactComponents)
+  compact = frame {
+    title: "Móvil",
+    caption: "390 px · Compact con foco inicial",
+    meta: {
+      density: "compact",
+      initialFocus: "Search documentation",
+      source: "src/App.tsx#CommandDialog",
+      viewportWidth: 390
+    },
+    width: searchLayout.documentationGeometry.compact-dialog-width,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    shadow: [
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-1,
+          offset: point(0px, elevation.length.floating-1-offset),
+          blur-radius: elevation.length.floating-1-blur
+        }
+      },
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-2,
+          offset: point(0px, elevation.length.floating-2-offset),
+          blur-radius: elevation.length.floating-2-blur
+        }
+      }
+    ],
+    corner-radius: metrics.radii.surface,
+    overflow: .clip,
+    padding: metrics.insets.border,
+    children: [header, command, results],
+
+    header = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          align-items: .center,
+          item-gap: searchLayout.documentationGeometry.header-gap
+        }
+      },
+      padding: [
+        searchLayout.geometry.compact-wrap-padding,
+        searchLayout.geometry.compact-wrap-padding,
+        0px
+      ],
+      children: [heading, close],
+
+      heading = text {
+        meta: {sourceWeight: 550},
+        width: 100%,
+        fill: palette.semantic.foreground,
+        contents: "Search documentation",
+        font-size: searchLayout.documentationType.compact-title,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium",
+        line-height: metrics.typeLineHeight.title-leading,
+        letter-spacing: metrics.typeTracking.title-tracking-small
+      }
+
+      close = frame {
+        title: "Close",
+        width: layoutRoles.nativeControlHeight.compact-sm,
+        height: layoutRoles.nativeControlHeight.compact-sm,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        corner-radius: metrics.radii.control,
+        children: glyph,
+
+        glyph = asset {
+          width: searchLayout.geometry.mobile-glyph,
+          height: searchLayout.geometry.mobile-glyph,
+          fill: palette.semantic.foreground,
+          contents: closeGlyph
+        }
+      }
+    }
+
+    command = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.popover,
+      children: [inputWrap, divider],
+
+      inputWrap = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: searchLayout.geometry.compact-wrap-padding,
+        children: field,
+
+        field = frame : search.commandSearchField {
+          title: "Búsqueda de documentación",
+          width: 100%,
+          height: searchLayout.geometry.compact-height,
+          padding-left: searchLayout.geometry.mobile-inline-padding,
+          padding-right: searchLayout.geometry.mobile-inline-padding,
+          border[0].color: palette.semantic.ring,
+          border[0].width: searchLayout.geometry.focus-width,
+          layout.stack.item-gap: searchLayout.geometry.mobile-gap,
+
+          layerSvg {
+            width: searchLayout.geometry.mobile-glyph,
+            height: searchLayout.geometry.mobile-glyph
+          }
+
+          valueSlot {
+            layerValue {
+              contents: "Find a component or documentation page…",
+              font-size: searchLayout.typeSize.mobile
+            }
+          }
+        }
+      }
+
+      divider = frame {
+        width: 100%,
+        height: metrics.insets.border,
+        fill: palette.semantic.border
+      }
+    }
+
+    results = frame {
+      width: 100%,
+      height: .auto,
+      max-height: searchLayout.geometry.command-list-max-block,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.popover,
+      overflow: .clip,
+      padding: searchLayout.geometry.command-list-inset,
+      children: [
+        entryDocumentation,
+        entryInstallation,
+        entryColorGuide,
+        entryTypography,
+        entrySpacing,
+        entryLayoutGuide,
+        entryShape,
+        entryElevationGuide,
+        entryMotion,
+        entryAccessibility,
+        entryBrand,
+        entryLicenses
+      ],
+
+      entryDocumentation = frame {
+        width: 100%,
+        min-height: searchLayout.documentationGeometry.compact-group-height,
+        layout: {stack: {align-items: .center}},
+        padding: [0px, searchLayout.documentationGeometry.compact-group-inset],
+        children: label,
+
+        label = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Documentation",
+          font-size: searchLayout.documentationType.compact-group,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular",
+          line-height: searchLayout.documentationType.menu-leading
+        }
+      }
+
+      entryInstallation = frame : compactResult {
+        corner-radius: metrics.radii.menu-item,
+        fill[0].color: palette.semantic.accent,
+
+        resultCategory {
+          contents: "Get started"
+        }
+
+        resultLabel {
+          contents: "Installation"
+        }
+      }
+
+      entryColorGuide = frame : compactResult {
+        resultLabel {
+          contents: "Color"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryTypography = frame : compactResult {
+        resultLabel {
+          contents: "Typography"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entrySpacing = frame : compactResult {
+        resultLabel {
+          contents: "Spacing and sizing"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryLayoutGuide = frame : compactResult {
+        resultLabel {
+          contents: "Grid and responsive layout"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryShape = frame : compactResult {
+        resultLabel {
+          contents: "Shape and radii"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryElevationGuide = frame : compactResult {
+        resultLabel {
+          contents: "Elevation"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryMotion = frame : compactResult {
+        resultLabel {
+          contents: "Motion"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryAccessibility = frame : compactResult {
+        resultLabel {
+          contents: "Accessibility integration checks"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryBrand = frame : compactResult {
+        resultLabel {
+          contents: "Brand"
+        }
+
+        resultCategory {
+          contents: "Foundation"
+        }
+      }
+
+      entryLicenses = frame : compactResult {
+        resultLabel {
+          contents: "Licenses and provenance"
+        }
+
+        resultCategory {
+          contents: "Project"
+        }
+      }
+    }
+  }
+
+  desktopNoResults = frame : desktop {
+    caption: "828 px · Sin resultados",
+
+    results {
+      overrides: [
+        insert(emptyDesktop, after = .nil),
+        remove(desktop.results.entryBrand),
+        remove(desktop.results.entryDocumentation),
+        remove(desktop.results.entryShape),
+        remove(desktop.results.entryMotion),
+        remove(desktop.results.entryElevationGuide),
+        remove(desktop.results.entryLayoutGuide),
+        remove(desktop.results.entrySpacing),
+        remove(desktop.results.entryColorGuide),
+        remove(desktop.results.entryAccessibility),
+        remove(desktop.results.entryInstallation),
+        remove(desktop.results.entryLicenses),
+        remove(desktop.results.entryTypography)
+      ]
+    }
+
+    command {
+      inputWrap {
+        field {
+          valueSlot {
+            layerValue {
+              fill[0].color: palette.semantic.foreground,
+              contents: "no-such-document-xyz"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  desktopTypography = frame : desktop {
+    caption: "828 px · Resultado seleccionado",
+
+    results {
+      overrides: [
+        remove(desktop.results.entryBrand),
+        remove(desktop.results.entryShape),
+        remove(desktop.results.entryMotion),
+        remove(desktop.results.entryElevationGuide),
+        remove(desktop.results.entryLayoutGuide),
+        remove(desktop.results.entrySpacing),
+        remove(desktop.results.entryColorGuide),
+        remove(desktop.results.entryAccessibility),
+        remove(desktop.results.entryInstallation),
+        remove(desktop.results.entryLicenses)
+      ],
+
+      entryTypography {
+        fill[0].color: palette.semantic.accent,
+        corner-radius: metrics.radii.menu-item
+      }
+    }
+
+    command {
+      inputWrap {
+        field {
+          valueSlot {
+            layerValue {
+              fill[0].color: palette.semantic.foreground,
+              contents: "Typography"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  compactNoResults = frame : compact {
+    caption: "390 px · Compact · Sin resultados",
+
+    results {
+      overrides: [
+        insert(emptyCompact, after = .nil),
+        remove(compact.results.entryLicenses),
+        remove(compact.results.entryMotion),
+        remove(compact.results.entryBrand),
+        remove(compact.results.entrySpacing),
+        remove(compact.results.entryAccessibility),
+        remove(compact.results.entryLayoutGuide),
+        remove(compact.results.entryColorGuide),
+        remove(compact.results.entryTypography),
+        remove(compact.results.entryShape),
+        remove(compact.results.entryInstallation),
+        remove(compact.results.entryElevationGuide),
+        remove(compact.results.entryDocumentation)
+      ]
+    }
+
+    command {
+      inputWrap {
+        field {
+          valueSlot {
+            layerValue {
+              fill[0].color: palette.semantic.foreground,
+              contents: "no-such-document-xyz"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  compactTypography = frame : compact {
+    caption: "390 px · Compact · Resultado seleccionado",
+
+    results {
+      overrides: [
+        remove(compact.results.entryLicenses),
+        remove(compact.results.entryMotion),
+        remove(compact.results.entryBrand),
+        remove(compact.results.entrySpacing),
+        remove(compact.results.entryAccessibility),
+        remove(compact.results.entryLayoutGuide),
+        remove(compact.results.entryColorGuide),
+        remove(compact.results.entryShape),
+        remove(compact.results.entryInstallation),
+        remove(compact.results.entryElevationGuide)
+      ],
+
+      entryTypography {
+        fill[0].color: palette.semantic.accent,
+        corner-radius: metrics.radii.menu-item
+      }
+    }
+
+    command {
+      inputWrap {
+        field {
+          valueSlot {
+            layerValue {
+              fill[0].color: palette.semantic.foreground,
+              contents: "Typography"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  desktopComponents = frame : desktop {
+    caption: "828 px · Lista desplazada a Components",
+
+    results {
+      overrides: [
+        insert(desktopComponentsList, after = .nil),
+        remove(desktop.results.entryBrand),
+        remove(desktop.results.entryDocumentation),
+        remove(desktop.results.entryShape),
+        remove(desktop.results.entryMotion),
+        remove(desktop.results.entryElevationGuide),
+        remove(desktop.results.entryLayoutGuide),
+        remove(desktop.results.entrySpacing),
+        remove(desktop.results.entryColorGuide),
+        remove(desktop.results.entryAccessibility),
+        remove(desktop.results.entryInstallation),
+        remove(desktop.results.entryLicenses),
+        remove(desktop.results.entryTypography)
+      ]
+    }
+  }
+
+  desktopComponentsList = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      entryComponents,
+      entryButton,
+      entryButtonGroup,
+      entryToggle,
+      entryToggleGroup,
+      entryInput,
+      entryTextarea,
+      entryLabel
+    ],
+
+    entryComponents = frame {
+      width: 100%,
+      min-height: searchLayout.documentationGeometry.group-height,
+      layout: {stack: {align-items: .center}},
+      padding: [0px, searchLayout.documentationGeometry.group-inset],
+      children: label,
+
+      label = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "Components",
+        font-size: searchLayout.documentationType.group,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular",
+        line-height: searchLayout.documentationType.menu-leading
+      }
+    }
+
+    entryButton = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Button"
+      }
+    }
+
+    entryButtonGroup = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Button Group"
+      }
+    }
+
+    entryToggle = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Toggle"
+      }
+    }
+
+    entryToggleGroup = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Toggle Group"
+      }
+    }
+
+    entryInput = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Input"
+      }
+    }
+
+    entryTextarea = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Textarea"
+      }
+    }
+
+    entryLabel = frame : desktopResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Label"
+      }
+    }
+  }
+
+  compactComponents = frame : compact {
+    caption: "390 px · Lista desplazada a Components",
+
+    results {
+      overrides: [
+        insert(compactComponentsList, after = .nil),
+        remove(compact.results.entryLicenses),
+        remove(compact.results.entryMotion),
+        remove(compact.results.entryBrand),
+        remove(compact.results.entrySpacing),
+        remove(compact.results.entryAccessibility),
+        remove(compact.results.entryLayoutGuide),
+        remove(compact.results.entryColorGuide),
+        remove(compact.results.entryTypography),
+        remove(compact.results.entryShape),
+        remove(compact.results.entryInstallation),
+        remove(compact.results.entryElevationGuide),
+        remove(compact.results.entryDocumentation)
+      ]
+    }
+  }
+
+  compactComponentsList = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [
+      entryComponents,
+      entryButton,
+      entryButtonGroup,
+      entryToggle,
+      entryToggleGroup,
+      entryInput,
+      entryTextarea,
+      entryLabel,
+      entryField
+    ],
+
+    entryComponents = frame {
+      width: 100%,
+      min-height: searchLayout.documentationGeometry.compact-group-height,
+      layout: {stack: {align-items: .center}},
+      padding: [0px, searchLayout.documentationGeometry.compact-group-inset],
+      children: label,
+
+      label = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "Components",
+        font-size: searchLayout.documentationType.compact-group,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular",
+        line-height: searchLayout.documentationType.menu-leading
+      }
+    }
+
+    entryButton = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Button"
+      }
+    }
+
+    entryButtonGroup = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Button Group"
+      }
+    }
+
+    entryToggle = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Toggle"
+      }
+    }
+
+    entryToggleGroup = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Toggle Group"
+      }
+    }
+
+    entryInput = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Input"
+      }
+    }
+
+    entryTextarea = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Textarea"
+      }
+    }
+
+    entryLabel = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Label"
+      }
+    }
+
+    entryField = frame : compactResult {
+      resultCategory {
+        display: .none
+      }
+
+      resultLabel {
+        contents: "Field"
+      }
+    }
+  }
+
+  // CSS viewport caps and font metrics measured at 320px wide with a 32px root.
+  wideText200 = frame : desktop {
+    title: "Texto ampliado",
+    caption: "320 px · Wide · Texto al 200 %",
+    meta: {
+      density: "wide",
+      initialFocus: "Search documentation",
+      source: "src/App.tsx#CommandDialog",
+      textZoom: 200,
+      viewportWidth: 320
+    },
+    width: 272px,
+    corner-radius: 68px,
+
+    results {
+      overrides: [
+        remove(desktop.results.entryBrand),
+        remove(desktop.results.entryDocumentation),
+        remove(desktop.results.entryShape),
+        remove(desktop.results.entryMotion),
+        remove(desktop.results.entryElevationGuide),
+        remove(desktop.results.entryLayoutGuide),
+        remove(desktop.results.entrySpacing),
+        remove(desktop.results.entryColorGuide),
+        remove(desktop.results.entryAccessibility),
+        remove(desktop.results.entryLicenses),
+        remove(desktop.results.entryTypography)
+      ],
+      height: 113px,
+      padding-top: 0px,
+      padding-left: 12px,
+      padding-bottom: 0px,
+      padding-right: 12px,
+
+      entryInstallation {
+        min-height: 152px,
+        corner-radius: 36px,
+        padding-top: 20px,
+        padding-left: 24px,
+        padding-bottom: 20px,
+        padding-right: 24px,
+
+        resultCategory {
+          width: 85px,
+          contents: "Get\nstarte\nd",
+          font-size: 28,
+          line-height: 1.33
+        }
+
+        resultLabel {
+          width: 93px,
+          contents: "Install\nation",
+          font-size: 32
+        }
+      }
+    }
+
+    command {
+      inputWrap {
+        padding-top: 16px,
+        padding-left: 16px,
+        padding-bottom: 16px,
+        padding-right: 16px,
+
+        field {
+          height: 96px,
+          layout.stack.item-gap: 24px,
+          corner-radius: 36px,
+          padding-left: 16px,
+          padding-right: 16px,
+
+          valueSlot {
+            layerValue {
+              font-size: 32
+            }
+          }
+
+          layerSvg {
+            width: 32px,
+            height: 32px
+          }
+        }
+      }
+    }
+
+    header {
+      layout.stack.item-gap: 24px,
+      padding-top: 16px,
+      padding-left: 16px,
+      padding-right: 16px,
+
+      close {
+        width: 96px,
+        height: 96px,
+        corner-radius: 36px,
+
+        glyph {
+          width: 32px,
+          height: 32px
+        }
+      }
+
+      heading {
+        width: 118px,
+        contents: "Searc\nh\ndocu\nmenta\ntion",
+        font-size: 40
+      }
+    }
+  }
+
+  emptyDesktop = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: layoutRoles.surfacePadding.default-828,
+    children: message,
+
+    message = text {
+      width: 100%,
+      fill: palette.semantic.muted-foreground,
+      contents: "No results.",
+      font-size: layoutRoles.typeSize.default-828-control,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular",
+      line-height: searchLayout.documentationType.menu-leading,
+      align: .center
+    }
+  }
+
+  emptyCompact = frame : emptyDesktop {
+    padding-top: layoutRoles.surfacePadding.compact-390,
+    padding-left: layoutRoles.surfacePadding.compact-390,
+    padding-bottom: layoutRoles.surfacePadding.compact-390,
+    padding-right: layoutRoles.surfacePadding.compact-390,
+
+    message {
+      font-size: layoutRoles.typeSize.compact-390-control
+    }
+  }
+
+  desktopResult = frame {
+    width: 100%,
+    min-height: searchLayout.documentationGeometry.result-height,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    padding: [0px, searchLayout.documentationGeometry.result-inset],
+    children: [resultLabel, resultCategory],
+
+    resultLabel = text {
+      fill: palette.semantic.popover-foreground,
+      contents: "",
+      font-size: searchLayout.documentationType.result,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular",
+      line-height: searchLayout.documentationType.menu-leading
+    }
+
+    resultCategory = text {
+      fill: palette.semantic.muted-foreground,
+      contents: "",
+      font-size: searchLayout.documentationType.group,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular",
+      line-height: searchLayout.documentationType.menu-leading
+    }
+  }
+
+  compactResult = frame : desktopResult {
+    min-height: searchLayout.documentationGeometry.compact-result-height,
+    padding-top: 0px,
+    padding-left: searchLayout.documentationGeometry.compact-result-inset,
+    padding-bottom: 0px,
+    padding-right: searchLayout.documentationGeometry.compact-result-inset,
+
+    resultLabel {
+      font-size: searchLayout.documentationType.compact-result
+    }
+
+    resultCategory {
+      font-size: searchLayout.documentationType.compact-group
+    }
+  }
+}

@@ -1,0 +1,198 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/199aa43a40c041.svg" as arta81d75362ac74a
+
+title = text {
+  left: 48px,
+  top: 30px,
+  fill: palette.semantic.foreground,
+  contents: "Select · Short list",
+  font-size: 36,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+compact = frame {
+  title: "Compact · 390 px",
+  meta: {density: "compact", variant: "baseline-select-demo"},
+  left: 48px,
+  top: 108px,
+  width: 398px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [layerLabel, layerSelectTrigger],
+
+      layerLabel = frame {
+        width: 100%,
+        height: 21.11px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 164.73px,
+          fill: palette.semantic.foreground,
+          contents: "Paper for the edition",
+          font-size: layoutRoles.typeSize.compact-390-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerSelectTrigger = frame {
+        title: "select-trigger",
+        width: 100%,
+        height: 36px,
+        layout: {stack: {align-items: .center, item-gap: 177.64px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.input,
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0px, 0.01px, 13px],
+        children: [layerSelectValue, layerSpan],
+
+        layerSelectValue = frame {
+          title: "select-value",
+          width: 130.36px,
+          height: 22.39px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 162.34px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan = frame {
+          width: 16px,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 16px,
+            height: 16px,
+            fill: palette.semantic.foreground,
+            contents: arta81d75362ac74a
+          }
+        }
+      }
+    }
+  }
+}
+
+wide = frame {
+  title: "Wide · 1180 px",
+  meta: {density: "wide", variant: "baseline-select-demo"},
+  left: 526px,
+  top: 108px,
+  width: 432px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [layerLabel, layerSelectTrigger],
+
+      layerLabel = frame {
+        width: 100%,
+        height: 26.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 199.83px,
+          fill: palette.semantic.foreground,
+          contents: "Paper for the edition",
+          font-size: layoutRoles.typeSize.wide-1180-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerSelectTrigger = frame {
+        title: "select-trigger",
+        width: 100%,
+        height: 54px,
+        layout: {stack: {align-items: .center, item-gap: 188.56px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.input,
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0px, 0px, 16.36px],
+        children: [layerSelectValue, layerSpan],
+
+        layerSelectValue = frame {
+          title: "select-value",
+          width: 144.94px,
+          height: 24.91px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 176.94px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm",
+            font-size: layoutRoles.typeSize.wide-1180-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan = frame {
+          width: 17.78px,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 17.78px,
+            height: 17.78px,
+            fill: palette.semantic.foreground,
+            contents: arta81d75362ac74a
+          }
+        }
+      }
+    }
+  }
+}

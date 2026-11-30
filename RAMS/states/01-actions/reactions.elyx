@@ -1,0 +1,3779 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/01-actions/reactions.elyx" as library
+import "resources/assets/catalog/vectors/b521ae51984cec.svg" as artb521ae51984cec
+import "resources/assets/catalog/vectors/4856808b4b3a47.svg" as art4856808b4b3a47
+import "resources/assets/catalog/vectors/ad728acd5f65fd.svg" as artad728acd5f65fd
+import "resources/assets/catalog/vectors/b6954e9d77f227.svg" as artb6954e9d77f227
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/00eb3ab136d28f.svg" as art00eb3ab136d28f
+import "resources/assets/catalog/vectors/0257e7ea1a8daa.svg" as art0257e7ea1a8daa
+import "resources/assets/states/120c585df1ca41.svg" as art120c585df1ca41
+import "resources/assets/states/3456002783a522.svg" as art3456002783a522
+import "resources/assets/catalog/vectors/5741befc21712a.svg" as art5741befc21712a
+import "resources/assets/states/7226d8904f7dd3.svg" as art7226d8904f7dd3
+import "resources/assets/states/d31616db26a19a.svg" as artd31616db26a19a
+import "resources/assets/catalog/vectors/f0b7a6bb41ab8d.svg" as artf0b7a6bb41ab8d
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionReactions
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Reactions",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionReactions = frame {
+  title: "Reaction counts and picker",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state6]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state7]
+  }
+
+  stateRow4 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen7, stateSpecimen8]
+  }
+
+  stateSpecimen9 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption9, state8]
+  }
+
+  stateSpecimen10 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption10, state9]
+  }
+
+  stateRow5 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen9, stateSpecimen10]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateRow4, stateRow5]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Reaction counts and picker",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionReactions {}
+
+  stateCaption2 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Selector de reacciones",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Selector de reacciones",
+    meta: {
+      source: "recipe",
+      state: "picker",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerSaltaSampleProofAcknowledgments, layerDiv],
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        left: 7px,
+        top: 7px,
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: 6px}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.secondary,
+              border: statePaint.colors.tone-ded0cf43bfb231,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.foreground,
+                    contents: art0257e7ea1a8daa
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 119px,
+        top: 115px,
+        width: 167.34px,
+        height: 85.98px,
+        layout: {stack: {direction: .column}},
+        children: layerDialog,
+
+        layerDialog = frame {
+          width: 167.34px,
+          height: 85.98px,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 5px}
+          },
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          shadow: [
+            {
+              drop-shadow: {
+                color: rgb(0%, 0%, 0%, 4.5%),
+                offset: point(0px, 3px),
+                blur-radius: 10px,
+                spread: 0px
+              }
+            },
+            {
+              drop-shadow: {
+                color: statePaint.colors.tone-f5fc0cc835b6fc,
+                offset: point(0px, 20px),
+                blur-radius: 48px,
+                spread: 0px
+              }
+            }
+          ],
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [11px, 0px, 0px],
+          children: [layerToolbar, layerDiv],
+
+          layerToolbar = frame {
+            width: 124px,
+            height: 40px,
+            children: [
+              layerSpan,
+              layerRegistrationClear,
+              layerProofReadable,
+              layerFoldSequenceReady
+            ],
+
+            layerSpan = frame {
+              left: 0px,
+              top: 0px,
+              width: 40px,
+              height: 40px,
+              fill: palette.semantic.secondary,
+              corner-radius: 999px
+            }
+
+            layerRegistrationClear = frame {
+              left: 0px,
+              top: 0px,
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 999px,
+              padding: [10px, 0px, 0px, 10px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 20px,
+                  height: 20px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art3456002783a522
+                }
+              }
+            }
+
+            layerProofReadable = frame {
+              left: 42px,
+              top: 0px,
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 999px,
+              padding: [10px, 0px, 0px, 10px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 20px,
+                  height: 20px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art120c585df1ca41
+                }
+              }
+            }
+
+            layerFoldSequenceReady = frame {
+              left: 84px,
+              top: 0px,
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 999px,
+              padding: [10px, 0px, 0px, 10px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 20px,
+                  height: 20px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artd31616db26a19a
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: 145.34px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 18.41px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 108.53px,
+              height: 18.98px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 108.53px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 125.72px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Registration clear",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Reacción propia contabilizada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Reacción propia contabilizada",
+    meta: {
+      source: "recipe",
+      state: "reacted",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerSaltaSampleProofAcknowledgments,
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: layoutRoles.reactions.pill-gap}},
+            children: [
+              layerRegistrationClear4ReactionsIncludingYours,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+
+            layerRegistrationClear4ReactionsIncludingYours = frame {
+              width: 54.47px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: statePaint.colors.tone-f989ac1920370c,
+              border: statePaint.colors.tone-40941cd92c942d,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = frame {
+                  width: 16px,
+                  height: 16px,
+                  children: [lightArtwork, darkArtwork],
+
+                  lightArtwork = asset {
+                    width: 16px,
+                    height: 16px,
+                    opacity: statePaint.artwork.light,
+                    contents: art7226d8904f7dd3
+                  }
+
+                  darkArtwork = asset {
+                    width: 16px,
+                    height: 16px,
+                    opacity: statePaint.artwork.dark,
+                    contents: art00eb3ab136d28f
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 10.47px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 10.47px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 10.47px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.94px,
+                      fill: palette.semantic.foreground,
+                      contents: "4",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Registration clear, 3 reactions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Registration clear, 3 reactions",
+    meta: {
+      source: "browser-click",
+      state: "click-registration-clear-3-reactions-0",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerSaltaSampleProofAcknowledgments,
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: 6px}},
+            children: [
+              layerRegistrationClear4ReactionsIncludingYours,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerRegistrationClear4ReactionsIncludingYours = frame {
+              width: 54.47px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: statePaint.colors.tone-7443a450effd09,
+              border: statePaint.colors.tone-57c1045a2507a0,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = frame {
+                  width: 16px,
+                  height: 16px,
+                  children: [lightArtwork, darkArtwork],
+
+                  lightArtwork = asset {
+                    width: 16px,
+                    height: 16px,
+                    opacity: statePaint.artwork.light,
+                    contents: art7226d8904f7dd3
+                  }
+
+                  darkArtwork = asset {
+                    width: 16px,
+                    height: 16px,
+                    opacity: statePaint.artwork.dark,
+                    contents: art00eb3ab136d28f
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 10.47px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 10.47px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 10.47px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.94px,
+                      fill: palette.semantic.foreground,
+                      contents: "4",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Add reaction",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Add reaction",
+    meta: {
+      source: "browser-focus",
+      state: "focus-add-reaction-3",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerSaltaSampleProofAcknowledgments, layerDiv],
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        left: 7px,
+        top: 7px,
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: 6px}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: [
+                palette.semantic.border,
+                {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                }
+              ],
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 152px,
+        top: 28px,
+        width: 99.83px,
+        height: 33.91px,
+        layout: {stack: {direction: .column}},
+        children: layerTooltipContent,
+
+        layerTooltipContent = frame {
+          width: 99.83px,
+          height: 33.91px,
+          layout: {stack: {}},
+          fill: palette.semantic.foreground,
+          corner-radius: 18px,
+          padding: [8.78px, 0px, 0px, 10.17px],
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 92.61px,
+            fill: palette.semantic.background,
+            contents: "Add reaction",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 45px,
+            top: 33.91px,
+            width: 10px,
+            height: 5px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            children: layerTooltipArrow,
+
+            layerTooltipArrow = frame {
+              width: 10px,
+              height: 5px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.light,
+                contents: artf0b7a6bb41ab8d
+              }
+
+              darkArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.dark,
+                contents: art5741befc21712a
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 732px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Registration clear, 3 reactions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Registration clear, 3 reactions",
+    meta: {
+      source: "browser-focus",
+      state: "focus-registration-clear-3-reactions-0",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 732px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 692px,
+      height: 217.83px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerSaltaSampleProofAcknowledgments, layerDiv],
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        left: 45px,
+        top: 7px,
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: layoutRoles.reactions.pill-gap}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: [
+                palette.semantic.border,
+                {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                }
+              ],
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 7px,
+        top: 28px,
+        width: 128.88px,
+        height: 33.91px,
+        layout: {stack: {direction: .column}},
+        children: layerTooltipContent,
+
+        layerTooltipContent = frame {
+          width: 128.88px,
+          height: 33.91px,
+          layout: {stack: {}},
+          fill: palette.semantic.foreground,
+          corner-radius: 18px,
+          padding: [8.78px, 0px, 0px, 10.17px],
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 125.72px,
+            fill: palette.semantic.background,
+            contents: "Registration clear",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 59.5px,
+            top: 33.91px,
+            width: 10px,
+            height: 5px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            children: layerTooltipArrow,
+
+            layerTooltipArrow = frame {
+              width: 10px,
+              height: 5px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.light,
+                contents: artf0b7a6bb41ab8d
+              }
+
+              darkArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.dark,
+                contents: art5741befc21712a
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Add reaction",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Puntero encima · Add reaction",
+    meta: {
+      source: "browser-hover",
+      state: "hover-add-reaction-3",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerSaltaSampleProofAcknowledgments, layerDiv],
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        left: 7px,
+        top: 7px,
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: 6px}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.secondary,
+              border: statePaint.colors.tone-ded0cf43bfb231,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 152px,
+        top: 28px,
+        width: 99.83px,
+        height: 33.91px,
+        layout: {stack: {direction: .column}},
+        children: layerTooltipContent,
+
+        layerTooltipContent = frame {
+          width: 99.83px,
+          height: 33.91px,
+          layout: {stack: {}},
+          fill: palette.semantic.foreground,
+          corner-radius: 18px,
+          padding: [8.78px, 0px, 0px, 10.17px],
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 92.61px,
+            fill: palette.semantic.background,
+            contents: "Add reaction",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 45px,
+            top: 33.91px,
+            width: 10px,
+            height: 5px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            children: layerTooltipArrow,
+
+            layerTooltipArrow = frame {
+              width: 10px,
+              height: 5px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.light,
+                contents: artf0b7a6bb41ab8d
+              }
+
+              darkArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.dark,
+                contents: art5741befc21712a
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 732px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Registration clear, 3 reactions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Puntero encima · Registration clear, 3 reactions",
+    meta: {
+      source: "browser-hover",
+      state: "hover-registration-clear-3-reactions-0",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 732px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 692px,
+      height: 217.83px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerSaltaSampleProofAcknowledgments, layerDiv],
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        left: 45px,
+        top: 7px,
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: layoutRoles.reactions.pill-gap}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.secondary,
+              border: statePaint.colors.tone-ded0cf43bfb231,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: palette.semantic.foreground,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 7px,
+        top: 28px,
+        width: 128.88px,
+        height: 33.91px,
+        layout: {stack: {direction: .column}},
+        children: layerTooltipContent,
+
+        layerTooltipContent = frame {
+          width: 128.88px,
+          height: 33.91px,
+          layout: {stack: {}},
+          fill: palette.semantic.foreground,
+          corner-radius: 18px,
+          padding: [8.78px, 0px, 0px, 10.17px],
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 125.72px,
+            fill: palette.semantic.background,
+            contents: "Registration clear",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 59.5px,
+            top: 33.91px,
+            width: 10px,
+            height: 5px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            children: layerTooltipArrow,
+
+            layerTooltipArrow = frame {
+              width: 10px,
+              height: 5px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.light,
+                contents: artf0b7a6bb41ab8d
+              }
+
+              darkArtwork = asset {
+                width: 10px,
+                height: 5px,
+                opacity: statePaint.artwork.dark,
+                contents: art5741befc21712a
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption9 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Add reaction",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state8 = frame {
+    title: "Presionado · Add reaction",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-add-reaction-3",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerSaltaSampleProofAcknowledgments,
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: 6px}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.secondary,
+              border: statePaint.colors.tone-ded0cf43bfb231,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption10 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Registration clear, 3 reactions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state9 = frame {
+    title: "Presionado · Registration clear, 3 reactions",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-registration-clear-3-reactions-0",
+      variant: "motion-reactions",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 257.83px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 217.83px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerSaltaSampleProofAcknowledgments,
+
+      layerSaltaSampleProofAcknowledgments = frame {
+        width: 640px,
+        height: 203.83px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -6.98px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 37.36px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Salta",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 306.97px,
+              fill: palette.semantic.foreground,
+              contents: "Sample proof acknowledgments",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 640px,
+          height: 32px,
+          layout: {stack: {direction: .column}},
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: 640px,
+            height: 32px,
+            layout: {stack: {item-gap: layoutRoles.reactions.pill-gap}},
+            children: [
+              layerRegistrationClear3Reactions,
+              layerProofReadable2Reactions,
+              layerFoldSequenceReady1Reaction,
+              layerAddReaction
+            ],
+
+            layerProofReadable2Reactions = frame {
+              width: 53.67px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artad728acd5f65fd
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.67px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.67px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.67px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 13.02px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "2",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerFoldSequenceReady1Reaction = frame {
+              width: 50.94px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: artb521ae51984cec
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 6.94px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 6.94px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 6.94px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 9.91px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "1",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerAddReaction = frame {
+              width: 38px,
+              height: 32px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: 999px,
+              padding: [8px, 0px, 0px, 11px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artb6954e9d77f227
+                  }
+                }
+              }
+            }
+
+            layerRegistrationClear3Reactions = frame {
+              width: 53.63px,
+              height: 32px,
+              layout: {stack: {item-gap: 6px}},
+              fill: palette.semantic.secondary,
+              border: statePaint.colors.tone-ded0cf43bfb231,
+              corner-radius: 999px,
+              padding: [8.11px, 0px, 0px, 10px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art4856808b4b3a47
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 9.63px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 9.63px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 9.63px,
+                    height: 15.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 12.98px,
+                      fill: palette.semantic.foreground,
+                      contents: "3",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 544.59px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The counts are fictional sample tallies, not reactions from people or a shared service.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 272.58px],
+          children: layerText,
+
+          layerText = text {
+            width: 110.12px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset counts",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}

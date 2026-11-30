@@ -1,0 +1,123 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Text Shimmer
+export motionTextShimmer = frame {
+  title: "Pausable text shimmer",
+  meta: {family: "text-shimmer", variant: "motion-text-shimmer"},
+  left: 48px,
+  top: 84px,
+  width: 624px,
+  height: 188.73px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 576px,
+    height: 140.73px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerStatusLabelShimmer,
+
+    layerStatusLabelShimmer = frame {
+      title: "Status label shimmer",
+      width: 576px,
+      height: 140.73px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerDiv, layerButton, layerStatus],
+
+      layerDiv = frame {
+        width: 576px,
+        height: 40.05px,
+        layout: {stack: {direction: .column}},
+        children: layerP,
+
+        layerP = frame {
+          width: 576px,
+          height: 40.05px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 372.73px,
+            height: 40.05px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 372.73px,
+              height: 40.05px,
+              layout: {stack: {direction: .column}},
+              fill: {
+                linear-gradient: {
+                  angle: 180deg,
+                  stops: [
+                    stop(0%, specimenPaint.colors.pair-889402009c5ee5),
+                    stop(100%, specimenPaint.colors.pair-889402009c5ee5)
+                  ]
+                }
+              },
+              children: layerText,
+
+              layerText = text {
+                width: 404.73px,
+                fill: palette.semantic.foreground,
+                contents: "Plate alignment sample",
+                font-size: layoutRoles.typeSize.default-860-3xl,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Black",
+                letter-spacing: -2%
+              }
+            }
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 576px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 240.45px],
+        children: layerText,
+
+        layerText = text {
+          width: 118.96px,
+          fill: palette.semantic.foreground,
+          contents: "Pause sweep",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 576px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 149.14px,
+          fill: palette.semantic.foreground,
+          contents: "Sweep enabled",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

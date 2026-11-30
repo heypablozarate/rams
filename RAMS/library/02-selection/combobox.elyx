@@ -1,0 +1,2735 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/search-layout.elyx" as searchLayout
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/9b85184c16de90.svg" as art08aaa52376e7f3
+import "resources/assets/catalog/vectors/1429a71c7a4e06.svg" as art3bcae316efa504
+import "resources/assets/catalog/vectors/189b35ab434d53.svg" as art43ee90eb2f19e9
+import "resources/assets/catalog/vectors/526a9fed2a4c56.svg" as art547ceb6dd4400f
+import "resources/assets/catalog/vectors/27657a1a97a2bc.svg" as arta7b0edffef18cb
+import "resources/assets/catalog/vectors/199aa43a40c041.svg" as arta81d75362ac74a
+import "resources/assets/catalog/vectors/0257e7ea1a8daa.svg" as artbb43821ef2ad5f
+import "resources/assets/catalog/vectors/b4cc65b0351425.svg" as artc57f11c8730e76
+import "resources/assets/catalog/vectors/19c8fadf836a1b.svg" as artd50a660ba9ace5
+import "controls/command-search.elyx" as search
+
+// Combobox
+export baselineComboboxDemo = frame {
+  title: "Search, select and clear",
+  meta: {family: "combobox", variant: "baseline-combobox-demo"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [layerLabel, layerInputGroup],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.34px],
+        children: layerText,
+
+        layerText = text {
+          width: 108.11px,
+          fill: palette.semantic.foreground,
+          contents: "Paper stock",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerInputGroup = frame {
+        title: "input-group",
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0.99px, 0px, 1px],
+        children: [layerInput, layerInputGroupAddon],
+
+        layerInput = frame {
+          width: 344.88px,
+          height: 43px,
+          overflow: .clip,
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            left: 14.01px,
+            top: 12.24px,
+            width: 348.87px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm",
+            font-size: 15.56,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerInputGroupAddon = frame {
+          title: "input-group-addon",
+          width: 101.13px,
+          height: 35px,
+          layout: {stack: {item-gap: 7.78px}},
+          padding: [0px, 11.67px],
+          children: [layerButton, layerButton2],
+
+          layerButton = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta81d75362ac74a
+            }
+          }
+
+          layerButton2 = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta7b0edffef18cb
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxResponsive = frame {
+  title: "Popover or mobile drawer",
+  meta: {family: "combobox", variant: "baseline-combobox-responsive"},
+  left: 608px,
+  top: 84px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          item-gap: searchLayout.geometry.preview-field-gap
+        }
+      },
+      children: [layerLabel, layerButton],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.34px],
+        children: layerText,
+
+        layerText = text {
+          width: 63.78px,
+          fill: palette.semantic.foreground,
+          contents: "Edition",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Choose an edition",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxDropdownMenu = frame {
+  title: "Menu-to-dialog selection",
+  meta: {family: "combobox", variant: "baseline-combobox-dropdown-menu"},
+  left: 48px,
+  top: 300.34px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [layerP, layerDiv, layerButton],
+
+      layerP = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.69px],
+        children: layerText,
+
+        layerText = text {
+          width: 95.21px,
+          fill: palette.semantic.foreground,
+          contents: "Patio / 07",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 3.69px],
+        children: layerSpan,
+
+        layerSpan = frame {
+          width: 114.17px,
+          height: 20px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 0px,
+            width: 142.43px,
+            fill: palette.semantic.foreground,
+            contents: "No paper label",
+            font-size: 17.13,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.6px, 0px, 13.4px, 169.83px],
+        children: layerText,
+
+        layerText = text {
+          width: 135.25px,
+          fill: palette.semantic.foreground,
+          contents: "Record actions",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export motionCombobox = frame {
+  title: "Animated selection and list height",
+  meta: {family: "combobox", variant: "motion-combobox"},
+  left: 608px,
+  top: 300.34px,
+  width: 860px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 450.27px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerRosarioTrimImposition,
+
+    layerRosarioTrimImposition = frame {
+      title: "Rosario trim imposition",
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [
+        layerHeader,
+        layerDiv,
+        layerCardImposition4CopiesPerSheet,
+        layerOutput
+      ],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        padding: [0px, 0px, 3.69px],
+        children: [layerP, layerStrong],
+
+        layerP = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 173.89px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / edition layout",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 190.91px,
+          height: 20px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 0px,
+            width: 222.91px,
+            fill: palette.semantic.foreground,
+            contents: "One sheet, several cuts",
+            font-size: 17.13,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        children: [layerLabel, layerDiv, layerSpan],
+
+        layerLabel = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 80.61px,
+            fill: palette.semantic.foreground,
+            contents: "Trim size",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          padding: [1px, 16px],
+          children: [layerSvg, layerInput, layerClearSelection, layerSvg2],
+
+          layerSvg = asset {
+            width: 16px,
+            height: 16px,
+            fill: palette.semantic.muted-foreground,
+            contents: artc57f11c8730e76
+          }
+
+          layerInput = frame {
+            width: 696px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            overflow: .clip,
+            padding: [2.41px, 0px, 0px],
+            children: layerValue,
+
+            layerValue = text {
+              title: "Value",
+              width: 728px,
+              fill: palette.semantic.foreground,
+              contents: "Card",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerClearSelection = frame {
+            title: "Clear selection",
+            width: 22px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 3px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 16px,
+              height: 16px,
+              fill: palette.semantic.muted-foreground,
+              contents: artbb43821ef2ad5f
+            }
+          }
+
+          layerSvg2 = asset {
+            width: 16px,
+            height: 16px,
+            fill: palette.semantic.muted-foreground,
+            contents: art547ceb6dd4400f
+          }
+        }
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 564.92px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Poster is unavailable: its 260 × 380 mm trim exceeds the 240 × 330 mm working area.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerCardImposition4CopiesPerSheet = frame {
+        width: 240px,
+        height: 144px,
+        children: [lightArtwork, darkArtwork],
+
+        lightArtwork = asset {
+          width: 240px,
+          height: 144px,
+          opacity: specimenPaint.artwork.light,
+          contents: art3bcae316efa504
+        }
+
+        darkArtwork = asset {
+          width: 240px,
+          height: 144px,
+          opacity: specimenPaint.artwork.dark,
+          contents: art08aaa52376e7f3
+        }
+      }
+
+      layerOutput = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3.39px}},
+        padding: [0px, 0px, 0.01px],
+        children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 20.34px,
+          children: [
+            layerText,
+            layerText2,
+            layerText3,
+            layerText4,
+            layerText5,
+            layerText6
+          ],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 39.13px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Card",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 30.19px,
+            top: 2px,
+            width: 10.47px,
+            fill: palette.semantic.muted-foreground,
+            contents: ":",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 37.08px,
+            top: 2px,
+            width: 23.05px,
+            fill: palette.semantic.muted-foreground,
+            contents: "90",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 54.19px,
+            top: 2px,
+            width: 19.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: "×",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 68.47px,
+            top: 2px,
+            width: 30.81px,
+            fill: palette.semantic.muted-foreground,
+            contents: "140",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText6 = text {
+            left: 91.89px,
+            top: 2px,
+            width: 39.63px,
+            fill: palette.semantic.muted-foreground,
+            contents: "mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan2 = frame {
+          width: 100%,
+          height: 20.34px,
+          children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 89.4px,
+            fill: palette.semantic.muted-foreground,
+            contents: "72 copies ·",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 71.06px,
+            top: 2px,
+            width: 13px,
+            fill: palette.semantic.muted-foreground,
+            contents: "4",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 80px,
+            top: 2px,
+            width: 90.76px,
+            fill: palette.semantic.muted-foreground,
+            contents: "per sheet ·",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 152.16px,
+            top: 2px,
+            width: 19.49px,
+            fill: palette.semantic.muted-foreground,
+            contents: "18",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 166.38px,
+            top: 2px,
+            width: 61px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sheets.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan3 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 148.78px,
+            fill: palette.semantic.muted-foreground,
+            contents: "No spare positions.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan4 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 212.61px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Fixed orientation · no gutters.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+export integrationCombobox = frame {
+  title: "Controlled query and selection",
+  meta: {family: "combobox", variant: "integration-combobox"},
+  left: 48px,
+  top: 886.61px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      padding: [0px, 0px, -0.01px],
+      children: [layerH2, layerLabel, layerInputGroup, layerStatus],
+
+      layerH2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [0px, 0px, 1.86px],
+        children: layerText,
+
+        layerText = text {
+          width: 326.94px,
+          fill: palette.semantic.foreground,
+          contents: "Choose a worksheet paper stock",
+          font-size: layoutRoles.typeSize.default-860-lg,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "SemiBold"
+        }
+      }
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.69px],
+        children: layerText,
+
+        layerText = text {
+          width: 116.89px,
+          fill: palette.semantic.foreground,
+          contents: "Paper stock",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerInputGroup = frame {
+        title: "input-group",
+        width: 100%,
+        height: 45px,
+        layout: {stack: {}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: 1px,
+        children: [layerInput, layerInputGroupAddon],
+
+        layerInput = frame {
+          width: 403px,
+          height: 43px,
+          layout: {stack: {direction: .column}},
+          overflow: .clip,
+          padding: [12.24px, 0px, 0px, 14.01px],
+          children: layerPlaceholder,
+
+          layerPlaceholder = text {
+            title: "Placeholder",
+            width: 406.99px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Search",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerInputGroupAddon = frame {
+          title: "input-group-addon",
+          width: 43px,
+          height: 43px,
+          layout: {stack: {direction: .column}},
+          padding: 4px,
+          children: layerButton,
+
+          layerButton = frame {
+            width: 100%,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 13px,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta81d75362ac74a
+            }
+          }
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 100%,
+        height: 25.69px,
+        children: [layerText, layerText2, layerText3],
+
+        layerText = text {
+          left: 0px,
+          top: 2px,
+          width: 155.75px,
+          fill: palette.semantic.foreground,
+          contents: "Selected stock:",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 125px,
+          top: 2px,
+          width: 49.93px,
+          fill: palette.semantic.foreground,
+          contents: "none",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 163.97px,
+          top: 2px,
+          width: 7.15px,
+          fill: palette.semantic.foreground,
+          contents: ".",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxDemoFiltered = frame {
+  title: "Search, select and clear — Filtrado",
+  meta: {
+    family: "combobox",
+    state: "filtered",
+    variant: "baseline-combobox-demo"
+  },
+  left: 48px,
+  top: 1207.84px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 80.34px,
+    fill: palette.semantic.background,
+    children: [layerDiv, layerDiv2],
+
+    layerDiv = frame {
+      left: 0px,
+      top: 0px,
+      width: 448px,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [layerLabel, layerInputGroup],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.34px],
+        children: layerText,
+
+        layerText = text {
+          width: 108.11px,
+          fill: palette.semantic.foreground,
+          contents: "Paper stock",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerInputGroup = frame {
+        title: "input-group",
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center}},
+        fill: palette.semantic.background,
+        border: [
+          palette.semantic.border,
+          {color: palette.semantic.ring, width: 2px, position: .outside}
+        ],
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0.99px, 0px, 1px],
+        children: [layerInput, layerInputGroupAddon],
+
+        layerInput = frame {
+          width: 344.88px,
+          height: 43px,
+          overflow: .clip,
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            left: 14.01px,
+            top: 12.24px,
+            width: 348.87px,
+            fill: palette.semantic.foreground,
+            contents: "cot",
+            font-size: 15.56,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerInputGroupAddon = frame {
+          title: "input-group-addon",
+          width: 101.13px,
+          height: 35px,
+          layout: {stack: {item-gap: 7.78px}},
+          padding: [0px, 11.67px],
+          children: [layerButton, layerButton2],
+
+          layerButton = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta81d75362ac74a
+            }
+          }
+
+          layerButton2 = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta7b0edffef18cb
+            }
+          }
+        }
+      }
+    }
+
+    layerDiv2 = frame {
+      left: -206px,
+      top: 104.34px,
+      width: 860px,
+      height: 0px,
+      children: layerPresentation,
+
+      layerPresentation = frame {
+        title: "presentation",
+        left: 206px,
+        top: -16.34px,
+        width: 448px,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerComboboxContent,
+
+        layerComboboxContent = frame {
+          title: "combobox-content",
+          width: 100%,
+          height: 53.22px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: 6px,
+          children: layerComboboxList,
+
+          layerComboboxList = frame {
+            title: "combobox-list",
+            width: 100%,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerComboboxItem,
+
+            layerComboboxItem = frame {
+              title: "combobox-item",
+              width: 100%,
+              height: 41.22px,
+              corner-radius: 18px,
+              children: [layerText, layerSpan],
+
+              layerText = text {
+                left: 11.67px,
+                top: 10.72px,
+                width: 157.94px,
+                fill: palette.semantic.foreground,
+                contents: "Cotton / 240 gsm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerSpan = frame {
+                left: 410.72px,
+                top: 12.83px,
+                width: 15.56px,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artd50a660ba9ace5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxDemoNoResults = frame {
+  title: "Search, select and clear — Sin resultados",
+  meta: {
+    family: "combobox",
+    state: "no-results",
+    variant: "baseline-combobox-demo"
+  },
+  left: 608px,
+  top: 1207.84px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 80.34px,
+    fill: palette.semantic.background,
+    children: [layerDiv, layerDiv2],
+
+    layerDiv = frame {
+      left: 0px,
+      top: 0px,
+      width: 448px,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [layerLabel, layerInputGroup],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.34px],
+        children: layerText,
+
+        layerText = text {
+          width: 108.11px,
+          fill: palette.semantic.foreground,
+          contents: "Paper stock",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerInputGroup = frame {
+        title: "input-group",
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center}},
+        fill: palette.semantic.background,
+        border: [
+          palette.semantic.border,
+          {color: palette.semantic.ring, width: 2px, position: .outside}
+        ],
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0.99px, 0px, 1px],
+        children: [layerInput, layerInputGroupAddon],
+
+        layerInput = frame {
+          width: 344.88px,
+          height: 43px,
+          overflow: .clip,
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            left: 14.01px,
+            top: 12.24px,
+            width: 348.87px,
+            fill: palette.semantic.foreground,
+            contents: "xxxxx",
+            font-size: 15.56,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerInputGroupAddon = frame {
+          title: "input-group-addon",
+          width: 101.13px,
+          height: 35px,
+          layout: {stack: {item-gap: 7.78px}},
+          padding: [0px, 11.67px],
+          children: [layerButton, layerButton2],
+
+          layerButton = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta81d75362ac74a
+            }
+          }
+
+          layerButton2 = frame {
+            width: 35px,
+            height: 35px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 9.72px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: arta7b0edffef18cb
+            }
+          }
+        }
+      }
+    }
+
+    layerDiv2 = frame {
+      left: -206px,
+      top: 104.34px,
+      width: 860px,
+      height: 0px,
+      children: layerPresentation,
+
+      layerPresentation = frame {
+        title: "presentation",
+        left: 206px,
+        top: -16.34px,
+        width: 448px,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerComboboxContent,
+
+        layerComboboxContent = frame {
+          title: "combobox-content",
+          width: 100%,
+          height: 93.78px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: 6px,
+          children: layerComboboxEmpty,
+
+          layerComboboxEmpty = frame {
+            title: "combobox-empty",
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            padding: [31px, 0px, 31.78px, 145.09px],
+            children: layerText,
+
+            layerText = text {
+              width: 177.81px,
+              fill: palette.semantic.muted-foreground,
+              contents: "No matching stocks.",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxResponsiveOpen = frame {
+  title: "Popover or mobile drawer — Abierto",
+  meta: {
+    family: "combobox",
+    state: "open",
+    variant: "baseline-combobox-responsive"
+  },
+  left: 48px,
+  top: 1424.18px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 7.66px}},
+    fill: palette.semantic.background,
+    children: [layerDiv, layerDiv2],
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          item-gap: searchLayout.geometry.preview-field-gap
+        }
+      },
+      children: [layerLabel, layerButton],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.34px],
+        children: layerText,
+
+        layerText = text {
+          width: 63.78px,
+          fill: palette.semantic.foreground,
+          contents: "Edition",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Choose an edition",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+
+    layerDiv2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerPopoverContent,
+
+      layerPopoverContent = frame {
+        title: "popover-content",
+        width: 100%,
+        height: 342.42px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.popover,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: 31px,
+        children: layerCommand,
+
+        layerCommand = frame {
+          title: "command",
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.popover,
+          padding: 0px,
+          children: [layerDiv, layerCommandList],
+
+          layerDiv = frame {
+            width: 100%,
+            height: layoutRoles.command.default-860-wrap-height,
+            layout: {stack: {}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            padding: searchLayout.geometry.command-wrap-padding,
+            children: layerInput,
+
+            layerInput = frame : search.commandSearchField {
+              width: 100%,
+              border[0].color: palette.semantic.ring,
+              border[0].width: searchLayout.geometry.focus-width,
+
+              layerSvg {
+                fill[0].color: palette.semantic.popover-foreground
+              }
+
+              valueSlot {
+                layerValue {
+                  contents: "Search edition titles…"
+                }
+              }
+            }
+          }
+
+          layerCommandList = frame {
+            title: "command-list",
+            width: 100%,
+            height: .auto,
+            max-height: searchLayout.geometry.command-list-max-block,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: searchLayout.geometry.command-list-inset,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: 197.42px,
+              layout: {stack: {direction: .column}},
+              children: layerCommandGroup,
+
+              layerCommandGroup = frame {
+                title: "command-group",
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                padding: [0px, 0px, -0.01px],
+                children: [layerDiv, layerGroup],
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  padding: [7.78px, 0px, 8.77px, 10.17px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 124.14px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "Rosario editions",
+                    font-size: layoutRoles.typeSize.default-860-xs,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerGroup = frame {
+                  title: "group",
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  padding: [0px, 0px, 0.01px],
+                  children: [
+                    layerCommandItem,
+                    layerCommandItem2,
+                    layerCommandItem3,
+                    layerCommandItem4
+                  ],
+
+                  layerCommandItem = frame {
+                    title: "command-item",
+                    width: 100%,
+                    height: 41.22px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.muted,
+                    corner-radius: metrics.radii.control,
+                    padding: [10.72px, 0px, 11.5px, 11.67px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 121.81px,
+                      fill: palette.semantic.popover-foreground,
+                      contents: "Barranca / 03",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem2 = frame {
+                    title: "command-item",
+                    width: 100%,
+                    height: 41.22px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.71px, 0px, 11.51px, 11.67px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 86.72px,
+                      fill: palette.semantic.popover-foreground,
+                      contents: "Patio / 07",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem3 = frame {
+                    title: "command-item",
+                    width: 100%,
+                    height: 41.22px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.72px, 0px, 11.5px, 11.67px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 123.13px,
+                      fill: palette.semantic.popover-foreground,
+                      contents: "River grid / 14",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem4 = frame {
+                    title: "command-item",
+                    width: 100%,
+                    height: 41.22px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.72px, 0px, 11.5px, 11.67px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 104.73px,
+                      fill: palette.semantic.popover-foreground,
+                      contents: "Terrace / 12",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxDropdownMenuAssignLabel = frame {
+  title: "Menu-to-dialog selection — Asignar etiqueta",
+  meta: {
+    family: "combobox",
+    state: "assign-label",
+    variant: "baseline-combobox-dropdown-menu"
+  },
+  left: 48px,
+  top: 1990.6px,
+  width: 908px,
+  height: 1048px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 1000px,
+    layout: {
+      stack: {
+        direction: .column,
+        justify-content: .center,
+        align-items: .center
+      }
+    },
+    fill: palette.semantic.background,
+    children: [layerDiv, layerDialogOverlay, layerDialogContent],
+
+    layerDiv = frame {
+      left: 0px,
+      top: 24px,
+      width: 100%,
+      height: .auto,
+      ignore-stack: .true,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 16px}
+      },
+      children: [layerP, layerDiv, layerButton],
+
+      layerP = frame {
+        width: 100%,
+        height: .auto,
+        max-width: 448px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.69px],
+        children: layerText,
+
+        layerText = text {
+          width: 95.21px,
+          fill: palette.semantic.foreground,
+          contents: "Patio / 07",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        max-width: 448px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 3.69px],
+        children: layerSpan,
+
+        layerSpan = frame {
+          width: 114.17px,
+          height: 20px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 0px,
+            width: 142.43px,
+            fill: palette.semantic.foreground,
+            contents: "No paper label",
+            font-size: 17.13,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.default-md,
+        max-width: 448px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Record actions",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+
+    layerDialogOverlay = frame {
+      title: "dialog-overlay",
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 100%,
+      ignore-stack: .true,
+      fill: rgb(0%, 0%, 0%, 45%)
+    }
+
+    layerDialogContent = frame {
+      title: "dialog-content",
+      width: 100%,
+      height: .auto,
+      max-width: layoutRoles.command.dialog-max-inline,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      border: palette.semantic.border,
+      shadow: [
+        {
+          drop-shadow: {
+            color: rgb(0%, 0%, 0%, 4.5%),
+            offset: point(0px, 3px),
+            blur-radius: 10px,
+            spread: 0px
+          }
+        },
+        {
+          drop-shadow: {
+            color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+            offset: point(0px, 20px),
+            blur-radius: 48px,
+            spread: 0px
+          }
+        }
+      ],
+      corner-radius: metrics.radii.surface,
+      overflow: .clip,
+      padding: 1px,
+      children: [layerDialogHeader, layerCommand],
+
+      layerDialogHeader = frame {
+        title: "dialog-header",
+        width: 100%,
+        height: .auto,
+        layout: {stack: {item-gap: layoutRoles.command.header-gap}},
+        padding: layoutRoles.surfacePadding.default-860,
+        children: [layerDialogTitle, layerButton],
+
+        layerDialogTitle = frame {
+          title: "dialog-title",
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 1.86px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 135.73px,
+            fill: palette.semantic.foreground,
+            contents: "Paper labels",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerButton = frame {
+          width: layoutRoles.nativeControlHeight.default-sm,
+          height: layoutRoles.nativeControlHeight.default-sm,
+          layout: {stack: {direction: .column}},
+          corner-radius: metrics.radii.control,
+          padding: 12.22px,
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: art43ee90eb2f19e9
+          }
+        }
+      }
+
+      layerCommand = frame {
+        title: "command",
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.card,
+        padding: 0px,
+        children: [layerDiv, layerCommandList],
+
+        layerDiv = frame {
+          width: 100%,
+          height: layoutRoles.command.default-860-wrap-height,
+          layout: {stack: {}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          padding: searchLayout.geometry.command-wrap-padding,
+          children: layerInput,
+
+          layerInput = frame : search.commandSearchField {
+            width: 100%,
+            border[0].color: palette.semantic.ring,
+            border[0].width: searchLayout.geometry.focus-width,
+
+            valueSlot {
+              layerValue {
+                contents: "Search paper labels…"
+              }
+            }
+          }
+        }
+
+        layerCommandList = frame {
+          title: "command-list",
+          width: 100%,
+          height: .auto,
+          max-height: searchLayout.geometry.command-list-max-block,
+          layout: {stack: {direction: .column}},
+          overflow: .clip,
+          padding: searchLayout.geometry.command-list-inset,
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 197.42px,
+            layout: {stack: {direction: .column}},
+            children: layerCommandGroup,
+
+            layerCommandGroup = frame {
+              title: "command-group",
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              padding: [0px, 0px, -0.01px],
+              children: [layerDiv, layerGroup],
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                padding: [7.78px, 0px, 8.77px, 10.17px],
+                children: layerText,
+
+                layerText = text {
+                  width: 101.15px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Paper stocks",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerGroup = frame {
+                title: "group",
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                padding: [0px, 0px, 0.01px],
+                children: [
+                  layerCommandItem,
+                  layerCommandItem2,
+                  layerCommandItem3,
+                  layerCommandItem4
+                ],
+
+                layerCommandItem = frame {
+                  title: "command-item",
+                  width: 100%,
+                  height: 41.22px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.muted,
+                  corner-radius: metrics.radii.control,
+                  padding: [10.71px, 0px, 11.51px, 11.67px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 157.94px,
+                    fill: palette.semantic.foreground,
+                    contents: "Cotton / 240 gsm",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerCommandItem2 = frame {
+                  title: "command-item",
+                  width: 100%,
+                  height: 41.22px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: metrics.radii.control,
+                  padding: [10.72px, 0px, 11.5px, 11.67px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 176.09px,
+                    fill: palette.semantic.foreground,
+                    contents: "Uncoated / 180 gsm",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerCommandItem3 = frame {
+                  title: "command-item",
+                  width: 100%,
+                  height: 41.22px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: metrics.radii.control,
+                  padding: [10.72px, 0px, 11.5px, 11.67px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 145.33px,
+                    fill: palette.semantic.foreground,
+                    contents: "Linen / 200 gsm",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerCommandItem4 = frame {
+                  title: "command-item",
+                  width: 100%,
+                  height: 41.22px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: metrics.radii.control,
+                  padding: [10.72px, 0px, 11.5px, 11.67px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 171.34px,
+                    fill: palette.semantic.foreground,
+                    contents: "Recycled / 170 gsm",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionComboboxFiltered = frame {
+  title: "Animated selection and list height — Filtrado",
+  meta: {family: "combobox", state: "filtered", variant: "motion-combobox"},
+  left: 48px,
+  top: 3126.6px,
+  width: 860px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 450.27px,
+    fill: palette.semantic.background,
+    children: [layerRosarioTrimImposition, layerDiv],
+
+    layerRosarioTrimImposition = frame {
+      title: "Rosario trim imposition",
+      left: 0px,
+      top: 0px,
+      width: 812px,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [
+        layerHeader,
+        layerDiv,
+        layerCardImposition4CopiesPerSheet,
+        layerOutput
+      ],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        padding: [0px, 0px, 3.69px],
+        children: [layerP, layerStrong],
+
+        layerP = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 173.89px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / edition layout",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 190.91px,
+          height: 20px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 0px,
+            width: 222.91px,
+            fill: palette.semantic.foreground,
+            contents: "One sheet, several cuts",
+            font-size: 17.13,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        children: [layerLabel, layerDiv, layerSpan],
+
+        layerLabel = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 80.61px,
+            fill: palette.semantic.foreground,
+            contents: "Trim size",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: 45px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.muted,
+          border: specimenPaint.colors.pair-ded0cf43bfb231,
+          corner-radius: 18px,
+          padding: [1px, 16px],
+          children: [layerSvg, layerInput, layerClearSelection, layerSvg2],
+
+          layerSvg = asset {
+            width: 16px,
+            height: 16px,
+            fill: palette.semantic.muted-foreground,
+            contents: artc57f11c8730e76
+          }
+
+          layerInput = frame {
+            width: 696px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            overflow: .clip,
+            padding: [2.41px, 0px, 0px],
+            children: layerValue,
+
+            layerValue = text {
+              title: "Value",
+              width: 728px,
+              fill: palette.semantic.foreground,
+              contents: "tall",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerClearSelection = frame {
+            title: "Clear selection",
+            width: 22px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: 3px,
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 16px,
+              height: 16px,
+              fill: palette.semantic.muted-foreground,
+              contents: artbb43821ef2ad5f
+            }
+          }
+
+          layerSvg2 = asset {
+            width: 16px,
+            height: 16px,
+            fill: palette.semantic.muted-foreground,
+            contents: art547ceb6dd4400f
+          }
+        }
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 564.92px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Poster is unavailable: its 260 × 380 mm trim exceeds the 240 × 330 mm working area.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerCardImposition4CopiesPerSheet = frame {
+        width: 240px,
+        height: 144px,
+        children: [lightArtwork, darkArtwork],
+
+        lightArtwork = asset {
+          width: 240px,
+          height: 144px,
+          opacity: specimenPaint.artwork.light,
+          contents: art3bcae316efa504
+        }
+
+        darkArtwork = asset {
+          width: 240px,
+          height: 144px,
+          opacity: specimenPaint.artwork.dark,
+          contents: art08aaa52376e7f3
+        }
+      }
+
+      layerOutput = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 3.39px}},
+        padding: [0px, 0px, 0.01px],
+        children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 20.34px,
+          children: [
+            layerText,
+            layerText2,
+            layerText3,
+            layerText4,
+            layerText5,
+            layerText6
+          ],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 39.13px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Card",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 30.19px,
+            top: 2px,
+            width: 10.47px,
+            fill: palette.semantic.muted-foreground,
+            contents: ":",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 37.08px,
+            top: 2px,
+            width: 23.05px,
+            fill: palette.semantic.muted-foreground,
+            contents: "90",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 54.19px,
+            top: 2px,
+            width: 19.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: "×",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 68.47px,
+            top: 2px,
+            width: 30.81px,
+            fill: palette.semantic.muted-foreground,
+            contents: "140",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText6 = text {
+            left: 91.89px,
+            top: 2px,
+            width: 39.63px,
+            fill: palette.semantic.muted-foreground,
+            contents: "mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan2 = frame {
+          width: 100%,
+          height: 20.34px,
+          children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 89.4px,
+            fill: palette.semantic.muted-foreground,
+            contents: "72 copies ·",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 71.06px,
+            top: 2px,
+            width: 13px,
+            fill: palette.semantic.muted-foreground,
+            contents: "4",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 80px,
+            top: 2px,
+            width: 90.76px,
+            fill: palette.semantic.muted-foreground,
+            contents: "per sheet ·",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 152.16px,
+            top: 2px,
+            width: 19.49px,
+            fill: palette.semantic.muted-foreground,
+            contents: "18",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 166.38px,
+            top: 2px,
+            width: 61px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sheets.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan3 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 148.78px,
+            fill: palette.semantic.muted-foreground,
+            contents: "No spare positions.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan4 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 2.34px],
+          children: layerText,
+
+          layerText = text {
+            width: 212.61px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Fixed orientation · no gutters.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+
+    layerDiv = frame {
+      left: 0px,
+      top: 152px,
+      width: 812px,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerPresentation,
+
+      layerPresentation = frame {
+        title: "presentation",
+        width: 100%,
+        height: 48px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.popover,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: 6px,
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: 36px,
+          layout: {stack: {direction: .column}},
+          overflow: .clip,
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerTrimSizeOptions,
+
+            layerTrimSizeOptions = frame {
+              title: "Trim size options",
+              width: 100%,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              children: layerOption,
+
+              layerOption = frame {
+                title: "option",
+                width: 100%,
+                height: 36px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 21px,
+                padding: [6.33px, 0px, 6.33px, 12px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 72.63px,
+                  height: 23.34px,
+                  children: layerText,
+
+                  layerText = text {
+                    left: 0px,
+                    top: 2px,
+                    width: 91.33px,
+                    fill: palette.semantic.popover-foreground,
+                    contents: "Bookmark",
+                    font-size: 15.56,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineComboboxResponsiveDrawer = frame {
+  title: "Elegir edición · cajón móvil",
+  meta: {
+    source: "recipe",
+    state: "mobile-drawer",
+    variant: "baseline-combobox-responsive",
+    viewport: "390"
+  },
+  left: 1140px,
+  top: 1424.18px,
+  width: 430px,
+  height: 940px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 20px,
+  children: visual,
+
+  visual = frame {
+    width: 100%,
+    height: 900px,
+    fill: palette.semantic.background,
+    overflow: .clip,
+    children: [layerDiv, layerDrawerOverlay, layerDrawerContent],
+
+    layerDiv = frame {
+      left: layoutRoles.space.compact-4,
+      top: layoutRoles.space.compact-6,
+      right: layoutRoles.space.compact-4,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          item-gap: searchLayout.geometry.preview-field-gap
+        }
+      },
+      children: [layerLabel, layerButton],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 3.61px],
+        children: layerText,
+
+        layerText = text {
+          width: 57.47px,
+          fill: palette.semantic.foreground,
+          contents: "Edition",
+          font-size: 15.07,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Choose an edition",
+          font-size: 15.07,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+
+    layerDrawerOverlay = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 100%,
+      fill: rgb(0%, 0%, 0%, 45%)
+    }
+
+    layerDrawerContent = frame {
+      left: 0px,
+      bottom: 0px,
+      width: 100%,
+      height: 454.56px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      border: palette.semantic.border,
+      shadow: [
+        {
+          drop-shadow: {
+            color: rgb(0%, 0%, 0%, 4.5%),
+            offset: point(0px, 3px),
+            blur-radius: 10px,
+            spread: 0px
+          }
+        },
+        {
+          drop-shadow: {
+            color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+            offset: point(0px, 20px),
+            blur-radius: 48px,
+            spread: 0px
+          }
+        }
+      ],
+      corner-radius: [metrics.radii.surface, metrics.radii.surface, 0px, 0px],
+      padding: 1px,
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: 100%,
+        height: 452.56px,
+        layout: {stack: {direction: .column, item-gap: 30px}},
+        corner-radius: [metrics.radii.surface, metrics.radii.surface, 0px, 0px],
+        overflow: .clip,
+        padding: [54.5px, 19.5px, 19.5px],
+        children: [layerDrawerHeader, layerCommand, layerSpan, layerButton],
+
+        layerDrawerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 10px}},
+          children: [layerDrawerTitle, layerDrawerDescription],
+
+          layerDrawerTitle = frame {
+            width: 100%,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 18px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 173.05px,
+              fill: palette.semantic.foreground,
+              contents: "Choose an edition",
+              font-size: 18.15,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerDrawerDescription = frame {
+            width: 100%,
+            height: 24.2px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 2.2px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 261.16px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Search the Rosario print archive.",
+              font-size: 16.15,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerCommand = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          children: [layerLabel, layerDiv, layerCommandList],
+
+          layerLabel = frame {
+            left: -1px,
+            top: -1px,
+            width: 1px,
+            height: 1px,
+            ignore-stack: .true,
+            overflow: .clip,
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              left: 0px,
+              top: 1px,
+              width: 127.79px,
+              fill: palette.semantic.foreground,
+              contents: "Rosario editions",
+              font-size: 15.07,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDiv = frame {
+            width: 100%,
+            height: layoutRoles.command.default-860-wrap-height,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            padding: searchLayout.geometry.command-wrap-padding,
+            children: layerInput,
+
+            layerInput = frame : search.commandSearchField {
+              width: 100%,
+              padding-top: 0px,
+              padding-left: searchLayout.geometry.mobile-inline-padding,
+              padding-bottom: 0px,
+              padding-right: searchLayout.geometry.mobile-inline-padding,
+              layout.stack.item-gap: searchLayout.geometry.mobile-gap,
+
+              layerSvg {
+                width: searchLayout.geometry.mobile-glyph,
+                height: searchLayout.geometry.mobile-glyph
+              }
+
+              valueSlot {
+                layerValue {
+                  contents: "Search edition titles…",
+                  font-size: searchLayout.typeSize.mobile
+                }
+              }
+            }
+          }
+
+          layerCommandList = frame {
+            width: 100%,
+            height: .auto,
+            max-height: searchLayout.geometry.command-list-max-block,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: searchLayout.geometry.command-list-inset,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerCommandGroup,
+
+              layerCommandGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: [layerDiv, layerGroup],
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  padding: [7.53px, 0px, 7.83px, 9.8px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 111.1px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "Rosario editions",
+                    font-size: 13.07,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerGroup = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: [
+                    layerCommandItem,
+                    layerCommandItem2,
+                    layerCommandItem3,
+                    layerCommandItem4
+                  ],
+
+                  layerCommandItem = frame {
+                    width: 100%,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.secondary,
+                    corner-radius: metrics.radii.control,
+                    padding: [10.44px, 0px, 11.56px, 11.3px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 109.55px,
+                      fill: palette.semantic.foreground,
+                      contents: "Barranca / 03",
+                      font-size: 15.07,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem2 = frame {
+                    width: 100%,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.44px, 0px, 11.56px, 11.3px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 78.04px,
+                      fill: palette.semantic.foreground,
+                      contents: "Patio / 07",
+                      font-size: 15.07,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem3 = frame {
+                    width: 100%,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.44px, 0px, 11.56px, 11.3px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 110.74px,
+                      fill: palette.semantic.foreground,
+                      contents: "River grid / 14",
+                      font-size: 15.07,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerCommandItem4 = frame {
+                    width: 100%,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: metrics.radii.control,
+                    padding: [10.44px, 0px, 11.56px, 11.3px],
+                    children: layerText,
+
+                    layerText = text {
+                      meta: {sourceWeight: 400},
+                      width: 94.21px,
+                      fill: palette.semantic.foreground,
+                      contents: "Terrace / 12",
+                      font-size: 15.07,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan = frame {
+          left: 0px,
+          top: layoutRoles.surfacePadding.default-390,
+          width: 100%,
+          height: 5px,
+          ignore-stack: .true,
+          layout: {stack: {justify-content: .center}},
+          children: grip,
+
+          grip = frame {
+            width: 30px,
+            height: 100%,
+            fill: palette.semantic.border,
+            corner-radius: metrics.radii.pill
+          }
+        }
+
+        layerButton = frame {
+          top: 9.75px,
+          right: 9.75px,
+          width: layoutRoles.nativeControlHeight.default-sm,
+          height: layoutRoles.nativeControlHeight.default-sm,
+          ignore-stack: .true,
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          corner-radius: metrics.radii.control,
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.06px,
+            height: 15.06px,
+            fill: palette.semantic.foreground,
+            contents: art43ee90eb2f19e9
+          }
+        }
+      }
+    }
+  }
+}

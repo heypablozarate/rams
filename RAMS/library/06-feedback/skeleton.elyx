@@ -1,0 +1,235 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Skeleton
+export baselineSkeletonDemo = frame {
+  title: "Avatar and text loading",
+  meta: {family: "skeleton", variant: "baseline-skeleton-demo"},
+  left: 48px,
+  top: 84px,
+  width: 432px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [31px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 384px,
+    height: 56px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPreparingTheEditionRecord,
+
+    layerPreparingTheEditionRecord = frame {
+      title: "Preparing the edition record",
+      width: 384px,
+      height: 56px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      padding: 0px,
+      children: [layerSkeleton, layerDiv],
+
+      layerSkeleton = frame {
+        title: "skeleton",
+        width: 56px,
+        height: 56px,
+        fill: palette.semantic.muted,
+        corner-radius: 999px
+      }
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 14.99px}},
+        children: [layerSkeleton, layerSkeleton2],
+
+        layerSkeleton = frame {
+          title: "skeleton",
+          width: 231px,
+          height: 17.13px,
+          fill: palette.semantic.muted,
+          corner-radius: 18px
+        }
+
+        layerSkeleton2 = frame {
+          title: "skeleton",
+          width: 308px,
+          height: 17.13px,
+          fill: palette.semantic.muted,
+          corner-radius: 18px
+        }
+      }
+    }
+  }
+}
+
+export baselineSkeletonCard = frame {
+  title: "Card loading",
+  meta: {family: "skeleton", variant: "baseline-skeleton-card"},
+  left: 544px,
+  top: 84px,
+  width: 432px,
+  height: 410.25px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 384px,
+    height: 362.25px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPreparingTheCoverPreview,
+
+    layerPreparingTheCoverPreview = frame {
+      title: "Preparing the cover preview",
+      width: 384px,
+      height: 362.25px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerSkeleton, layerSkeleton2, layerSkeleton3],
+
+      layerSkeleton = frame {
+        title: "skeleton",
+        width: 384px,
+        height: 288px,
+        fill: palette.semantic.muted,
+        corner-radius: 18px
+      }
+
+      layerSkeleton2 = frame {
+        title: "skeleton",
+        width: 307.19px,
+        height: 17.13px,
+        fill: palette.semantic.muted,
+        corner-radius: 18px
+      }
+
+      layerSkeleton3 = frame {
+        title: "skeleton",
+        width: 192px,
+        height: 17.13px,
+        fill: palette.semantic.muted,
+        corner-radius: 18px
+      }
+    }
+  }
+}
+
+export motionSkeleton = frame {
+  title: "Placeholder-to-content transition",
+  meta: {family: "skeleton", variant: "motion-skeleton"},
+  left: 48px,
+  top: 582.25px,
+  width: 496px,
+  height: 199.13px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 151.13px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerDiv, layerButton],
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerCoverSpecimenPlaceholder,
+
+            layerCoverSpecimenPlaceholder = frame {
+              title: "Cover specimen placeholder",
+              width: 448px,
+              height: 86.13px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column, item-gap: 15px}},
+                padding: [5px, 0px, 0px],
+                children: [layerSkeleton, layerSkeleton2, layerSkeleton3],
+
+                layerSkeleton = frame {
+                  title: "skeleton",
+                  width: 215.03px,
+                  height: 20px,
+                  fill: specimenPaint.colors.pair-8117d1b0f43dcc,
+                  corner-radius: 18px
+                }
+
+                layerSkeleton2 = frame {
+                  title: "skeleton",
+                  width: 448px,
+                  height: 15.56px,
+                  fill: specimenPaint.colors.pair-8117d1b0f43dcc,
+                  corner-radius: 18px
+                }
+
+                layerSkeleton3 = frame {
+                  title: "skeleton",
+                  width: 322.55px,
+                  height: 15.56px,
+                  fill: specimenPaint.colors.pair-8117d1b0f43dcc,
+                  corner-radius: 18px
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 448px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        corner-radius: metrics.radii.control,
+        padding: [12.6px, 0px, 0px, 177.8px],
+        children: layerText,
+
+        layerText = text {
+          width: 115.64px,
+          fill: palette.semantic.accent-foreground,
+          contents: "Reveal cover",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}

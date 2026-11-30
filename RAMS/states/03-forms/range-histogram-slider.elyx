@@ -1,0 +1,1986 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/03-forms/range-histogram-slider.elyx" as library
+import "tokens/state-colors.elyx" as statePaint
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionRangeHistogramSlider
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Range Histogram Slider",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionRangeHistogramSlider = frame {
+  title: "Range selection with histogram",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Range selection with histogram",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionRangeHistogramSlider {}
+
+  stateCaption2 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Máximo",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Máximo",
+    meta: {
+      source: "recipe",
+      state: "at-maximum",
+      variant: "motion-range-histogram-slider",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 373.14px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 333.14px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaTrimEdgeSampleRange,
+
+      layerCordobaTrimEdgeSampleRange = frame {
+        width: 640px,
+        height: 319.14px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerP2],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 237.3px,
+              fill: palette.semantic.foreground,
+              contents: "Trim-edge sample range",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 15.01px}},
+          children: [layerDiv, layerDiv2],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 20px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 475.5px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 233.27px,
+                fill: palette.semantic.foreground,
+                contents: "Absolute trim-mark deviation",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 144.5px,
+              height: 23.34px,
+              children: [layerText, layerSpan, layerText2],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 71.56px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.10 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerSpan = frame {
+                left: 65.67px,
+                top: 0px,
+                width: 10.36px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 13.81px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "–",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 80.69px,
+                top: 2px,
+                width: 74.74px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.70 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, align-items: .center}},
+            children: [layerDiv, layerDiv2],
+
+            layerDiv = frame {
+              width: 618px,
+              height: 76px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              width: 640px,
+              height: 40px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 11px,
+                top: 18px,
+                width: 618px,
+                height: 4px,
+                layout: {stack: {direction: .column}},
+                fill: statePaint.colors.tone-3c8c26ebc2e812,
+                corner-radius: 999px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 4px,
+                  fill: palette.semantic.primary,
+                  corner-radius: 999px
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 11px,
+                top: 0px,
+                width: 618px,
+                height: 40px,
+                children: [layerDiv, layerDiv2],
+
+                layerDiv = frame {
+                  left: -529.71px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  left: 0px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    border: {
+                      color: palette.semantic.ring,
+                      width: layoutRoles.focus.outline-width,
+                      position: .outside
+                    },
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerText2, layerText3, layerText4],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 18.05px,
+            fill: palette.semantic.muted-foreground,
+            contents: "17",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 14.08px,
+            top: 1px,
+            width: 23.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "of",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 33.23px,
+            top: 1px,
+            width: 21.38px,
+            fill: palette.semantic.muted-foreground,
+            contents: "20",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            meta: {sourceWeight: 400},
+            left: 50.23px,
+            top: 1px,
+            width: 279.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sample marks fall in the selected interval.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 37.97px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 640px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Sample worksheet values in millimetres; this view describes the sample and does not define an\nacceptable range.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Mínimo",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Mínimo",
+    meta: {
+      source: "recipe",
+      state: "at-minimum",
+      variant: "motion-range-histogram-slider",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 373.14px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 333.14px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaTrimEdgeSampleRange,
+
+      layerCordobaTrimEdgeSampleRange = frame {
+        width: 640px,
+        height: 319.14px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerP2],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 237.3px,
+              fill: palette.semantic.foreground,
+              contents: "Trim-edge sample range",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 15.01px}},
+          children: [layerDiv, layerDiv2],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 20px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 470.84px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 233.27px,
+                fill: palette.semantic.foreground,
+                contents: "Absolute trim-mark deviation",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 149.16px,
+              height: 23.34px,
+              children: [layerText, layerSpan, layerText2],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 75.66px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.00 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerSpan = frame {
+                left: 69.27px,
+                top: 0px,
+                width: 10.36px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 13.81px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "–",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 84.29px,
+                top: 2px,
+                width: 75.96px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.40 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, align-items: .center}},
+            children: [layerDiv, layerDiv2],
+
+            layerDiv = frame {
+              width: 618px,
+              height: 76px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              width: 640px,
+              height: 40px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 11px,
+                top: 18px,
+                width: 618px,
+                height: 4px,
+                layout: {stack: {direction: .column}},
+                fill: statePaint.colors.tone-3c8c26ebc2e812,
+                corner-radius: 999px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 4px,
+                  fill: palette.semantic.primary,
+                  corner-radius: 999px
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 11px,
+                top: 0px,
+                width: 618px,
+                height: 40px,
+                children: [layerDiv, layerDiv2],
+
+                layerDiv = frame {
+                  left: -264.86px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  left: -618px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    border: {
+                      color: palette.semantic.ring,
+                      width: layoutRoles.focus.outline-width,
+                      position: .outside
+                    },
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerText2, layerText3, layerText4],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 18.19px,
+            fill: palette.semantic.muted-foreground,
+            contents: "16",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 14.2px,
+            top: 1px,
+            width: 23.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "of",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 33.36px,
+            top: 1px,
+            width: 21.38px,
+            fill: palette.semantic.muted-foreground,
+            contents: "20",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            meta: {sourceWeight: 400},
+            left: 50.36px,
+            top: 1px,
+            width: 279.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sample marks fall in the selected interval.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 37.97px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 640px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Sample worksheet values in millimetres; this view describes the sample and does not define an\nacceptable range.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Lower deviation",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Lower deviation",
+    meta: {
+      source: "browser-focus",
+      state: "focus-lower-deviation-0",
+      variant: "motion-range-histogram-slider",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 373.14px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 333.14px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaTrimEdgeSampleRange,
+
+      layerCordobaTrimEdgeSampleRange = frame {
+        width: 640px,
+        height: 319.14px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerP, layerP2],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 237.3px,
+              fill: palette.semantic.foreground,
+              contents: "Trim-edge sample range",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 15.01px}},
+          children: [layerDiv, layerDiv2],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 20px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 474.44px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 233.27px,
+                fill: palette.semantic.foreground,
+                contents: "Absolute trim-mark deviation",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 145.56px,
+              height: 23.34px,
+              children: [layerText, layerSpan, layerText2],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 71.56px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.10 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerSpan = frame {
+                left: 65.67px,
+                top: 0px,
+                width: 10.36px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 13.81px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "–",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 80.69px,
+                top: 2px,
+                width: 75.96px,
+                fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                contents: "0.40 mm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, align-items: .center}},
+            children: [layerDiv, layerDiv2],
+
+            layerDiv = frame {
+              width: 618px,
+              height: 76px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: statePaint.colors.tone-37ad6f6ff71d95,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 0px,
+                top: 0px,
+                width: 618px,
+                height: 76px,
+                layout: {stack: {align-items: .end, item-gap: 2px}},
+                children: [
+                  layerSpan,
+                  layerSpan2,
+                  layerSpan3,
+                  layerSpan4,
+                  layerSpan5,
+                  layerSpan6,
+                  layerSpan7,
+                  layerSpan8,
+                  layerSpan9,
+                  layerSpan10,
+                  layerSpan11,
+                  layerSpan12,
+                  layerSpan13,
+                  layerSpan14
+                ],
+
+                layerSpan = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan2 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan3 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan4 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan5 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan6 = frame {
+                  width: 42.3px,
+                  height: 76px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan7 = frame {
+                  width: 42.28px,
+                  height: 50.66px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan8 = frame {
+                  width: 42.3px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan9 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan10 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan11 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan12 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan13 = frame {
+                  width: 42.28px,
+                  height: 25.33px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+
+                layerSpan14 = frame {
+                  width: 42.28px,
+                  height: 0px,
+                  fill: palette.semantic.primary,
+                  corner-radius: [3px, 3px, 1px, 1px]
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              width: 640px,
+              height: 40px,
+              children: [layerDiv, layerDiv2],
+
+              layerDiv = frame {
+                left: 11px,
+                top: 18px,
+                width: 618px,
+                height: 4px,
+                layout: {stack: {direction: .column}},
+                fill: statePaint.colors.tone-3c8c26ebc2e812,
+                corner-radius: 999px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 4px,
+                  fill: palette.semantic.primary,
+                  corner-radius: 999px
+                }
+              }
+
+              layerDiv2 = frame {
+                left: 11px,
+                top: 0px,
+                width: 618px,
+                height: 40px,
+                children: [layerDiv, layerDiv2],
+
+                layerDiv = frame {
+                  left: -529.71px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    border: {
+                      color: palette.semantic.ring,
+                      width: layoutRoles.focus.outline-width,
+                      position: .outside
+                    },
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+
+                layerDiv2 = frame {
+                  left: -264.86px,
+                  top: 0px,
+                  width: 618px,
+                  height: 40px,
+                  layout: {stack: {direction: .column}},
+                  padding: [9px, 0px, 0px, 607px],
+                  children: layerSlider,
+
+                  layerSlider = frame {
+                    width: 22px,
+                    height: 22px,
+                    fill: statePaint.colors.tone-e350ce111c96c1,
+                    shadow: [
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-bc71ad8845399b,
+                          offset: point(0px, 2px),
+                          blur-radius: 6px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-8cf179cd6961b0,
+                          offset: point(0px, 1px),
+                          blur-radius: 2px,
+                          spread: 0px
+                        }
+                      },
+                      {
+                        drop-shadow: {
+                          color: statePaint.colors.tone-c13536c67f3775,
+                          offset: point(0px, 0px),
+                          blur-radius: 0px,
+                          spread: 0.5px
+                        }
+                      }
+                    ],
+                    corner-radius: 999px
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          children: [layerText, layerText2, layerText3, layerText4],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 18.09px,
+            fill: palette.semantic.muted-foreground,
+            contents: "13",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 14.11px,
+            top: 1px,
+            width: 23.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "of",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 33.27px,
+            top: 1px,
+            width: 21.38px,
+            fill: palette.semantic.muted-foreground,
+            contents: "20",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            meta: {sourceWeight: 400},
+            left: 50.27px,
+            top: 1px,
+            width: 279.84px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sample marks fall in the selected interval.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 37.97px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 640px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Sample worksheet values in millimetres; this view describes the sample and does not define an\nacceptable range.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+}

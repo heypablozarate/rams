@@ -1,0 +1,974 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/c69d453297d22c.svg" as art3f28ffa7c15b6a
+import "resources/assets/catalog/vectors/cb2343f69e5e02.svg" as art41536dc6d0ba83
+import "resources/assets/catalog/vectors/7e5d98cf8e2d35.svg" as art584f101b9d76bb
+import "resources/assets/catalog/vectors/f57f6879a623a4.svg" as art8bd5b4828a77a0
+
+// Sidebar
+export baselineSidebarDemo = frame {
+  title: "Uncontrolled state recipe",
+  meta: {family: "sidebar", variant: "baseline-sidebar-demo"},
+  left: 48px,
+  top: 84px,
+  width: 860px,
+  height: 1048px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 1000px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSidebarWrapper,
+
+    layerSidebarWrapper = frame {
+      title: "sidebar-wrapper",
+      width: 812px,
+      height: 1000px,
+      layout: {stack: {}},
+      fill: palette.semantic.background,
+      padding: 0px,
+      children: [layerSidebar, layerSidebarInset],
+
+      layerSidebar = frame {
+        title: "sidebar",
+        width: 288px,
+        height: 1000px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.sidebar,
+          border: {color: palette.semantic.border, sides: .right},
+          padding: [0px, 1px, 0px, 0px],
+          children: [layerSidebarHeader, layerSidebarContent],
+
+          layerSidebarHeader = frame {
+            title: "sidebar-header",
+            width: 287px,
+            height: 57.69px,
+            layout: {stack: {direction: .column}},
+            padding: [16px, 0px, 0px, 16px],
+            children: layerStrong,
+
+            layerStrong = frame {
+              width: 255px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 165.44px,
+                fill: palette.semantic.foreground,
+                contents: "Print collections",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+
+          layerSidebarContent = frame {
+            title: "sidebar-content",
+            width: 287px,
+            height: 942.31px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerSidebarGroup,
+
+            layerSidebarGroup = frame {
+              title: "sidebar-group",
+              width: 287px,
+              height: 193.98px,
+              layout: {stack: {direction: .column}},
+              padding: [8px, 0px, 0px, 8px],
+              children: [layerSidebarGroupLabel, layerSidebarGroupContent],
+
+              layerSidebarGroupLabel = frame {
+                title: "sidebar-group-label",
+                width: 271px,
+                height: 34.98px,
+                layout: {stack: {direction: .column}},
+                padding: [9px, 0px, 0px, 8px],
+                children: layerText,
+
+                layerText = text {
+                  width: 114.14px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Edition archive",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSidebarGroupContent = frame {
+                title: "sidebar-group-content",
+                width: 271px,
+                height: 143px,
+                layout: {stack: {direction: .column}},
+                children: layerSidebarMenu,
+
+                layerSidebarMenu = frame {
+                  title: "sidebar-menu",
+                  width: 271px,
+                  height: 143px,
+                  layout: {stack: {direction: .column, item-gap: 4px}},
+                  padding: 0px,
+                  children: [
+                    layerSidebarMenuItem,
+                    layerSidebarMenuItem2,
+                    layerSidebarMenuItem3
+                  ],
+
+                  layerSidebarMenuItem = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      fill: palette.semantic.muted,
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art584f101b9d76bb
+                      }
+
+                      layerSpan = frame {
+                        width: 39.86px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 51.03px,
+                          fill: palette.semantic.foreground,
+                          contents: "Folds",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "SemiBold"
+                        }
+                      }
+                    }
+                  }
+
+                  layerSidebarMenuItem2 = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art41536dc6d0ba83
+                      }
+
+                      layerSpan = frame {
+                        width: 38.88px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 49.82px,
+                          fill: palette.semantic.foreground,
+                          contents: "Grids",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "Medium"
+                        }
+                      }
+                    }
+                  }
+
+                  layerSidebarMenuItem3 = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art8bd5b4828a77a0
+                      }
+
+                      layerSpan = frame {
+                        width: 87.69px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 109.86px,
+                          fill: palette.semantic.foreground,
+                          contents: "Impressions",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "Medium"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerSidebarInset = frame {
+        title: "sidebar-inset",
+        width: 524px,
+        height: 1000px,
+        layout: {stack: {direction: .column}},
+        children: [layerHeader, layerSelectedCollection],
+
+        layerHeader = frame {
+          width: 100%,
+          height: 80px,
+          layout: {stack: {align-items: .center, item-gap: 20px}},
+          padding: 20px,
+          children: [layerButton, layerSpan],
+
+          layerButton = frame {
+            width: 40px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: [12.22px, 0px, 0px, 12.22px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: art3f28ffa7c15b6a
+            }
+          }
+
+          layerSpan = frame {
+            width: 115.11px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 143.59px,
+              fill: palette.semantic.foreground,
+              contents: "Edition archive",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerSelectedCollection = frame {
+          title: "Selected collection",
+          width: 524px,
+          height: 289.63px,
+          layout: {stack: {direction: .column, item-gap: 20px}},
+          padding: [20px, 0px, 0px, 20px],
+          children: [layerH2, layerP, layerUl],
+
+          layerH2 = frame {
+            width: 484px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 54px,
+              fill: palette.semantic.foreground,
+              contents: "Folds",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerP = frame {
+            width: 484px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 365.42px,
+              fill: palette.semantic.foreground,
+              contents: "Small editions from the Rosario print room.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerUl = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2],
+
+            layerLi = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerItem,
+
+              layerItem = frame {
+                title: "item",
+                width: 484px,
+                height: 79.13px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [17px, 0px, 0px, 17px],
+                children: layerItemContent,
+
+                layerItemContent = frame {
+                  title: "item-content",
+                  width: 450px,
+                  height: 45.13px,
+                  layout: {stack: {direction: .column}},
+                  padding: 0px,
+                  children: [layerItemTitle, layerItemDescription],
+
+                  layerItemTitle = frame {
+                    title: "item-title",
+                    width: 450px,
+                    height: 21.78px,
+                    layout: {stack: {direction: .column}},
+                    padding: [1px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 126.64px,
+                      fill: palette.semantic.foreground,
+                      contents: "Long fold / 03",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "SemiBold"
+                    }
+                  }
+
+                  layerItemDescription = frame {
+                    title: "item-description",
+                    width: 450px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 196.39px,
+                      fill: palette.semantic.muted-foreground,
+                      contents: "Letterpress · 24 sheets",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerItem,
+
+              layerItem = frame {
+                title: "item",
+                width: 484px,
+                height: 79.13px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [17px, 0px, 0px, 17px],
+                children: layerItemContent,
+
+                layerItemContent = frame {
+                  title: "item-content",
+                  width: 450px,
+                  height: 45.13px,
+                  layout: {stack: {direction: .column}},
+                  padding: 0px,
+                  children: [layerItemTitle, layerItemDescription],
+
+                  layerItemTitle = frame {
+                    title: "item-title",
+                    width: 450px,
+                    height: 21.78px,
+                    layout: {stack: {direction: .column}},
+                    padding: [1px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 88.37px,
+                      fill: palette.semantic.foreground,
+                      contents: "Patio / 07",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "SemiBold"
+                    }
+                  }
+
+                  layerItemDescription = frame {
+                    title: "item-description",
+                    width: 450px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 198.59px,
+                      fill: palette.semantic.muted-foreground,
+                      contents: "Screenprint · 40 sheets",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineSidebarControlled = frame {
+  title: "Controlled state recipe",
+  meta: {family: "sidebar", variant: "baseline-sidebar-controlled"},
+  left: 48px,
+  top: 1220px,
+  width: 860px,
+  height: 1048px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 1000px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSidebarWrapper,
+
+    layerSidebarWrapper = frame {
+      title: "sidebar-wrapper",
+      width: 812px,
+      height: 1000px,
+      layout: {stack: {}},
+      fill: palette.semantic.background,
+      padding: 0px,
+      children: [layerSidebar, layerSidebarInset],
+
+      layerSidebar = frame {
+        title: "sidebar",
+        width: 288px,
+        height: 1000px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.sidebar,
+          border: {color: palette.semantic.border, sides: .right},
+          padding: [0px, 1px, 0px, 0px],
+          children: [layerSidebarHeader, layerSidebarContent],
+
+          layerSidebarHeader = frame {
+            title: "sidebar-header",
+            width: 287px,
+            height: 57.69px,
+            layout: {stack: {direction: .column}},
+            padding: [16px, 0px, 0px, 16px],
+            children: layerStrong,
+
+            layerStrong = frame {
+              width: 255px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 165.44px,
+                fill: palette.semantic.foreground,
+                contents: "Print collections",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+
+          layerSidebarContent = frame {
+            title: "sidebar-content",
+            width: 287px,
+            height: 942.31px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerSidebarGroup,
+
+            layerSidebarGroup = frame {
+              title: "sidebar-group",
+              width: 287px,
+              height: 193.98px,
+              layout: {stack: {direction: .column}},
+              padding: [8px, 0px, 0px, 8px],
+              children: [layerSidebarGroupLabel, layerSidebarGroupContent],
+
+              layerSidebarGroupLabel = frame {
+                title: "sidebar-group-label",
+                width: 271px,
+                height: 34.98px,
+                layout: {stack: {direction: .column}},
+                padding: [9px, 0px, 0px, 8px],
+                children: layerText,
+
+                layerText = text {
+                  width: 114.14px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Edition archive",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSidebarGroupContent = frame {
+                title: "sidebar-group-content",
+                width: 271px,
+                height: 143px,
+                layout: {stack: {direction: .column}},
+                children: layerSidebarMenu,
+
+                layerSidebarMenu = frame {
+                  title: "sidebar-menu",
+                  width: 271px,
+                  height: 143px,
+                  layout: {stack: {direction: .column, item-gap: 4px}},
+                  padding: 0px,
+                  children: [
+                    layerSidebarMenuItem,
+                    layerSidebarMenuItem2,
+                    layerSidebarMenuItem3
+                  ],
+
+                  layerSidebarMenuItem = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      fill: palette.semantic.muted,
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art584f101b9d76bb
+                      }
+
+                      layerSpan = frame {
+                        width: 39.86px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 51.03px,
+                          fill: palette.semantic.foreground,
+                          contents: "Folds",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "SemiBold"
+                        }
+                      }
+                    }
+                  }
+
+                  layerSidebarMenuItem2 = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art41536dc6d0ba83
+                      }
+
+                      layerSpan = frame {
+                        width: 38.88px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 49.82px,
+                          fill: palette.semantic.foreground,
+                          contents: "Grids",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "Medium"
+                        }
+                      }
+                    }
+                  }
+
+                  layerSidebarMenuItem3 = frame {
+                    title: "sidebar-menu-item",
+                    width: 271px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    children: layerButton,
+
+                    layerButton = frame {
+                      width: 263px,
+                      height: 45px,
+                      layout: {stack: {align-items: .center, item-gap: 7.78px}},
+                      corner-radius: metrics.radii.control,
+                      padding: [0px, 0px, 0px, 11.52px],
+                      children: [layerSvg, layerSpan],
+
+                      layerSvg = asset {
+                        width: 19.45px,
+                        height: 19.45px,
+                        fill: palette.semantic.foreground,
+                        contents: art8bd5b4828a77a0
+                      }
+
+                      layerSpan = frame {
+                        width: 87.69px,
+                        height: 21.78px,
+                        layout: {stack: {direction: .column}},
+                        padding: [1px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 109.86px,
+                          fill: palette.semantic.foreground,
+                          contents: "Impressions",
+                          font-size: layoutRoles.typeSize.default-860-sm,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "Medium"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerSidebarInset = frame {
+        title: "sidebar-inset",
+        width: 524px,
+        height: 1000px,
+        layout: {stack: {direction: .column}},
+        children: [layerHeader, layerSelectedCollection],
+
+        layerHeader = frame {
+          width: 100%,
+          height: 80px,
+          layout: {stack: {align-items: .center, item-gap: 20px}},
+          padding: 20px,
+          children: [layerButton, layerSpan],
+
+          layerButton = frame {
+            width: 40px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: [12.22px, 0px, 0px, 12.22px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.56px,
+              height: 15.56px,
+              fill: palette.semantic.foreground,
+              contents: art3f28ffa7c15b6a
+            }
+          }
+
+          layerSpan = frame {
+            width: 115.11px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 143.59px,
+              fill: palette.semantic.foreground,
+              contents: "Edition archive",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerSelectedCollection = frame {
+          title: "Selected collection",
+          width: 524px,
+          height: 289.63px,
+          layout: {stack: {direction: .column, item-gap: 20px}},
+          padding: [20px, 0px, 0px, 20px],
+          children: [layerH2, layerP, layerUl],
+
+          layerH2 = frame {
+            width: 484px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 54px,
+              fill: palette.semantic.foreground,
+              contents: "Folds",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerP = frame {
+            width: 484px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 365.42px,
+              fill: palette.semantic.foreground,
+              contents: "Small editions from the Rosario print room.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerUl = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2],
+
+            layerLi = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerItem,
+
+              layerItem = frame {
+                title: "item",
+                width: 484px,
+                height: 79.13px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [17px, 0px, 0px, 17px],
+                children: layerItemContent,
+
+                layerItemContent = frame {
+                  title: "item-content",
+                  width: 450px,
+                  height: 45.13px,
+                  layout: {stack: {direction: .column}},
+                  padding: 0px,
+                  children: [layerItemTitle, layerItemDescription],
+
+                  layerItemTitle = frame {
+                    title: "item-title",
+                    width: 450px,
+                    height: 21.78px,
+                    layout: {stack: {direction: .column}},
+                    padding: [1px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 126.64px,
+                      fill: palette.semantic.foreground,
+                      contents: "Long fold / 03",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "SemiBold"
+                    }
+                  }
+
+                  layerItemDescription = frame {
+                    title: "item-description",
+                    width: 450px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 196.39px,
+                      fill: palette.semantic.muted-foreground,
+                      contents: "Letterpress · 24 sheets",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerItem,
+
+              layerItem = frame {
+                title: "item",
+                width: 484px,
+                height: 79.13px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [17px, 0px, 0px, 17px],
+                children: layerItemContent,
+
+                layerItemContent = frame {
+                  title: "item-content",
+                  width: 450px,
+                  height: 45.13px,
+                  layout: {stack: {direction: .column}},
+                  padding: 0px,
+                  children: [layerItemTitle, layerItemDescription],
+
+                  layerItemTitle = frame {
+                    title: "item-title",
+                    width: 450px,
+                    height: 21.78px,
+                    layout: {stack: {direction: .column}},
+                    padding: [1px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 88.37px,
+                      fill: palette.semantic.foreground,
+                      contents: "Patio / 07",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "SemiBold"
+                    }
+                  }
+
+                  layerItemDescription = frame {
+                    title: "item-description",
+                    width: 450px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 198.59px,
+                      fill: palette.semantic.muted-foreground,
+                      contents: "Screenprint · 40 sheets",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

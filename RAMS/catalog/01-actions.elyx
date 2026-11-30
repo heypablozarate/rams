@@ -1,0 +1,811 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/01-actions/button.elyx" as family1
+import "library/01-actions/button-group.elyx" as family2
+import "library/01-actions/action-button.elyx" as family3
+import "library/01-actions/split-button.elyx" as family4
+import "library/01-actions/floating-button-group.elyx" as family5
+import "library/01-actions/expanding-button-group.elyx" as family6
+import "library/01-actions/copy-button.elyx" as family7
+import "library/01-actions/hold-to-confirm.elyx" as family8
+import "library/01-actions/swipe-actions.elyx" as family9
+import "library/01-actions/reactions.elyx" as family10
+import "library/01-actions/user-menu.elyx" as family11
+import "library/01-actions/icon-morph.elyx" as family12
+import "library/01-actions/confirm-morph.elyx" as family13
+
+export catalogBoard = frame {
+  title: "Acciones",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [button, buttonGroup]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [
+      actionButton,
+      splitButton,
+      floatingButtonGroup,
+      expandingButtonGroup
+    ]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [copyButton, holdToConfirm, swipeActions]
+  }
+
+  familyRow4 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [reactions, userMenu, iconMorph]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [familyRow1, familyRow2, familyRow3, familyRow4, confirmMorph]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Acciones",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  button = frame {
+    meta: {family: "button", states: 1, variants: 10},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      width: 372.23px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      width: 307.23px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      width: 307.23px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimen6 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label6, example6]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen4, specimen5, specimen6]
+    }
+
+    specimen7 = frame {
+      width: 586.81px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label7, example7]
+    }
+
+    specimen8 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label8, example8]
+    }
+
+    specimen9 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label9, example9]
+    }
+
+    specimenRow3 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen7, specimen8, specimen9]
+    }
+
+    specimen10 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label10, example10]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimenRow2, specimenRow3, specimen10]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Button",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 372.23px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Text and icon buttons",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.baselineButtonDemo {}
+
+    label2 = text {
+      width: 307.23px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Outline",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family1.baselineButtonOutline {}
+
+    label3 = text {
+      width: 307.23px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Secondary",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family1.baselineButtonSecondary {}
+
+    label4 = text {
+      width: 307.23px,
+      fill: palette.semantic.muted-foreground,
+      contents: "No surface",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family1.baselineButtonGhost {}
+
+    label5 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Link appearance",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family1.baselineButtonLink {}
+
+    label6 = text {
+      width: 333.58px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Destructive action",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example6 = frame : family1.baselineButtonDestructive {}
+
+    label7 = text {
+      width: 586.81px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Sizes",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example7 = frame : family1.baselineButtonSize {}
+
+    label8 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Icon only",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example8 = frame : family1.baselineButtonIcon {}
+
+    label9 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Loading state",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example9 = frame : family1.baselineButtonLoading {}
+
+    label10 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Label and width morph",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example10 = frame : family1.motionButton {}
+  }
+
+  buttonGroup = frame {
+    meta: {family: "button-group", states: 0, variants: 5},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimenRow3 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen4, specimen5]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimen1, specimenRow2, specimenRow3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Button Group",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Joined actions with undo",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.baselineButtonGroupDemo {}
+
+    label2 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Small, default and large controls",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family2.baselineButtonGroupSize {}
+
+    label3 = text {
+      width: 280px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Vertical group",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family2.baselineButtonGroupOrientation {}
+
+    label4 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Group with dropdown menu",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family2.baselineButtonGroupDropdown {}
+
+    label5 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Collapsing labels and selection menu",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family2.motionButtonGroup {}
+  }
+
+  actionButton = frame {
+    meta: {family: "action-button", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Action Button",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Async action with status feedback",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.motionActionButton {}
+  }
+
+  splitButton = frame {
+    meta: {family: "split-button", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Split Button",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Primary action with alternatives",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.motionSplitButton {}
+  }
+
+  floatingButtonGroup = frame {
+    meta: {family: "floating-button-group", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Floating Button Group",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Floating icon toolbar",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.motionFloatingButtonGroup {}
+  }
+
+  expandingButtonGroup = frame {
+    meta: {family: "expanding-button-group", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Expanding Button Group",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expanding icon labels",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.motionExpandingButtonGroup {}
+  }
+
+  copyButton = frame {
+    meta: {family: "copy-button", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Copy Button",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Clipboard copy with feedback",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.motionCopyButton {}
+  }
+
+  holdToConfirm = frame {
+    meta: {family: "hold-to-confirm", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Hold To Confirm",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Press-and-hold confirmation",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.motionHoldToConfirm {}
+  }
+
+  swipeActions = frame {
+    meta: {family: "swipe-actions", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Swipe Actions",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 656px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Swipe to reveal row actions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.motionSwipeActions {}
+  }
+
+  reactions = frame {
+    meta: {family: "reactions", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Reactions",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Reaction counts and picker",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family10.motionReactions {}
+  }
+
+  userMenu = frame {
+    meta: {family: "user-menu", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "User Menu",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Presence and theme preferences",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family11.motionUserMenu {}
+  }
+
+  iconMorph = frame {
+    meta: {family: "icon-morph", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Icon Morph",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Reversible icon transitions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family12.motionIconMorph {}
+  }
+
+  confirmMorph = frame {
+    meta: {family: "confirm-morph", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Confirm Morph",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Inline confirmation with undo",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family13.motionConfirmMorph {}
+  }
+}

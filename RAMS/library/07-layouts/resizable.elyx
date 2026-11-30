@@ -1,0 +1,1277 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/19de4501484db7.svg" as art2c0d6f00fde4f9
+import "resources/assets/catalog/vectors/46fffd32e4c091.svg" as artca935b66eaa5f1
+import "resources/assets/catalog/vectors/668d4dbdf3093b.svg" as artd695fd716e8c26
+
+// Resizable Panels
+export baselineResizableDemo = frame {
+  title: "Nested panels",
+  meta: {family: "resizable", variant: "baseline-resizable-demo"},
+  left: 48px,
+  top: 84px,
+  width: 816px,
+  height: 440.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 768px,
+    height: 392.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPrintWorkspacePanels,
+
+    layerPrintWorkspacePanels = frame {
+      title: "Print workspace panels",
+      width: 768px,
+      height: 392.69px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerH3, layerResizablePanelGroup],
+
+      layerH3 = frame {
+        width: 768px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 245px,
+          fill: palette.semantic.foreground,
+          contents: "Proof and stock workspace",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerResizablePanelGroup = frame {
+        title: "resizable-panel-group",
+        width: 768px,
+        height: 352px,
+        layout: {stack: {}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: 11px,
+        children: [
+          layerResizablePanel,
+          layerResizableHandle,
+          layerResizablePanel2
+        ],
+
+        layerResizablePanel = frame {
+          title: "resizable-panel",
+          width: 368px,
+          height: 330px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 330px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerColorProof,
+
+            layerColorProof = frame {
+              title: "Color proof",
+              width: 368px,
+              height: 330px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: [20px, 0px, 0px, 20px],
+              children: [layerH4, layerP, layerP2],
+
+              layerH4 = frame {
+                width: 328px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 186.66px,
+                  fill: palette.semantic.foreground,
+                  contents: "Color proof · Set 04",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP = frame {
+                width: 328px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 175.88px,
+                  fill: palette.semantic.foreground,
+                  contents: "Ink coverage: 68%",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP2 = frame {
+                width: 328px,
+                height: 51.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 349.39px,
+                  fill: palette.semantic.foreground,
+                  contents: "Registration is aligned across the four\nprint marks.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+        }
+
+        layerResizableHandle = frame {
+          title: "resizable-handle",
+          width: 10px,
+          height: 330px,
+          fill: palette.semantic.border
+        }
+
+        layerResizablePanel2 = frame {
+          title: "resizable-panel",
+          width: 368px,
+          height: 330px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 330px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerResizablePanelGroup,
+
+            layerResizablePanelGroup = frame {
+              title: "resizable-panel-group",
+              width: 368px,
+              height: 330px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: 10px,
+              children: [
+                layerResizablePanel,
+                layerResizableHandle,
+                layerResizablePanel2
+              ],
+
+              layerResizablePanel = frame {
+                title: "resizable-panel",
+                width: 348px,
+                height: 144px,
+                layout: {stack: {direction: .column}},
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 144px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  children: layerPaperStock,
+
+                  layerPaperStock = frame {
+                    title: "Paper stock",
+                    width: 348px,
+                    height: 144px,
+                    layout: {stack: {direction: .column}},
+                    overflow: .clip,
+                    padding: [20px, 0px, 0px, 20px],
+                    children: [layerH4, layerP, layerP2],
+
+                    layerH4 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 116.89px,
+                        fill: palette.semantic.foreground,
+                        contents: "Paper stock",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 247.48px,
+                        fill: palette.semantic.foreground,
+                        contents: "Uncoated cotton · 240 gsm",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP2 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 203.31px,
+                        fill: palette.semantic.foreground,
+                        contents: "Sheet: 320 × 420 mm",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+
+              layerResizableHandle = frame {
+                title: "resizable-handle",
+                width: 348px,
+                height: 10px,
+                fill: palette.semantic.border
+              }
+
+              layerResizablePanel2 = frame {
+                title: "resizable-panel",
+                width: 348px,
+                height: 156px,
+                layout: {stack: {direction: .column}},
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 156px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  children: layerEditionCaption,
+
+                  layerEditionCaption = frame {
+                    title: "Edition caption",
+                    width: 348px,
+                    height: 156px,
+                    layout: {stack: {direction: .column}},
+                    overflow: .clip,
+                    padding: [20px, 0px, 0px, 20px],
+                    children: [layerH4, layerP, layerP2],
+
+                    layerH4 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 97.63px,
+                        fill: palette.semantic.foreground,
+                        contents: "Delta / 08",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 205.41px,
+                        fill: palette.semantic.foreground,
+                        contents: "Rosario · Cotton stock",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP2 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 309.66px,
+                        fill: palette.semantic.foreground,
+                        contents: "Six numbered sheets in this edition.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineResizableDemoWithHandle = frame {
+  title: "Nested panels with grips",
+  meta: {family: "resizable", variant: "baseline-resizable-demo-with-handle"},
+  left: 48px,
+  top: 612.69px,
+  width: 816px,
+  height: 440.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 768px,
+    height: 392.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPrintWorkspaceWithResizeHandles,
+
+    layerPrintWorkspaceWithResizeHandles = frame {
+      title: "Print workspace with resize handles",
+      width: 768px,
+      height: 392.69px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerH3, layerResizablePanelGroup],
+
+      layerH3 = frame {
+        width: 768px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 245px,
+          fill: palette.semantic.foreground,
+          contents: "Proof and stock workspace",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerResizablePanelGroup = frame {
+        title: "resizable-panel-group",
+        width: 768px,
+        height: 352px,
+        layout: {stack: {}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: 11px,
+        children: [
+          layerResizablePanel,
+          layerResizableHandle,
+          layerResizablePanel2
+        ],
+
+        layerResizablePanel = frame {
+          title: "resizable-panel",
+          width: 368px,
+          height: 330px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 330px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerColorProof,
+
+            layerColorProof = frame {
+              title: "Color proof",
+              width: 368px,
+              height: 330px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: [20px, 0px, 0px, 20px],
+              children: [layerH4, layerP, layerP2],
+
+              layerH4 = frame {
+                width: 328px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 186.66px,
+                  fill: palette.semantic.foreground,
+                  contents: "Color proof · Set 04",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP = frame {
+                width: 328px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 175.88px,
+                  fill: palette.semantic.foreground,
+                  contents: "Ink coverage: 68%",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP2 = frame {
+                width: 328px,
+                height: 51.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 349.39px,
+                  fill: palette.semantic.foreground,
+                  contents: "Registration is aligned across the four\nprint marks.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+        }
+
+        layerResizableHandle = frame {
+          title: "resizable-handle",
+          width: 10px,
+          height: 330px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.border,
+          padding: [145px, 0px, 0px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            corner-radius: 999px,
+            padding: [10px, 0px, 0px, 1px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 8px,
+              height: 20px,
+              fill: palette.semantic.muted-foreground,
+              contents: artd695fd716e8c26
+            }
+          }
+        }
+
+        layerResizablePanel2 = frame {
+          title: "resizable-panel",
+          width: 368px,
+          height: 330px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 330px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerResizablePanelGroup,
+
+            layerResizablePanelGroup = frame {
+              title: "resizable-panel-group",
+              width: 368px,
+              height: 330px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: 10px,
+              children: [
+                layerResizablePanel,
+                layerResizableHandle,
+                layerResizablePanel2
+              ],
+
+              layerResizablePanel = frame {
+                title: "resizable-panel",
+                width: 348px,
+                height: 144px,
+                layout: {stack: {direction: .column}},
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 144px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  children: layerPaperStock,
+
+                  layerPaperStock = frame {
+                    title: "Paper stock",
+                    width: 348px,
+                    height: 144px,
+                    layout: {stack: {direction: .column}},
+                    overflow: .clip,
+                    padding: [20px, 0px, 0px, 20px],
+                    children: [layerH4, layerP, layerP2],
+
+                    layerH4 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 116.89px,
+                        fill: palette.semantic.foreground,
+                        contents: "Paper stock",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 247.48px,
+                        fill: palette.semantic.foreground,
+                        contents: "Uncoated cotton · 240 gsm",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP2 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 203.31px,
+                        fill: palette.semantic.foreground,
+                        contents: "Sheet: 320 × 420 mm",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+
+              layerResizableHandle = frame {
+                title: "resizable-handle",
+                width: 348px,
+                height: 10px,
+                layout: {stack: {align-items: .center}},
+                fill: palette.semantic.border,
+                padding: [0px, 0px, 0px, 154px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 40px,
+                  height: 20px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  corner-radius: 999px,
+                  padding: [6px, 0px, 0px, 10px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 20px,
+                    height: 8px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artd695fd716e8c26
+                  }
+                }
+              }
+
+              layerResizablePanel2 = frame {
+                title: "resizable-panel",
+                width: 348px,
+                height: 156px,
+                layout: {stack: {direction: .column}},
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 156px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  children: layerEditionCaption,
+
+                  layerEditionCaption = frame {
+                    title: "Edition caption",
+                    width: 348px,
+                    height: 156px,
+                    layout: {stack: {direction: .column}},
+                    overflow: .clip,
+                    padding: [20px, 0px, 0px, 20px],
+                    children: [layerH4, layerP, layerP2],
+
+                    layerH4 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 97.63px,
+                        fill: palette.semantic.foreground,
+                        contents: "Delta / 08",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 205.41px,
+                        fill: palette.semantic.foreground,
+                        contents: "Rosario · Cotton stock",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerP2 = frame {
+                      width: 308px,
+                      height: 25.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 309.66px,
+                        fill: palette.semantic.foreground,
+                        contents: "Six numbered sheets in this edition.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineResizableVertical = frame {
+  title: "Vertical panels",
+  meta: {family: "resizable", variant: "baseline-resizable-vertical"},
+  left: 48px,
+  top: 1141.38px,
+  width: 816px,
+  height: 440.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 768px,
+    height: 392.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerVerticallyDividedPrintWorkspace,
+
+    layerVerticallyDividedPrintWorkspace = frame {
+      title: "Vertically divided print workspace",
+      width: 768px,
+      height: 392.69px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerH3, layerResizablePanelGroup],
+
+      layerH3 = frame {
+        width: 768px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 193.2px,
+          fill: palette.semantic.foreground,
+          contents: "Vertical proof review",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerResizablePanelGroup = frame {
+        title: "resizable-panel-group",
+        width: 768px,
+        height: 352px,
+        layout: {stack: {direction: .column}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: 11px,
+        children: [
+          layerResizablePanel,
+          layerResizableHandle,
+          layerResizablePanel2
+        ],
+
+        layerResizablePanel = frame {
+          title: "resizable-panel",
+          width: 746px,
+          height: 160px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 160px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerProofNotes,
+
+            layerProofNotes = frame {
+              title: "Proof notes",
+              width: 746px,
+              height: 160px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: [20px, 0px, 0px, 20px],
+              children: [layerH4, layerP],
+
+              layerH4 = frame {
+                width: 706px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 213.2px,
+                  fill: palette.semantic.foreground,
+                  contents: "Proof notes · Delta / 08",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP = frame {
+                width: 706px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 434.63px,
+                  fill: palette.semantic.foreground,
+                  contents: "Check the fine-line registration before the next pull.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerResizableHandle = frame {
+          title: "resizable-handle",
+          width: 746px,
+          height: 10px,
+          fill: palette.semantic.border
+        }
+
+        layerResizablePanel2 = frame {
+          title: "resizable-panel",
+          width: 746px,
+          height: 160px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 160px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerStockRecord,
+
+            layerStockRecord = frame {
+              title: "Stock record",
+              width: 746px,
+              height: 160px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              padding: [20px, 0px, 0px, 20px],
+              children: [layerH4, layerP, layerP2],
+
+              layerH4 = frame {
+                width: 706px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 125.52px,
+                  fill: palette.semantic.foreground,
+                  contents: "Stock record",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP = frame {
+                width: 706px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 247.48px,
+                  fill: palette.semantic.foreground,
+                  contents: "Uncoated cotton · 240 gsm",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerP2 = frame {
+                width: 706px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 268.72px,
+                  fill: palette.semantic.foreground,
+                  contents: "Six numbered sheets · Rosario",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionResizablePanels = frame {
+  title: "Collapsible two-pane layout",
+  meta: {family: "resizable", variant: "motion-resizable-panels"},
+  left: 48px,
+  top: 1670.0699px,
+  width: 808px,
+  height: 489.14px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 760px,
+    height: 441.14px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [layerDiv, layerSettledPanelShares],
+
+      layerDiv = frame {
+        width: 100%,
+        height: 412.8px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        corner-radius: 26px,
+        overflow: .clip,
+        padding: [1px, 0px, 0px, 1px],
+        children: layerPrintPlateChoicesAndSelectedProof,
+
+        layerPrintPlateChoicesAndSelectedProof = frame {
+          title: "Print plate choices and selected proof",
+          width: 758px,
+          height: 410.8px,
+          layout: {stack: {}},
+          overflow: .clip,
+          padding: 0px,
+          children: [layerDiv, layerPlateChoices, layerDiv2],
+
+          layerDiv = frame {
+            width: 264.95px,
+            height: 410.8px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 410.8px,
+                layout: {stack: {direction: .column, item-gap: 10px}},
+                fill: palette.semantic.card,
+                padding: 10px,
+                children: [layerH2, layerDiv],
+
+                layerH2 = frame {
+                  width: 244.95px,
+                  height: 20.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 51.06px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "Plates",
+                    font-size: layoutRoles.typeSize.default-860-xs,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "SemiBold"
+                  }
+                }
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column, item-gap: 5px}},
+                  children: [layerButton, layerButton2, layerButton3],
+
+                  layerButton = frame {
+                    width: 244.95px,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: metrics.radii.control,
+                    padding: [10.11px, 0px, 0px, 108.73px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 35.79px,
+                      fill: palette.semantic.foreground,
+                      contents: "P01",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "SemiBold"
+                    }
+                  }
+
+                  layerButton2 = frame {
+                    width: 244.95px,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: metrics.radii.control,
+                    padding: [10.11px, 0px, 0px, 107.72px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 38.28px,
+                      fill: palette.semantic.foreground,
+                      contents: "P02",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+
+                  layerButton3 = frame {
+                    width: 244.95px,
+                    height: 40px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: metrics.radii.control,
+                    padding: [10.11px, 0px, 0px, 107.77px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 38.17px,
+                      fill: palette.semantic.foreground,
+                      contents: "P03",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Regular"
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerPlateChoices = frame {
+            title: "Plate choices",
+            width: 1px,
+            height: 410.8px,
+            fill: palette.semantic.border
+          }
+
+          layerDiv2 = frame {
+            width: 492.05px,
+            height: 410.8px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 410.8px,
+                layout: {stack: {direction: .column}},
+                overflow: .clip,
+                children: layerSelectedProofCanvas,
+
+                layerSelectedProofCanvas = frame {
+                  title: "Selected proof canvas",
+                  width: 492.05px,
+                  height: 410.8px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 100%,
+                    height: 410.8px,
+                    layout: {stack: {direction: .column, item-gap: 10px}},
+                    fill: palette.semantic.card,
+                    padding: [10px, 0px, 0px, 10px],
+                    children: [layerDiv, layerDiv2],
+
+                    layerDiv = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column, item-gap: 5px}},
+                      children: [layerH2, layerP],
+
+                      layerH2 = frame {
+                        width: 472.05px,
+                        height: 22.94px,
+                        layout: {stack: {align-items: .end}},
+                        padding: [0px, 0px, 0.94px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 115.01px,
+                          fill: palette.semantic.foreground,
+                          contents: "Riverbend",
+                          font-size: layoutRoles.typeSize.default-860-lg,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "SemiBold"
+                        }
+                      }
+
+                      layerP = frame {
+                        width: 472.05px,
+                        height: 20.34px,
+                        layout: {stack: {direction: .column}},
+                        padding: [2px, 0px, 0px],
+                        children: layerText,
+
+                        layerText = text {
+                          width: 252.81px,
+                          fill: palette.semantic.muted-foreground,
+                          contents: "A broad curve meets the river bank.",
+                          font-size: layoutRoles.typeSize.default-860-xs,
+                          font-family: layoutRoles.typeFamily.interface,
+                          font-style: "Regular"
+                        }
+                      }
+                    }
+
+                    layerDiv2 = frame {
+                      width: 472.05px,
+                      height: 332.52px,
+                      layout: {stack: {direction: .column}},
+                      overflow: .clip,
+                      children: layerRiverbendOriginalPrintStudy,
+
+                      layerRiverbendOriginalPrintStudy = frame {
+                        width: 472.05px,
+                        height: 332.52px,
+                        children: [lightArtwork, darkArtwork],
+
+                        lightArtwork = asset {
+                          width: 472.05px,
+                          height: 332.52px,
+                          opacity: specimenPaint.artwork.light,
+                          contents: artca935b66eaa5f1
+                        }
+
+                        darkArtwork = asset {
+                          width: 472.05px,
+                          height: 332.52px,
+                          opacity: specimenPaint.artwork.dark,
+                          contents: art2c0d6f00fde4f9
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerSettledPanelShares = frame {
+        title: "Settled panel shares",
+        width: 760px,
+        height: 20.34px,
+        children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+        layerText = text {
+          left: 0px,
+          top: 2px,
+          width: 108.16px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Plate choices",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 86.31px,
+          top: 2px,
+          width: 22.33px,
+          fill: palette.semantic.muted-foreground,
+          contents: "35",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 102.84px,
+          top: 2px,
+          width: 73.14px,
+          fill: palette.semantic.muted-foreground,
+          contents: "% · Proof",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText4 = text {
+          left: 160.69px,
+          top: 2px,
+          width: 22.57px,
+          fill: palette.semantic.muted-foreground,
+          contents: "65",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText5 = text {
+          left: 177.41px,
+          top: 2px,
+          width: 15.12px,
+          fill: palette.semantic.muted-foreground,
+          contents: "%",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

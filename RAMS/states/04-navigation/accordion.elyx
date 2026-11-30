@@ -1,0 +1,2390 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/accordion.elyx" as library
+import "resources/assets/catalog/vectors/8dffb61ceb3fdd.svg" as art8dffb61ceb3fdd
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [specimenBaselineAccordionDemo, specimenMotionAccordion]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Accordion",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineAccordionDemo = frame {
+  title: "Single open panel",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen4, stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateSpecimen7]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Single open panel",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineAccordionDemo {}
+
+  stateCaption2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Expandido",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineAccordionDemoExpanded {}
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Formato final expandido",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Formato final expandido",
+    meta: {
+      source: "recipe",
+      state: "format-expanded",
+      variant: "baseline-accordion-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 260.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 220.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerAccordion,
+
+      layerAccordion = frame {
+        width: 512px,
+        height: 206.03px,
+        layout: {stack: {direction: .column}},
+        children: [layerAccordionItem, layerAccordionItem2, layerAccordionItem3],
+
+        layerAccordionItem = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 364.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 132px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 131.23px,
+                fill: palette.semantic.foreground,
+                contents: "Paper and grain",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem2 = frame {
+          width: 512px,
+          height: 96.47px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: [layerAccordionHeader, layerAccordionContent],
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 365.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 131px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 130.41px,
+                fill: palette.semantic.foreground,
+                contents: "Finished format",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+
+          layerAccordionContent = frame {
+            width: 512px,
+            height: 41.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 342.78px,
+              fill: palette.semantic.foreground,
+              contents: "148 × 210 mm, with the long edge folded.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerAccordionItem3 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 385.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 111px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 110.73px,
+                fill: palette.semantic.foreground,
+                contents: "Press passes",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Pasadas de prensa expandidas",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Pasadas de prensa expandidas",
+    meta: {
+      source: "recipe",
+      state: "press-expanded",
+      variant: "baseline-accordion-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 260.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 220.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerAccordion,
+
+      layerAccordion = frame {
+        width: 512px,
+        height: 206.03px,
+        layout: {stack: {direction: .column}},
+        children: [layerAccordionItem, layerAccordionItem2, layerAccordionItem3],
+
+        layerAccordionItem = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 364.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 132px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 131.23px,
+                fill: palette.semantic.foreground,
+                contents: "Paper and grain",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem2 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 365.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 131px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 130.41px,
+                fill: palette.semantic.foreground,
+                contents: "Finished format",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem3 = frame {
+          width: 512px,
+          height: 96.47px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: [layerAccordionHeader, layerAccordionContent],
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 385.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 111px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 110.73px,
+                fill: palette.semantic.foreground,
+                contents: "Press passes",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+
+          layerAccordionContent = frame {
+            width: 512px,
+            height: 41.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 437.41px,
+              fill: palette.semantic.foreground,
+              contents: "Two passes: the grid first, then the terrace silhouette.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Paper and grain",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Paper and grain",
+    meta: {
+      source: "browser-click",
+      state: "click-paper-and-grain-0",
+      variant: "baseline-accordion-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 218.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 178.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerAccordion,
+
+      layerAccordion = frame {
+        width: 512px,
+        height: 164.34px,
+        layout: {stack: {direction: .column}},
+        children: [layerAccordionItem, layerAccordionItem2, layerAccordionItem3],
+
+        layerAccordionItem = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 364.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 132px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 131.23px,
+                fill: palette.semantic.foreground,
+                contents: "Paper and grain",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem2 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 365.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 131px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 130.41px,
+                fill: palette.semantic.foreground,
+                contents: "Finished format",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem3 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 385.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 111px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 110.73px,
+                fill: palette.semantic.foreground,
+                contents: "Press passes",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Finished format",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Finished format",
+    meta: {
+      source: "browser-focus",
+      state: "focus-finished-format-1",
+      variant: "baseline-accordion-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 260.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 220.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerAccordion,
+
+      layerAccordion = frame {
+        width: 512px,
+        height: 206.03px,
+        layout: {stack: {direction: .column}},
+        children: [layerAccordionItem, layerAccordionItem2, layerAccordionItem3],
+
+        layerAccordionItem = frame {
+          width: 512px,
+          height: 96.47px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: [layerAccordionHeader, layerAccordionContent],
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 364.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 132px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 131.23px,
+                fill: palette.semantic.foreground,
+                contents: "Paper and grain",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+
+          layerAccordionContent = frame {
+            width: 512px,
+            height: 41.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 466.61px,
+              fill: palette.semantic.foreground,
+              contents: "Cotton stock, 180 gsm. The grain runs parallel to the fold.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerAccordionItem2 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 365.44px}},
+              border: {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              },
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 131px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 130.41px,
+                fill: palette.semantic.foreground,
+                contents: "Finished format",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem3 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 385.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 111px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 110.73px,
+                fill: palette.semantic.foreground,
+                contents: "Press passes",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Paper and grain",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Paper and grain",
+    meta: {
+      source: "browser-focus",
+      state: "focus-paper-and-grain-0",
+      variant: "baseline-accordion-demo",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 260.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 220.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerAccordion,
+
+      layerAccordion = frame {
+        width: 512px,
+        height: 206.03px,
+        layout: {stack: {direction: .column}},
+        children: [layerAccordionItem, layerAccordionItem2, layerAccordionItem3],
+
+        layerAccordionItem = frame {
+          width: 512px,
+          height: 96.47px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: [layerAccordionHeader, layerAccordionContent],
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 364.44px}},
+              border: {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              },
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 132px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 131.23px,
+                fill: palette.semantic.foreground,
+                contents: "Paper and grain",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+
+          layerAccordionContent = frame {
+            width: 512px,
+            height: 41.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 466.61px,
+              fill: palette.semantic.foreground,
+              contents: "Cotton stock, 180 gsm. The grain runs parallel to the fold.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerAccordionItem2 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 365.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 131px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 130.41px,
+                fill: palette.semantic.foreground,
+                contents: "Finished format",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+
+        layerAccordionItem3 = frame {
+          width: 512px,
+          height: 54.78px,
+          layout: {stack: {direction: .column}},
+          border: {color: palette.semantic.border, sides: .bottom},
+          children: layerAccordionHeader,
+
+          layerAccordionHeader = frame {
+            width: 512px,
+            height: 53.78px,
+            layout: {stack: {direction: .column}},
+            children: layerAccordionTrigger,
+
+            layerAccordionTrigger = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {item-gap: 385.44px}},
+              children: [alignLayerText, alignLayerAccordionChevron],
+
+              alignLayerText = frame {
+                width: 111px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [17px, 0px, 0px],
+                children: layerText
+              }
+
+              alignLayerAccordionChevron = frame {
+                width: 15.56px,
+                height: 53.78px,
+                layout: {stack: {direction: .column}},
+                padding: [19.11px, 0px, 0px],
+                children: layerAccordionChevron
+              }
+
+              layerText = text {
+                width: 110.73px,
+                fill: palette.semantic.foreground,
+                contents: "Press passes",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerAccordionChevron = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art8dffb61ceb3fdd
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenMotionAccordion = frame {
+  title: "Animated panel height",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 567px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 50px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 51px}},
+    children: [stateSpecimen4, stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Animated panel height",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionAccordion {}
+
+  stateCaption2 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Acordeón sin panel abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Acordeón sin panel abierto",
+    meta: {
+      source: "recipe",
+      state: "all-collapsed",
+      variant: "motion-accordion",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 218.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 178.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerAccordion,
+
+        layerAccordion = frame {
+          width: 512px,
+          height: 164.34px,
+          layout: {stack: {direction: .column}},
+          children: [
+            layerAccordionItem,
+            layerAccordionItem2,
+            layerAccordionItem3
+          ],
+
+          layerAccordionItem = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 295.55px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 200.89px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 222.89px,
+                    fill: palette.semantic.foreground,
+                    contents: "Which paper holds the fold?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem2 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 318.3px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 178.14px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 200.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "How is the ink prepared?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem3 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 281.64px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 214.8px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 236.8px,
+                    fill: palette.semantic.foreground,
+                    contents: "Where does the colophon go?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Ubicación de colofón expandida",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Ubicación de colofón expandida",
+    meta: {
+      source: "recipe",
+      state: "colophon-expanded",
+      variant: "motion-accordion",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 289.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 249.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerAccordion,
+
+        layerAccordion = frame {
+          width: 512px,
+          height: 235.72px,
+          layout: {stack: {direction: .column}},
+          children: [
+            layerAccordionItem,
+            layerAccordionItem2,
+            layerAccordionItem3
+          ],
+
+          layerAccordionItem = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 295.55px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 200.89px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 222.89px,
+                    fill: palette.semantic.foreground,
+                    contents: "Which paper holds the fold?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem2 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 318.3px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 178.14px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 200.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "How is the ink prepared?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem3 = frame {
+            width: 512px,
+            height: 126.16px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerAccordionHeader, layerAccordionContent],
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 281.64px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 214.8px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 236.8px,
+                    fill: palette.semantic.foreground,
+                    contents: "Where does the colophon go?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+
+            layerAccordionContent = frame {
+              width: 512px,
+              height: 71.38px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 71.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 538.05px,
+                  fill: palette.semantic.foreground,
+                  contents: "Place the edition number and Rosario imprint on the final inside\npage, below the fold diagram.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Preparación de tinta expandida",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Preparación de tinta expandida",
+    meta: {
+      source: "recipe",
+      state: "ink-expanded",
+      variant: "motion-accordion",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 289.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 249.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerAccordion,
+
+        layerAccordion = frame {
+          width: 512px,
+          height: 235.72px,
+          layout: {stack: {direction: .column}},
+          children: [
+            layerAccordionItem,
+            layerAccordionItem2,
+            layerAccordionItem3
+          ],
+
+          layerAccordionItem = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 295.55px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 200.89px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 222.89px,
+                    fill: palette.semantic.foreground,
+                    contents: "Which paper holds the fold?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem2 = frame {
+            width: 512px,
+            height: 126.16px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerAccordionHeader, layerAccordionContent],
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 318.3px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 178.14px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 200.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "How is the ink prepared?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+
+            layerAccordionContent = frame {
+              width: 512px,
+              height: 71.38px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 71.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 554.56px,
+                  fill: palette.semantic.foreground,
+                  contents: "Print one solid ink. Leave the paper unprinted around the title; the\nlighter areas come from the stock, not a second ink.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+
+          layerAccordionItem3 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 281.64px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 214.8px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 236.8px,
+                    fill: palette.semantic.foreground,
+                    contents: "Where does the colophon go?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · How is the ink prepared?",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · How is the ink prepared?",
+    meta: {
+      source: "browser-focus",
+      state: "focus-how-is-the-ink-prepared-1",
+      variant: "motion-accordion",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 289.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 249.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerAccordion,
+
+        layerAccordion = frame {
+          width: 512px,
+          height: 235.72px,
+          layout: {stack: {direction: .column}},
+          children: [
+            layerAccordionItem,
+            layerAccordionItem2,
+            layerAccordionItem3
+          ],
+
+          layerAccordionItem = frame {
+            width: 512px,
+            height: 126.16px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerAccordionHeader, layerAccordionContent],
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 295.55px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 200.89px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 222.89px,
+                    fill: palette.semantic.foreground,
+                    contents: "Which paper holds the fold?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+
+            layerAccordionContent = frame {
+              width: 512px,
+              height: 71.38px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 71.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 516.09px,
+                  fill: palette.semantic.foreground,
+                  contents: "Use 160 gsm uncoated stock for Patio / 09. Score the centre\nbefore folding so the cover closes flat.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+
+          layerAccordionItem2 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 318.3px}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 178.14px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 200.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "How is the ink prepared?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem3 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 281.64px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 214.8px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 236.8px,
+                    fill: palette.semantic.foreground,
+                    contents: "Where does the colophon go?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 566px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Which paper holds the fold?",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Which paper holds the fold?",
+    meta: {
+      source: "browser-focus",
+      state: "focus-which-paper-holds-the-fold-0",
+      variant: "motion-accordion",
+      viewport: "860"
+    },
+    width: 566px,
+    height: 289.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 526px,
+      height: 249.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerAccordion,
+
+        layerAccordion = frame {
+          width: 512px,
+          height: 235.72px,
+          layout: {stack: {direction: .column}},
+          children: [
+            layerAccordionItem,
+            layerAccordionItem2,
+            layerAccordionItem3
+          ],
+
+          layerAccordionItem = frame {
+            width: 512px,
+            height: 126.16px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: [layerAccordionHeader, layerAccordionContent],
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 295.55px}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 200.89px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 222.89px,
+                    fill: palette.semantic.foreground,
+                    contents: "Which paper holds the fold?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+
+            layerAccordionContent = frame {
+              width: 512px,
+              height: 71.38px,
+              layout: {stack: {direction: .column}},
+              overflow: .clip,
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: 71.38px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 516.09px,
+                  fill: palette.semantic.foreground,
+                  contents: "Use 160 gsm uncoated stock for Patio / 09. Score the centre\nbefore folding so the cover closes flat.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+
+          layerAccordionItem2 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 318.3px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 178.14px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 200.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "How is the ink prepared?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+
+          layerAccordionItem3 = frame {
+            width: 512px,
+            height: 54.78px,
+            layout: {stack: {direction: .column}},
+            border: {color: palette.semantic.border, sides: .bottom},
+            children: layerAccordionHeader,
+
+            layerAccordionHeader = frame {
+              width: 512px,
+              height: 53.78px,
+              layout: {stack: {direction: .column}},
+              children: layerAccordionTrigger,
+
+              layerAccordionTrigger = frame {
+                width: 512px,
+                height: 53.78px,
+                layout: {stack: {align-items: .center, item-gap: 281.64px}},
+                children: [layerSpan, layerAccordionChevron],
+
+                layerSpan = frame {
+                  width: 214.8px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 236.8px,
+                    fill: palette.semantic.foreground,
+                    contents: "Where does the colophon go?",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerAccordionChevron = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: art8dffb61ceb3fdd
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

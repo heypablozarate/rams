@@ -1,0 +1,294 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/199aa43a40c041.svg" as arta81d75362ac74a
+
+// Logo Marquee
+export motionLogoMarquee = frame {
+  title: "Pausable marquee with tone selection",
+  meta: {family: "logo-marquee", variant: "motion-logo-marquee"},
+  left: 48px,
+  top: 84px,
+  width: 908px,
+  height: 355.75px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 860px,
+    height: 307.75px,
+    layout: {stack: {direction: .column, item-gap: 5px}},
+    fill: palette.semantic.background,
+    children: [layerDiv, layerSection],
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 5px}},
+      children: [layerLabel, layerSelectTrigger],
+
+      layerLabel = frame {
+        width: 79.53px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 99.82px,
+          fill: palette.semantic.foreground,
+          contents: "Mark tone",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerSelectTrigger = frame {
+        title: "select-trigger",
+        width: 860px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {align-items: .center, item-gap: 749.06px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [0px, 0px, 0px, 15px],
+        children: [layerSelectValue, layerSpan],
+
+        layerSelectValue = frame {
+          title: "select-value",
+          width: 65.38px,
+          height: 21.78px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 82.42px,
+            fill: palette.semantic.foreground,
+            contents: "Ink tones",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSpan = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: arta81d75362ac74a
+          }
+        }
+      }
+    }
+
+    layerSection = frame {
+      width: 100%,
+      height: 227.06px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.card,
+      border: palette.semantic.border,
+      corner-radius: 34px,
+      overflow: .clip,
+      padding: [1px, 0px, 0px, 1px],
+      children: [layerDiv, layerBrandMarks],
+
+      layerDiv = frame {
+        width: 858px,
+        height: .auto,
+        layout: {stack: {item-gap: 48px}},
+        padding: [0px, 0px, 0px, 40px],
+        children: [alignLayerH2, alignLayerP],
+
+        alignLayerH2 = frame {
+          width: 424.41px,
+          height: 130.38px,
+          layout: {stack: {direction: .column}},
+          padding: [57.67px, 0px, 0px],
+          children: layerH2
+        }
+
+        alignLayerP = frame {
+          width: 305.59px,
+          height: 130.38px,
+          layout: {stack: {direction: .column}},
+          padding: [40px, 0px, 0px],
+          children: layerP
+        }
+
+        layerH2 = frame {
+          width: 424.41px,
+          height: 36.7px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: -2px,
+            width: 366.31px,
+            fill: palette.semantic.foreground,
+            contents: "Edition marks in motion",
+            font-size: layoutRoles.typeSize.default-860-3xl,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            letter-spacing: -3%
+          }
+        }
+
+        layerP = frame {
+          width: 305.59px,
+          height: 51.38px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 348.17px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: "Play or pause the row to inspect each\noriginal print mark.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.5
+          }
+        }
+      }
+
+      layerBrandMarks = frame {
+        title: "Brand marks",
+        width: 858px,
+        height: 94.69px,
+        layout: {stack: {direction: .column}},
+        border: {
+          color: specimenPaint.colors.pair-d353165f7fa4d1,
+          sides: [.top, .bottom]
+        },
+        overflow: .clip,
+        padding: [33px, 0px, 0px],
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerBrandMarks,
+
+          layerBrandMarks = frame {
+            title: "Brand marks",
+            width: 858px,
+            height: 28.69px,
+            layout: {stack: {item-gap: 56px}},
+            padding: [0px, 0px, 0px, 110.45px],
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: .auto,
+              height: 28.69px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              padding: 0px,
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 22px,
+                height: 22px,
+                fill: palette.semantic.foreground
+              }
+
+              layerSpan2 = frame {
+                width: 104.77px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 130.87px,
+                  fill: palette.semantic.foreground,
+                  contents: "Paraná Fold",
+                  font-size: layoutRoles.typeSize.default-860-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: .auto,
+              height: 28.69px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              padding: 0px,
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 22px,
+                height: 22px,
+                fill: palette.semantic.brand
+              }
+
+              layerSpan2 = frame {
+                width: 154.22px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 186.22px,
+                  fill: palette.semantic.foreground,
+                  contents: "Córdoba Contour",
+                  font-size: layoutRoles.typeSize.default-860-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerLi3 = frame {
+              width: .auto,
+              height: 28.69px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              padding: 0px,
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 22px,
+                height: 22px,
+                fill: palette.semantic.foreground
+              }
+
+              layerSpan2 = frame {
+                width: 170.11px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 202.11px,
+                  fill: palette.semantic.foreground,
+                  contents: "Mendoza Crossline",
+                  font-size: layoutRoles.typeSize.default-860-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

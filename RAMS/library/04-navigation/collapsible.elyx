@@ -1,0 +1,220 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/a78a277d8fedb1.svg" as art7a8a5244483de5
+
+// Collapsible
+export baselineCollapsibleDemo = frame {
+  title: "Disclosure with rotating indicator",
+  meta: {family: "collapsible", variant: "baseline-collapsible-demo"},
+  left: 48px,
+  top: 84px,
+  width: 560px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [32.11px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 53.78px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerCollapsible,
+
+    layerCollapsible = frame {
+      title: "collapsible",
+      width: 512px,
+      height: 53.78px,
+      layout: {stack: {direction: .column}},
+      children: layerCollapsibleTrigger,
+
+      layerCollapsibleTrigger = frame {
+        title: "collapsible-trigger",
+        width: 512px,
+        height: 53.78px,
+        layout: {stack: {item-gap: 251.44px}},
+        children: [alignLayerText, alignLayerSvg],
+
+        alignLayerText = frame {
+          width: 245px,
+          height: 53.78px,
+          layout: {stack: {direction: .column}},
+          padding: [17px, 0px, 0px],
+          children: layerText
+        }
+
+        alignLayerSvg = frame {
+          width: 15.56px,
+          height: 53.78px,
+          layout: {stack: {direction: .column}},
+          padding: [19.11px, 0px, 0px],
+          children: layerSvg
+        }
+
+        layerText = text {
+          width: 244.83px,
+          fill: palette.semantic.foreground,
+          contents: "Patio / 07 — production notes",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+
+        layerSvg = asset {
+          width: 15.56px,
+          height: 15.56px,
+          fill: palette.semantic.foreground,
+          contents: art7a8a5244483de5
+        }
+      }
+    }
+  }
+}
+
+export baselineCollapsibleDemoExpanded = frame {
+  title: "Disclosure with rotating indicator — Expandido",
+  meta: {
+    family: "collapsible",
+    state: "expanded",
+    variant: "baseline-collapsible-demo"
+  },
+  left: 48px,
+  top: 306px,
+  width: 560px,
+  height: 221.97px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 173.97px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerCollapsible,
+
+    layerCollapsible = frame {
+      title: "collapsible",
+      width: 512px,
+      height: 173.97px,
+      layout: {stack: {direction: .column}},
+      children: [layerCollapsibleTrigger, layerCollapsibleContent],
+
+      layerCollapsibleTrigger = frame {
+        title: "collapsible-trigger",
+        width: 512px,
+        height: 53.78px,
+        layout: {stack: {item-gap: 251.44px}},
+        children: [alignLayerText, alignLayerSvg],
+
+        alignLayerText = frame {
+          width: 245px,
+          height: 53.78px,
+          layout: {stack: {direction: .column}},
+          padding: [17px, 0px, 0px],
+          children: layerText
+        }
+
+        alignLayerSvg = frame {
+          width: 15.56px,
+          height: 53.78px,
+          layout: {stack: {direction: .column}},
+          padding: [19.11px, 0px, 0px],
+          children: layerSvg
+        }
+
+        layerText = text {
+          width: 244.83px,
+          fill: palette.semantic.foreground,
+          contents: "Patio / 07 — production notes",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+
+        layerSvg = asset {
+          width: 15.56px,
+          height: 15.56px,
+          fill: palette.semantic.foreground,
+          contents: art7a8a5244483de5
+        }
+      }
+
+      layerCollapsibleContent = frame {
+        title: "collapsible-content",
+        width: 512px,
+        height: 120.19px,
+        layout: {stack: {direction: .column}},
+        padding: [10px, 0px, 0px],
+        children: layerUl,
+
+        layerUl = frame {
+          width: 100%,
+          height: 110.19px,
+          layout: {stack: {direction: .column, item-gap: 8.56px}},
+          children: [layerLi, layerLi2, layerLi3],
+
+          layerLi = frame {
+            width: 100%,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 305.8px,
+              fill: palette.semantic.foreground,
+              contents: "60 impressions on uncoated stock.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerLi2 = frame {
+            width: 100%,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 343.41px,
+              fill: palette.semantic.foreground,
+              contents: "Two inks, printed from the lightest plate.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerLi3 = frame {
+            width: 100%,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 319.94px,
+              fill: palette.semantic.foreground,
+              contents: "Fold after the second pass has dried.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}

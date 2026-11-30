@@ -1,0 +1,5577 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/breadcrumb.elyx" as library
+import "resources/assets/catalog/vectors/ac1fcfd1482bb1.svg" as artac1fcfd1482bb1
+import "resources/assets/catalog/vectors/3489d46012b860.svg" as art3489d46012b860
+import "resources/assets/catalog/vectors/608abb33e3e973.svg" as art608abb33e3e973
+import "resources/assets/catalog/vectors/955c64cca1f40d.svg" as art955c64cca1f40d
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/catalog/vectors/189b35ab434d53.svg" as art189b35ab434d53
+import "resources/assets/states/6af86522c454bf.svg" as art6af86522c454bf
+import "resources/assets/states/motion-breadcrumb-channel-bend.svg" as channelBendArtwork
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineBreadcrumbDemo,
+    specimenBaselineBreadcrumbResponsive,
+    specimenMotionBreadcrumb
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Breadcrumb",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineBreadcrumbDemo = frame {
+  title: "Collapsed ancestors · menu",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state6]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state7]
+  }
+
+  stateRow4 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen7, stateSpecimen8]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateRow4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Collapsed ancestors · menu",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBreadcrumbDemo {}
+
+  stateCaption2 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Menú de antecesores",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Menú de antecesores",
+    meta: {
+      source: "recipe",
+      state: "ancestor-menu",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 196.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 156.44px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerArchiveLocation, layerDiv],
+
+      layerArchiveLocation = frame {
+        left: 7px,
+        top: 7px,
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 127px,
+        top: 55px,
+        width: 320px,
+        height: 94.44px,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: [layerDropdownMenuItem, layerDropdownMenuItem2],
+
+          layerDropdownMenuItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 52.63px,
+              fill: palette.semantic.foreground,
+              contents: "Litoral",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.31px,
+              fill: palette.semantic.foreground,
+              contents: "Rosario",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Rosario como ubicación activa",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Rosario como ubicación activa",
+    meta: {
+      source: "recipe",
+      state: "ancestor-selected",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 265.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 225.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 211.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP, layerButton],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 53.78px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 53.78px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 63.31px,
+                  fill: palette.semantic.foreground,
+                  contents: "Rosario",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          border: {
+            color: statePaint.colors.tone-524b170d25f7f5,
+            position: .outside
+          },
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 69.45px,
+            fill: palette.semantic.foreground,
+            contents: "Rosario",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 202.53px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12 · Patio / 07",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {item-gap: -8.03px}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 256.23px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 50.99px,
+            fill: palette.semantic.foreground,
+            contents: "Open",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerText2 = text {
+            width: 98.4px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Print archive",
+    meta: {
+      source: "browser-click",
+      state: "click-print-archive-0",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 248.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 208.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 194.72px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP, layerButton],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerBreadcrumbItem,
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 113.82px,
+            fill: palette.semantic.foreground,
+            contents: "Print archive",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 200.88px,
+            fill: palette.semantic.foreground,
+            contents: "Litoral · Cuyo · Pampas",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {item-gap: -8.76px}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 275.64px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 51.28px,
+            fill: palette.semantic.foreground,
+            contents: "Open",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerText2 = text {
+            width: 53.84px,
+            fill: palette.semantic.foreground,
+            contents: "Litoral",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Print archive",
+    meta: {
+      source: "browser-focus",
+      state: "focus-print-archive-0",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Show archive ancestors",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Show archive ancestors",
+    meta: {
+      source: "browser-focus",
+      state: "focus-show-archive-ancestors-1",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Puntero encima · Print archive",
+    meta: {
+      source: "browser-hover",
+      state: "hover-print-archive-0",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  underline: .single
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Show archive ancestors",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Puntero encima · Show archive ancestors",
+    meta: {
+      source: "browser-hover",
+      state: "hover-show-archive-ancestors-1",
+      variant: "baseline-breadcrumb-demo",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.secondary,
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineBreadcrumbResponsive = frame {
+  title: "Responsive ancestors · menu / drawer",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    min-width: 702px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state6]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen6, stateSpecimen7]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state7]
+  }
+
+  stateSpecimen9 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption9, state8]
+  }
+
+  stateRow4 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen8, stateSpecimen9]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateRow4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Responsive ancestors · menu / drawer",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBreadcrumbResponsive {}
+
+  stateCaption2 = text {
+    width: 360px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Antecesores en panel móvil",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Antecesores en panel móvil",
+    meta: {
+      source: "recipe",
+      state: "ancestor-drawer-mobile",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "320"
+    },
+    width: 360px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 320px,
+      height: 900px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [24px, 0px, 0px, 16px],
+      children: [layerArchiveLocation, layerDrawerOverlay, layerDrawerContent],
+
+      layerArchiveLocation = frame {
+        width: 288px,
+        height: 138px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 288px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 288px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.5px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 85.95px,
+              height: 22.5px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 85.95px,
+                height: 22.5px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 99.98px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: 15,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15px,
+                height: 15px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.5px, 0px, 0px, 12.5px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15px,
+                  height: 15px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15px,
+                    height: 15px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15px,
+              height: 15px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15px,
+                height: 15px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 80.52px,
+              height: 22.5px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 80.52px,
+                height: 22.5px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 93.79px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: 15,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 288px,
+          height: 24px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 99.9px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 288px,
+          height: 24px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 235.69px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDrawerOverlay = frame {
+        left: 0px,
+        top: 0px,
+        width: 320px,
+        height: 900px,
+        ignore-stack: .true,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDrawerContent = frame {
+        left: 0px,
+        top: 627px,
+        width: 320px,
+        height: 273px,
+        ignore-stack: .true,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: [
+          palette.semantic.border,
+          {
+            color: palette.semantic.ring,
+            width: layoutRoles.focus.outline-width,
+            position: .outside
+          }
+        ],
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: [34px, 34px, 0px, 0px],
+        padding: [1px, 0px, 0px, 1px],
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 318px,
+          height: 271px,
+          layout: {stack: {direction: .column, item-gap: 30px}},
+          corner-radius: [34px, 34px, 0px, 0px],
+          overflow: .clip,
+          padding: [51px, 0px, 0px, 16px],
+          children: [layerDrawerHeader, layerDrawerBody, layerSpan, layerButton],
+
+          layerDrawerHeader = frame {
+            width: 286px,
+            height: 74px,
+            layout: {stack: {direction: .column, item-gap: 10px}},
+            children: [layerDrawerTitle, layerDrawerDescription],
+
+            layerDrawerTitle = frame {
+              width: 286px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 550},
+                width: 172.42px,
+                fill: palette.semantic.foreground,
+                contents: "Archive ancestors",
+                font-size: 18,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -0.5%
+              }
+            }
+
+            layerDrawerDescription = frame {
+              width: 286px,
+              height: 24px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 221.86px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Choose a parent collection.",
+                font-size: 16,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDrawerBody = frame {
+            width: 286px,
+            height: 100px,
+            layout: {stack: {direction: .column, item-gap: 10px}},
+            children: [layerButton, layerButton2],
+
+            layerButton = frame {
+              width: 286px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              corner-radius: metrics.radii.control,
+              padding: [13px, 0px, 0px, 16px],
+              children: layerText,
+
+              layerText = text {
+                width: 51.97px,
+                fill: palette.semantic.foreground,
+                contents: "Litoral",
+                font-size: 15,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerButton2 = frame {
+              width: 286px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              corner-radius: metrics.radii.control,
+              padding: [13px, 0px, 0px, 16px],
+              children: layerText,
+
+              layerText = text {
+                width: 62.03px,
+                fill: palette.semantic.foreground,
+                contents: "Rosario",
+                font-size: 15,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSpan = frame {
+            left: 144px,
+            top: 16px,
+            width: 30px,
+            height: 5px,
+            ignore-stack: .true,
+            fill: palette.semantic.border,
+            corner-radius: 999px
+          }
+
+          layerButton = frame {
+            left: 270px,
+            top: 8px,
+            width: 40px,
+            height: 40px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: [12.5px, 0px, 0px, 12.5px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15px,
+              height: 15px,
+              fill: palette.semantic.foreground,
+              contents: art189b35ab434d53
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Menú de antecesores",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Menú de antecesores",
+    meta: {
+      source: "recipe",
+      state: "ancestor-menu",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 196.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 156.44px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerArchiveLocation, layerDiv],
+
+      layerArchiveLocation = frame {
+        left: 7px,
+        top: 7px,
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 127px,
+        top: 55px,
+        width: 320px,
+        height: 94.44px,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: [layerDropdownMenuItem, layerDropdownMenuItem2],
+
+          layerDropdownMenuItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 52.63px,
+              fill: palette.semantic.foreground,
+              contents: "Litoral",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.31px,
+              fill: palette.semantic.foreground,
+              contents: "Rosario",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Rosario como ubicación activa",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Rosario como ubicación activa",
+    meta: {
+      source: "recipe",
+      state: "ancestor-selected",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 265.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 225.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 211.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP, layerButton],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 53.78px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 53.78px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 63.31px,
+                  fill: palette.semantic.foreground,
+                  contents: "Rosario",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          border: {
+            color: statePaint.colors.tone-524b170d25f7f5,
+            position: .outside
+          },
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 69.45px,
+            fill: palette.semantic.foreground,
+            contents: "Rosario",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 202.53px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12 · Patio / 07",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {item-gap: -8.03px}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 256.23px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 50.99px,
+            fill: palette.semantic.foreground,
+            contents: "Open",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerText2 = text {
+            width: 98.4px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Activado · Print archive",
+    meta: {
+      source: "browser-click",
+      state: "click-print-archive-0",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 248.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 208.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 194.72px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP, layerButton],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerBreadcrumbItem,
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 113.82px,
+            fill: palette.semantic.foreground,
+            contents: "Print archive",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 200.88px,
+            fill: palette.semantic.foreground,
+            contents: "Litoral · Cuyo · Pampas",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {item-gap: -8.76px}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 275.64px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 51.28px,
+            fill: palette.semantic.foreground,
+            contents: "Open",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+
+          layerText2 = text {
+            width: 53.84px,
+            fill: palette.semantic.foreground,
+            contents: "Litoral",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Print archive",
+    meta: {
+      source: "browser-focus",
+      state: "focus-print-archive-0",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Show archive ancestors",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Foco · Show archive ancestors",
+    meta: {
+      source: "browser-focus",
+      state: "focus-show-archive-ancestors-1",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Print archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Puntero encima · Print archive",
+    meta: {
+      source: "browser-hover",
+      state: "hover-print-archive-0",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  underline: .single
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption9 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Show archive ancestors",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state8 = frame {
+    title: "Puntero encima · Show archive ancestors",
+    meta: {
+      source: "browser-hover",
+      state: "hover-show-archive-ancestors-1",
+      variant: "baseline-breadcrumb-responsive",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 195.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 155.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerArchiveLocation,
+
+      layerArchiveLocation = frame {
+        width: 640px,
+        height: 141.38px,
+        layout: {stack: {direction: .column, item-gap: 25px}},
+        children: [layerBreadcrumb, layerH3, layerP],
+
+        layerBreadcrumb = frame {
+          width: 640px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          children: layerBreadcrumbList,
+
+          layerBreadcrumbList = frame {
+            width: 640px,
+            height: 40px,
+            layout: {stack: {align-items: .center, item-gap: 7.78px}},
+            children: [
+              layerBreadcrumbItem,
+              layerBreadcrumbSeparator,
+              layerBreadcrumbItem2,
+              layerBreadcrumbSeparator2,
+              layerBreadcrumbItem3
+            ],
+
+            layerBreadcrumbItem = frame {
+              width: 89.16px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbLink,
+
+              layerBreadcrumbLink = frame {
+                width: 89.16px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 103.64px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Print archive",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem2 = frame {
+              width: 40px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 40px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.secondary,
+                corner-radius: metrics.radii.control,
+                padding: [12.22px, 0px, 0px, 12.22px],
+                children: layerBreadcrumbEllipsis,
+
+                layerBreadcrumbEllipsis = frame {
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art608abb33e3e973
+                  }
+                }
+              }
+            }
+
+            layerBreadcrumbSeparator2 = frame {
+              width: 15.56px,
+              height: 15.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.muted-foreground,
+                contents: art955c64cca1f40d
+              }
+            }
+
+            layerBreadcrumbItem3 = frame {
+              width: 83.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerBreadcrumbPage,
+
+              layerBreadcrumbPage = frame {
+                width: 83.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 97.21px,
+                  fill: palette.semantic.foreground,
+                  contents: "Terrace / 12",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 106.75px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 250.64px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton / 240 gsm · Edition 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenMotionBreadcrumb = frame {
+  title: "Changing ancestor path",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 77px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, plateTwoSpecimen]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Changing ancestor path",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionBreadcrumb {}
+
+  stateCaption2 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Nivel de archivo abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Nivel de archivo abierto",
+    meta: {
+      source: "recipe",
+      state: "archive-level",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 477.72px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 437.72px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintArchive,
+
+      layerRosarioPrintArchive = frame {
+        width: 812px,
+        height: 423.72px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerP, layerArchivePath, layerHeader, layerUl],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 156.9px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / print archive",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerArchivePath = frame {
+          width: 812px,
+          height: 31.34px,
+          layout: {stack: {direction: .column}},
+          children: layerOl,
+
+          layerOl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 6px}},
+            children: [layerLi, layerLi2],
+
+            layerLi = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 59.03px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.03px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 63.69px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerSpan],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerSpan = frame {
+                width: 78.98px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 74.98px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 87.48px,
+                    fill: palette.semantic.foreground,
+                    contents: "River atlas",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.28px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 96.05px,
+              fill: palette.semantic.foreground,
+              contents: "River atlas",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 248.8px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Three plate studies of the river edge.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerUl = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 19.99px}},
+          children: [layerLi, layerLi2, layerLi3],
+
+          layerLi = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 8.56px}},
+            children: [layerButton, layerP],
+
+            layerButton = frame {
+              width: 812px,
+              height: 45px,
+              layout: {stack: {item-gap: -8.8px}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 355.72px],
+              children: [layerText, layerText2],
+
+              layerText = text {
+                width: 51.25px,
+                fill: palette.semantic.foreground,
+                contents: "Open",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerText2 = text {
+                width: 67.39px,
+                fill: palette.semantic.foreground,
+                contents: "Plate 01",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerP = frame {
+              width: 812px,
+              height: 20.34px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 81.58px,
+                fill: palette.semantic.muted-foreground,
+                contents: "North bank",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 69.81px,
+                top: 2px,
+                width: 13.65px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 80.03px,
+                top: 2px,
+                width: 88.89px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Line etching",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerLi2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 8.56px}},
+            children: [layerButton, layerP],
+
+            layerButton = frame {
+              width: 812px,
+              height: 45px,
+              layout: {stack: {item-gap: -8.79px}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 354.31px],
+              children: [layerText, layerText2],
+
+              layerText = text {
+                width: 51.25px,
+                fill: palette.semantic.foreground,
+                contents: "Open",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerText2 = text {
+                width: 70.58px,
+                fill: palette.semantic.foreground,
+                contents: "Plate 02",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerP = frame {
+              width: 812px,
+              height: 20.34px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 100.59px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Channel bend",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 86.48px,
+                top: 2px,
+                width: 13.26px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 96.36px,
+                top: 2px,
+                width: 121.67px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Two-pass stencil",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerLi3 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 8.57px}},
+            children: [layerButton, layerP],
+
+            layerButton = frame {
+              width: 812px,
+              height: 45px,
+              layout: {stack: {item-gap: -8.8px}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 354.33px],
+              children: [layerText, layerText2],
+
+              layerText = text {
+                width: 51.25px,
+                fill: palette.semantic.foreground,
+                contents: "Open",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerText2 = text {
+                width: 70.55px,
+                fill: palette.semantic.foreground,
+                contents: "Plate 03",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerP = frame {
+              width: 812px,
+              height: 20.34px,
+              children: [layerText, layerText2, layerText3],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 2px,
+                width: 109.64px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Low-water grid",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText2 = text {
+                meta: {sourceWeight: 400},
+                left: 94.42px,
+                top: 2px,
+                width: 13.65px,
+                fill: palette.semantic.muted-foreground,
+                contents: "·",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerText3 = text {
+                meta: {sourceWeight: 400},
+                left: 104.64px,
+                top: 2px,
+                width: 78.36px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Relief print",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Lámina 01 seleccionada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Lámina 01 seleccionada",
+    meta: {
+      source: "recipe",
+      state: "plate-selected",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 921.78px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 881.78px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintArchive,
+
+      layerRosarioPrintArchive = frame {
+        width: 812px,
+        height: 867.78px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerP, layerArchivePath, layerHeader, layerImg, layerDl],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 156.9px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / print archive",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerArchivePath = frame {
+          width: 812px,
+          height: 31.34px,
+          layout: {stack: {direction: .column}},
+          children: layerOl,
+
+          layerOl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 6px}},
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 59.03px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.03px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 63.69px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerButton],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerButton = frame {
+                width: 78.98px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 74.98px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 85.76px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "River atlas",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi3 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerSpan],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerSpan = frame {
+                width: 61.36px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 57.36px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 67.39px,
+                    fill: palette.semantic.foreground,
+                    contents: "Plate 01",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.28px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 73.95px,
+              fill: palette.semantic.foreground,
+              contents: "Plate 01",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 81.58px,
+              fill: palette.semantic.muted-foreground,
+              contents: "North bank",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerImg = asset {
+          width: 812px,
+          height: 522px,
+          fill: palette.semantic.foreground,
+          contents: art6af86522c454bf
+        }
+
+        layerDl = frame {
+          width: 812px,
+          height: 163.78px,
+          layout: {stack: {direction: .column, item-gap: 12.84px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 59.09px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Process",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 111.7px,
+                fill: palette.semantic.foreground,
+                contents: "Line etching",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 43.45px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Paper",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 173.59px,
+                fill: palette.semantic.foreground,
+                contents: "Uncoated, 120 gsm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 33.13px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Trim",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 120.12px,
+                fill: palette.semantic.foreground,
+                contents: "90 × 140 mm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Archive",
+    meta: {
+      source: "browser-click",
+      state: "click-archive-0",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 289.91px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 249.91px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintArchive,
+
+      layerRosarioPrintArchive = frame {
+        width: 812px,
+        height: 235.91px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerP, layerArchivePath, layerHeader, layerUl],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 156.9px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / print archive",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerArchivePath = frame {
+          width: 812px,
+          height: 31.34px,
+          layout: {stack: {direction: .column}},
+          children: layerOl,
+
+          layerOl = frame {
+            width: 812px,
+            height: 31.34px,
+            layout: {stack: {direction: .column}},
+            children: layerLi,
+
+            layerLi = frame {
+              width: 59.03px,
+              height: 31.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 59.03px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.03px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 64.73px,
+                    fill: palette.semantic.foreground,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.28px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 71.03px,
+              fill: palette.semantic.foreground,
+              contents: "Archive",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 258px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Edition studies arranged by collection.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerUl = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerLi,
+
+          layerLi = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 8.56px}},
+            children: [layerButton, layerP],
+
+            layerButton = frame {
+              width: 812px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 346.89px],
+              children: layerText,
+
+              layerText = text {
+                width: 136.77px,
+                fill: palette.semantic.foreground,
+                contents: "Open River atlas",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerP = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 238.09px,
+                fill: palette.semantic.muted-foreground,
+                contents: "3 plates · etching, stencil and relief.",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Archive",
+    meta: {
+      source: "browser-focus",
+      state: "focus-archive-0",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 921.78px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 881.78px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintArchive,
+
+      layerRosarioPrintArchive = frame {
+        width: 812px,
+        height: 867.78px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerP, layerArchivePath, layerHeader, layerImg, layerDl],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 156.9px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / print archive",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerArchivePath = frame {
+          width: 812px,
+          height: 31.34px,
+          layout: {stack: {direction: .column}},
+          children: layerOl,
+
+          layerOl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 6px}},
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 59.03px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.03px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 63.69px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerButton],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerButton = frame {
+                width: 78.98px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 74.98px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 85.76px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "River atlas",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi3 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerSpan],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerSpan = frame {
+                width: 64.13px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 60.13px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 70.55px,
+                    fill: palette.semantic.foreground,
+                    contents: "Plate 03",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.28px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 77.4px,
+              fill: palette.semantic.foreground,
+              contents: "Plate 03",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 109.64px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Low-water grid",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerImg = asset {
+          width: 812px,
+          height: 522px,
+          fill: palette.semantic.foreground,
+          contents: artac1fcfd1482bb1
+        }
+
+        layerDl = frame {
+          width: 812px,
+          height: 163.78px,
+          layout: {stack: {direction: .column, item-gap: 12.84px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 59.09px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Process",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 98.4px,
+                fill: palette.semantic.foreground,
+                contents: "Relief print",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 43.45px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Paper",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 148.67px,
+                fill: palette.semantic.foreground,
+                contents: "Cotton, 160 gsm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 33.13px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Trim",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 132.4px,
+                fill: palette.semantic.foreground,
+                contents: "140 × 200 mm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Archive",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Archive",
+    meta: {
+      source: "browser-hover",
+      state: "hover-archive-0",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 921.78px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 881.78px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintArchive,
+
+      layerRosarioPrintArchive = frame {
+        width: 812px,
+        height: 867.78px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerP, layerArchivePath, layerHeader, layerImg, layerDl],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 156.9px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario / print archive",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerArchivePath = frame {
+          width: 812px,
+          height: 31.34px,
+          layout: {stack: {direction: .column}},
+          children: layerOl,
+
+          layerOl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {item-gap: 6px}},
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerButton,
+
+              layerButton = frame {
+                width: 59.03px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.03px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 63.69px,
+                    fill: palette.semantic.foreground,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerButton],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerButton = frame {
+                width: 78.98px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.control,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 74.98px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    meta: {sourceWeight: 400},
+                    width: 85.76px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: "River atlas",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+
+            layerLi3 = frame {
+              width: .auto,
+              height: 31.34px,
+              layout: {stack: {align-items: .center, item-gap: 6px}},
+              padding: [0.01px, 0px, 0px],
+              children: [layerSvg, layerSpan],
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: statePaint.colors.tone-ded0cf43bfb231,
+                contents: art3489d46012b860
+              }
+
+              layerSpan = frame {
+                width: 64.13px,
+                height: 31.34px,
+                layout: {stack: {direction: .column}},
+                corner-radius: 18px,
+                padding: [4px, 0px, 0px, 2px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 60.13px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 70.55px,
+                    fill: palette.semantic.foreground,
+                    contents: "Plate 03",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.28px}},
+          children: [layerH3, layerP],
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 77.4px,
+              fill: palette.semantic.foreground,
+              contents: "Plate 03",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 109.64px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Low-water grid",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerImg = asset {
+          width: 812px,
+          height: 522px,
+          fill: palette.semantic.foreground,
+          contents: artac1fcfd1482bb1
+        }
+
+        layerDl = frame {
+          width: 812px,
+          height: 163.78px,
+          layout: {stack: {direction: .column, item-gap: 12.84px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 59.09px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Process",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 98.4px,
+                fill: palette.semantic.foreground,
+                contents: "Relief print",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 43.45px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Paper",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 148.67px,
+                fill: palette.semantic.foreground,
+                contents: "Cotton, 160 gsm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 812px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 33.13px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Trim",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 812px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 132.4px,
+                fill: palette.semantic.foreground,
+                contents: "140 × 200 mm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  plateTwoSpecimen = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [plateTwoCaption, plateTwoSelected]
+  }
+
+  plateTwoCaption = text {
+    fill: palette.semantic.muted-foreground,
+    contents: "Lámina 02 seleccionada",
+    font-size: metrics.typeSize.default-text-xs-min,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  plateTwoSelected = frame : state2 {
+    title: "Lámina 02 seleccionada",
+    meta: {
+      source: "recipe",
+      state: "plate-two-selected",
+      variant: "motion-breadcrumb",
+      viewport: "860"
+    },
+
+    visual {
+      layerRosarioPrintArchive {
+        layerImg {
+          title: "Plate 02, Channel bend",
+          contents: channelBendArtwork
+        }
+
+        layerHeader {
+          layerH3 {
+            border[0].color: palette.semantic.ring,
+            border[0].opacity: 0.5,
+            border[0].position: .outside,
+
+            layerText {
+              width: .auto,
+              contents: "Plate 02"
+            }
+
+            corner-radius: 2px
+          }
+
+          layerP {
+            layerText {
+              width: .auto,
+              contents: "Channel bend"
+            }
+          }
+        }
+
+        layerDl {
+          layerDiv3 {
+            layerDd {
+              layerText {
+                width: .auto,
+                contents: "105 × 148 mm"
+              }
+            }
+          }
+
+          layerDiv2 {
+            layerDd {
+              layerText {
+                width: .auto,
+                contents: "Rag, 180 gsm"
+              }
+            }
+          }
+
+          layerDiv {
+            layerDd {
+              layerText {
+                width: .auto,
+                contents: "Two-pass stencil"
+              }
+            }
+          }
+        }
+
+        layerArchivePath {
+          layerOl {
+            layerLi3 {
+              layerSpan {
+                width: .auto,
+
+                layerSpan {
+                  width: .auto,
+
+                  layerText {
+                    width: .auto,
+                    contents: "Plate 02"
+                  }
+                }
+
+                padding-right: 2px
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

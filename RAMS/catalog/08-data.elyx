@@ -1,0 +1,1334 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/08-data/avatar.elyx" as family1
+import "library/08-data/table.elyx" as family2
+import "library/08-data/chart.elyx" as family3
+import "library/08-data/metric-card.elyx" as family4
+import "library/08-data/tree-view.elyx" as family5
+import "library/08-data/filter-toolbar.elyx" as family6
+import "library/08-data/sortable-data-table.elyx" as family7
+import "library/08-data/sparkline.elyx" as family8
+import "library/08-data/gauge.elyx" as family9
+import "library/08-data/animated-counter.elyx" as family10
+import "library/08-data/code-block.elyx" as family11
+import "library/08-data/reorderable-list.elyx" as family12
+import "library/08-data/image-compare.elyx" as family13
+import "library/08-data/bar-chart.elyx" as family14
+import "library/08-data/activity-heatmap.elyx" as family15
+import "library/08-data/timeline.elyx" as family16
+import "library/08-data/line-chart.elyx" as family17
+import "library/08-data/donut-chart.elyx" as family18
+import "library/08-data/streamgraph.elyx" as family19
+import "library/08-data/brush-chart.elyx" as family20
+import "library/08-data/ridgeline.elyx" as family21
+import "library/08-data/treemap.elyx" as family22
+import "library/08-data/waffle-chart.elyx" as family23
+import "library/08-data/slope-chart.elyx" as family24
+import "library/08-data/json-viewer.elyx" as family25
+import "library/08-data/chat-thread.elyx" as family26
+import "library/08-data/comment-thread.elyx" as family27
+
+export catalogBoard = frame {
+  title: "Datos",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [avatar, table]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [chart, metricCard, treeView]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [filterToolbar, sortableDataTable, sparkline]
+  }
+
+  familyRow4 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [gauge, animatedCounter, codeBlock]
+  }
+
+  familyRow5 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [reorderableList, imageCompare, barChart]
+  }
+
+  familyRow6 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [activityHeatmap, timeline, lineChart]
+  }
+
+  familyRow7 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [donutChart, streamgraph, brushChart]
+  }
+
+  familyRow8 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [ridgeline, treemap, waffleChart]
+  }
+
+  familyRow9 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [slopeChart, jsonViewer, chatThread]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [
+      familyRow1,
+      familyRow2,
+      familyRow3,
+      familyRow4,
+      familyRow5,
+      familyRow6,
+      familyRow7,
+      familyRow8,
+      familyRow9,
+      commentThread
+    ]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Datos",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  avatar = frame {
+    meta: {family: "avatar", states: 0, variants: 6},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen2, specimen3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimenRow3 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen4, specimen5]
+    }
+
+    specimen6 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label6, example6]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimen1, specimenRow2, specimenRow3, specimen6]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Avatar",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Images, fallbacks and group",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.baselineAvatarDemo {}
+
+    label2 = text {
+      width: 528px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Changing image and name",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family1.motionAvatar {}
+
+    label3 = text {
+      width: 528px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Group with overflow",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family1.motionAvatarGroup {}
+
+    label4 = text {
+      width: 528px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Four sizes",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family1.motionAvatarSizes {}
+
+    label5 = text {
+      width: 528px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Presence states",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family1.motionAvatarPresence {}
+
+    label6 = text {
+      width: 528px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Initials and images",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example6 = frame : family1.motionAvatarInitials {}
+  }
+
+  table = frame {
+    meta: {family: "table", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      width: 434.56px,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Table",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 434.56px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Read-only table",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.baselineTableDemo {}
+
+    label2 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Filter, sort and selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family2.baselineDataTableDemo {}
+  }
+
+  chart = frame {
+    meta: {family: "chart", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2,
+      layoutGap5,
+      label3,
+      layoutGap6,
+      example3
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap5 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap6 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Bar chart with series filter",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.baselineChartBarInteractive {}
+
+    label2 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Stacked cumulative area chart",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family3.baselineChartAreaInteractive {}
+
+    label3 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Line chart with series filter",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family3.baselineChartLineInteractive {}
+  }
+
+  metricCard = frame {
+    meta: {family: "metric-card", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Metric Card",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 608px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Metric with comparison change",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.motionMetricCard {}
+  }
+
+  treeView = frame {
+    meta: {family: "tree-view", states: 0, variants: 1},
+    min-width: 520px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Tree View",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 348px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expandable tree with selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.motionTreeView {}
+  }
+
+  filterToolbar = frame {
+    meta: {family: "filter-toolbar", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Filter Toolbar",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 471.58px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Filter chips with add and clear",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.motionFilterToolbar {}
+  }
+
+  sortableDataTable = frame {
+    meta: {family: "sortable-data-table", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Sortable Data Table",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Sorting and row selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.motionSortableDataTable {}
+  }
+
+  sparkline = frame {
+    meta: {family: "sparkline", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Sparkline",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 608px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Interactive sparkline",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.motionSparkline {}
+  }
+
+  gauge = frame {
+    meta: {family: "gauge", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Gauge",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 608px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Threshold gauge",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.motionGauge {}
+  }
+
+  animatedCounter = frame {
+    meta: {family: "animated-counter", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Animated Counter",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Count on view and value updates",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family10.motionAnimatedCounter {}
+  }
+
+  codeBlock = frame {
+    meta: {family: "code-block", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Code Block",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Collapsible code with copy action",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family11.motionCodeBlock {}
+  }
+
+  reorderableList = frame {
+    meta: {family: "reorderable-list", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Reorderable List",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 707.47px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Drag and keyboard reordering",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family12.motionReorderableList {}
+  }
+
+  imageCompare = frame {
+    meta: {family: "image-compare", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Image Compare",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Draggable comparison divider",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family13.motionImageCompare {}
+  }
+
+  barChart = frame {
+    meta: {family: "bar-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Bar Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Bars with average reference",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family14.motionBarChart {}
+  }
+
+  activityHeatmap = frame {
+    meta: {family: "activity-heatmap", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Activity Heatmap",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Daily activity with date selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family15.motionActivityHeatmap {}
+  }
+
+  timeline = frame {
+    meta: {family: "timeline", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Timeline",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expandable event timeline",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family16.motionTimeline {}
+  }
+
+  lineChart = frame {
+    meta: {family: "line-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Line Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Multi-series line chart",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family17.motionLineChart {}
+  }
+
+  donutChart = frame {
+    meta: {family: "donut-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Donut Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Segments with interactive legend",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family18.motionDonutChart {}
+  }
+
+  streamgraph = frame {
+    meta: {family: "streamgraph", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Streamgraph",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Stacked flows with series controls",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family19.motionStreamgraph {}
+  }
+
+  brushChart = frame {
+    meta: {family: "brush-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Brush Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Adjustable time-range brush",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family20.motionBrushChart {}
+  }
+
+  ridgeline = frame {
+    meta: {family: "ridgeline", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Ridgeline",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Overlapping distribution curves",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family21.motionRidgeline {}
+  }
+
+  treemap = frame {
+    meta: {family: "treemap", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Treemap",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Hierarchical tiles with drill-down",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family22.motionTreemap {}
+  }
+
+  waffleChart = frame {
+    meta: {family: "waffle-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Waffle Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Proportional grid with category selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family23.motionWaffleChart {}
+  }
+
+  slopeChart = frame {
+    meta: {family: "slope-chart", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Slope Chart",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Two-period value comparison",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family24.motionSlopeChart {}
+  }
+
+  jsonViewer = frame {
+    meta: {family: "json-viewer", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "JSON Viewer",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Searchable expandable JSON",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family25.motionJsonViewer {}
+  }
+
+  chatThread = frame {
+    meta: {family: "chat-thread", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Chat Thread",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Message composer and reactions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family26.motionChatThread {}
+  }
+
+  commentThread = frame {
+    meta: {family: "comment-thread", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Comment Thread",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Replies, mentions and resolution",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family27.motionCommentThread {}
+  }
+}

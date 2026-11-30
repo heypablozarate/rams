@@ -1,0 +1,280 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Rich Text Editor
+export motionRichTextEditor = frame {
+  title: "Formatting, history and Markdown",
+  meta: {family: "rich-text-editor", variant: "motion-rich-text-editor"},
+  left: 48px,
+  top: 84px,
+  width: 668px,
+  height: 537.84px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 620px,
+    height: 489.84px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerRosarioEdition18WorkingProofNotes,
+
+    layerRosarioEdition18WorkingProofNotes = frame {
+      title: "Rosario: Edition 18 · working proof notes",
+      width: 620px,
+      height: 489.84px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerDiv, layerStatus, layerDiv2, layerP],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -13.12px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 59.66px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Rosario",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 620px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 307.97px,
+            fill: palette.semantic.foreground,
+            contents: "Edition 18 · working proof notes",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15.01px}},
+        children: [layerP, layerEditTheEdition18ProofNotes],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 294.42px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: "Edit the text. Select a passage to format it.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerEditTheEdition18ProofNotes = frame {
+          title: "Edit the Edition 18 proof notes",
+          width: 620px,
+          height: 128.78px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: [layerH2, layoutGap1, layerP, layerUl],
+
+          layoutGap1 = frame {
+            width: 0px,
+            height: 7.7px
+          }
+
+          layerH2 = frame {
+            width: 620px,
+            height: 28.91px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              width: 265.34px,
+              fill: palette.semantic.foreground,
+              contents: "Edition 18 · proof notes",
+              font-size: layoutRoles.typeSize.default-860-xl,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -2%
+            }
+          }
+
+          layerP = frame {
+            width: 620px,
+            height: 28.25px,
+            layout: {stack: {direction: .column}},
+            padding: [4px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 380.92px,
+              fill: palette.semantic.foreground,
+              contents: "Trim to 210 × 297 mm after the second pass.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerUl = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 3.42px}},
+            padding: [0px, 0px, 0px, 24.83px],
+            children: [layerLi, layerLi2],
+
+            layerLi = frame {
+              width: 100%,
+              height: 28.25px,
+              layout: {stack: {direction: .column}},
+              padding: [4px, 0px, 0px, 3.42px],
+              children: layerText,
+
+              layerText = text {
+                width: 228.3px,
+                fill: palette.semantic.foreground,
+                contents: "Check registration marks",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 28.25px,
+              layout: {stack: {direction: .column}},
+              padding: [4px, 0px, 0px, 3.42px],
+              children: layerText,
+
+              layerText = text {
+                width: 262.38px,
+                fill: palette.semantic.foreground,
+                contents: "Confirm paper grain direction",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 620px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 503.92px,
+          fill: palette.semantic.muted-foreground,
+          contents: "123 characters in the current local draft · undo unavailable · redo unavailable.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4.01px}},
+        children: [layerP, layerPre],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 145.15px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Current Markdown",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerPre = frame {
+          width: 620px,
+          height: 138.28px,
+          layout: {stack: {direction: .column}},
+          padding: [3px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 620px,
+            fill: palette.semantic.foreground,
+            contents: "## Edition 18 · proof notes\nTrim to 210 × 297 mm after the second pass.\n- Check registration marks\n- Confirm paper grain direction",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: "Menlo",
+            font-style: "Regular",
+            line-height: 1.7
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 620px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 403.06px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Editing is local to this preview; no note is uploaded or saved.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2930 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/02-selection/checkbox.elyx" as library
+import "resources/assets/catalog/vectors/263e4bd51068e0.svg" as art263e4bd51068e0
+import "resources/assets/catalog/vectors/97018195843037.svg" as art97018195843037
+import "resources/assets/catalog/vectors/08051779845501.svg" as art08051779845501
+import "resources/assets/catalog/vectors/503cbbbb8382e7.svg" as art503cbbbb8382e7
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/2574a15a040a0e.svg" as art2574a15a040a0e
+import "resources/assets/states/867604e304a931.svg" as art867604e304a931
+import "resources/assets/catalog/vectors/c953feb14a66e5.svg" as artc953feb14a66e5
+import "resources/assets/states/fb4101e8178a48.svg" as artfb4101e8178a48
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineCheckboxDemo,
+    specimenBaselineCheckboxDisabled,
+    specimenBaselineCheckboxWithText,
+    specimenMotionCheckbox
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Checkbox",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineCheckboxDemo = frame {
+  title: "Select all and mixed state",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen4, stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state5]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state6]
+  }
+
+  stateSpecimen9 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption9, state7]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen7, stateSpecimen8, stateSpecimen9]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Select all and mixed state",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineCheckboxDemo {}
+
+  stateCaption2 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Selección parcial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineCheckboxDemoMixed {}
+
+  stateCaption3 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Selección mixta · tinta de superficie",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Selección mixta · tinta de superficie",
+    meta: {
+      source: "recipe",
+      state: "neutral-mixed",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "Surface ink",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            border: palette.semantic.foreground,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.background,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            border: palette.semantic.foreground,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.background,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Ninguna hoja seleccionada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Ninguna hoja seleccionada",
+    meta: {
+      source: "recipe",
+      state: "none",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Include both print sheets",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Include both print sheets",
+    meta: {
+      source: "browser-click",
+      state: "click-include-both-print-sheets-1",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Courtyard / 02",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Courtyard / 02",
+    meta: {
+      source: "browser-focus",
+      state: "focus-courtyard-02-3",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: [
+              statePaint.colors.tone-6c20b0da1c9ec2,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Include both print sheets",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Include both print sheets",
+    meta: {
+      source: "browser-focus",
+      state: "focus-include-both-print-sheets-1",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: [
+              palette.semantic.primary,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Selection tone",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Foco · Selection tone",
+    meta: {
+      source: "browser-focus",
+      state: "focus-selection-tone-0",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: [
+              palette.semantic.border,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption9 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Terrace / 01",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Foco · Terrace / 01",
+    meta: {
+      source: "browser-focus",
+      state: "focus-terrace-01-2",
+      variant: "baseline-checkbox-demo",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 242.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 202.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerGroup,
+
+      layerGroup = frame {
+        width: 448px,
+        height: 188.38px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerDiv, layerDiv2, layerDiv3, layerDiv4],
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerLabel, layerNativeSelect],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          padding: [0.01px, 0px, 0px],
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 180.08px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 202.08px,
+              fill: palette.semantic.foreground,
+              contents: "Include both print sheets",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: [
+              palette.semantic.primary,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 84.89px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 98.77px,
+              fill: palette.semantic.foreground,
+              contents: "Terrace / 01",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDiv4 = frame {
+          width: 448px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 15px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 105.67px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 122.46px,
+              fill: palette.semantic.foreground,
+              contents: "Courtyard / 02",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineCheckboxDisabled = frame {
+  title: "Disabled",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Disabled",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineCheckboxDisabled {}
+}
+
+specimenBaselineCheckboxWithText = frame {
+  title: "Option with description",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Option with description",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 368.83px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineCheckboxWithText {}
+
+  stateCaption2 = text {
+    width: 374.83px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Opción con descripción seleccionada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Opción con descripción seleccionada",
+    meta: {
+      source: "recipe",
+      state: "checked",
+      variant: "baseline-checkbox-with-text",
+      viewport: "860"
+    },
+    width: 374.83px,
+    height: 98.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.83px,
+      height: 58.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {item-gap: 15px}},
+        children: [layerCheckbox, layerDiv],
+
+        layerCheckbox = frame {
+          width: 17.5px,
+          height: 17.5px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.primary,
+          border: palette.semantic.primary,
+          corner-radius: 4.67px,
+          padding: [1px, 0px, 0px, 1px],
+          children: layerCheckboxIndicator,
+
+          layerCheckboxIndicator = frame {
+            width: 15.5px,
+            height: 15.5px,
+            layout: {stack: {direction: .column}},
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 15.5px,
+              height: 15.5px,
+              fill: palette.semantic.primary-foreground,
+              contents: art503cbbbb8382e7
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [layerLabel, layerP],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 196.52px,
+              fill: palette.semantic.foreground,
+              contents: "Include the fold diagram",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 288.33px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 310.33px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Add the assembly drawing to this print packet.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 374.83px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Include the fold diagram",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Include the fold diagram",
+    meta: {
+      source: "browser-focus",
+      state: "focus-include-the-fold-diagram-0",
+      variant: "baseline-checkbox-with-text",
+      viewport: "860"
+    },
+    width: 374.83px,
+    height: 98.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.83px,
+      height: 58.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {item-gap: 15px}},
+        children: [layerCheckbox, layerDiv],
+
+        layerCheckbox = frame {
+          width: 17.5px,
+          height: 17.5px,
+          fill: palette.semantic.background,
+          border: [
+            statePaint.colors.tone-6c20b0da1c9ec2,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: 4.67px
+        }
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [layerLabel, layerP],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 196.52px,
+              fill: palette.semantic.foreground,
+              contents: "Include the fold diagram",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerP = frame {
+            width: 288.33px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 310.33px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Add the assembly drawing to this print packet.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenMotionCheckbox = frame {
+  title: "Animated check mark",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Animated check mark",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionCheckbox {}
+
+  stateCaption2 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Registro seleccionado · tinta de superficie",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Registro seleccionado · tinta de superficie",
+    meta: {
+      source: "recipe",
+      state: "neutral-checked",
+      variant: "motion-checkbox",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 376.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 336.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRegistrationMarkSelection,
+
+      layerRegistrationMarkSelection = frame {
+        width: 448px,
+        height: 322.33px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerDiv, layerFigure],
+
+        layerLabel = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerNativeSelect],
+
+          layerSpan = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "Surface ink",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {item-gap: 9px}},
+          children: [layerCheckbox, layerDiv],
+
+          layerCheckbox = frame {
+            width: 45px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 18px,
+            padding: [13.5px, 0px, 0px, 13.5px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 18px,
+              height: 18px,
+              fill: palette.semantic.card,
+              border: palette.semantic.foreground,
+              corner-radius: 5px,
+              children: [layerSpan, layerSvg],
+
+              layerSpan = frame {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.foreground,
+                corner-radius: 5px
+              }
+
+              layerSvg = asset {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.card,
+                contents: art08051779845501
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: 188px,
+            height: 34.16px,
+            layout: {stack: {direction: .column}},
+            padding: [10.82px, 0px, 0px],
+            children: layerLabel,
+
+            layerLabel = frame {
+              width: 188px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 210px,
+                fill: palette.semantic.foreground,
+                contents: "Include registration marks",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerFigure = frame {
+          width: 448px,
+          height: 173.98px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerImg, layerFigcaption],
+
+          layerImg = frame {
+            width: 240px,
+            height: 150px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.light,
+              contents: art97018195843037
+            }
+
+            darkArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.dark,
+              contents: art263e4bd51068e0
+            }
+          }
+
+          layerFigcaption = frame {
+            width: 448px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 212.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Registration marks are printed.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Include registration marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Activado · Include registration marks",
+    meta: {
+      source: "browser-click",
+      state: "click-include-registration-marks-1",
+      variant: "motion-checkbox",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 376.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 336.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRegistrationMarkSelection,
+
+      layerRegistrationMarkSelection = frame {
+        width: 448px,
+        height: 322.33px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerDiv, layerFigure],
+
+        layerLabel = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerNativeSelect],
+
+          layerSpan = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {item-gap: 9px}},
+          children: [layerCheckbox, layerDiv],
+
+          layerCheckbox = frame {
+            width: 45px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 18px,
+            padding: [13.5px, 0px, 0px, 13.5px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.card,
+              border: statePaint.colors.tone-6c20b0da1c9ec2,
+              corner-radius: 5px,
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.primary-foreground,
+                contents: artc953feb14a66e5
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: 188px,
+            height: 34.16px,
+            layout: {stack: {direction: .column}},
+            padding: [10.82px, 0px, 0px],
+            children: layerLabel,
+
+            layerLabel = frame {
+              width: 188px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 210px,
+                fill: palette.semantic.foreground,
+                contents: "Include registration marks",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerFigure = frame {
+          width: 448px,
+          height: 173.98px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerImg, layerFigcaption],
+
+          layerImg = frame {
+            width: 240px,
+            height: 150px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.light,
+              contents: artfb4101e8178a48
+            }
+
+            darkArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.dark,
+              contents: art867604e304a931
+            }
+          }
+
+          layerFigcaption = frame {
+            width: 448px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 215.31px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Registration marks are omitted.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Include registration marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Include registration marks",
+    meta: {
+      source: "browser-focus",
+      state: "focus-include-registration-marks-1",
+      variant: "motion-checkbox",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 376.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 336.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRegistrationMarkSelection,
+
+      layerRegistrationMarkSelection = frame {
+        width: 448px,
+        height: 322.33px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerDiv, layerFigure],
+
+        layerLabel = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerNativeSelect],
+
+          layerSpan = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {item-gap: 9px}},
+          children: [layerCheckbox, layerDiv],
+
+          layerCheckbox = frame {
+            width: 45px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 18px,
+            padding: [13.5px, 0px, 0px, 13.5px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 18px,
+              height: 18px,
+              fill: palette.semantic.card,
+              border: palette.semantic.primary,
+              corner-radius: 5px,
+              children: [layerSpan, layerSvg],
+
+              layerSpan = frame {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.primary,
+                corner-radius: 5px
+              }
+
+              layerSvg = asset {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.primary-foreground,
+                contents: art08051779845501
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: 188px,
+            height: 34.16px,
+            layout: {stack: {direction: .column}},
+            padding: [10.82px, 0px, 0px],
+            children: layerLabel,
+
+            layerLabel = frame {
+              width: 188px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 210px,
+                fill: palette.semantic.foreground,
+                contents: "Include registration marks",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerFigure = frame {
+          width: 448px,
+          height: 173.98px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerImg, layerFigcaption],
+
+          layerImg = frame {
+            width: 240px,
+            height: 150px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.light,
+              contents: art97018195843037
+            }
+
+            darkArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.dark,
+              contents: art263e4bd51068e0
+            }
+          }
+
+          layerFigcaption = frame {
+            width: 448px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 212.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Registration marks are printed.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Selection toneSystem selectionSurface ink",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Selection toneSystem selectionSurface ink",
+    meta: {
+      source: "browser-focus",
+      state: "focus-selection-tonesystem-selectionsurface-ink-0",
+      variant: "motion-checkbox",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 376.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 336.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRegistrationMarkSelection,
+
+      layerRegistrationMarkSelection = frame {
+        width: 448px,
+        height: 322.33px,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerDiv, layerFigure],
+
+        layerLabel = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerNativeSelect],
+
+          layerSpan = frame {
+            width: 100%,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 120.62px,
+              fill: palette.semantic.foreground,
+              contents: "Selection tone",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerNativeSelect = frame {
+            width: 174px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: [
+              palette.semantic.background,
+              {image: {ref: art2574a15a040a0e}}
+            ],
+            border: [
+              palette.semantic.border,
+              {
+                color: palette.semantic.ring,
+                width: layoutRoles.focus.outline-width,
+                position: .outside
+              }
+            ],
+            corner-radius: 18px,
+            overflow: .clip,
+            padding: [13.24px, 0px, 0px, 15.01px],
+            children: layerValue,
+
+            layerValue = text {
+              meta: {sourceWeight: 400},
+              width: 142.21px,
+              fill: palette.semantic.foreground,
+              contents: "System selection",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {item-gap: 9px}},
+          children: [layerCheckbox, layerDiv],
+
+          layerCheckbox = frame {
+            width: 45px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 18px,
+            padding: [13.5px, 0px, 0px, 13.5px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 18px,
+              height: 18px,
+              fill: palette.semantic.card,
+              border: palette.semantic.primary,
+              corner-radius: 5px,
+              children: [layerSpan, layerSvg],
+
+              layerSpan = frame {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.primary,
+                corner-radius: 5px
+              }
+
+              layerSvg = asset {
+                left: 0px,
+                top: 0px,
+                width: 18px,
+                height: 18px,
+                fill: palette.semantic.primary-foreground,
+                contents: art08051779845501
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: 188px,
+            height: 34.16px,
+            layout: {stack: {direction: .column}},
+            padding: [10.82px, 0px, 0px],
+            children: layerLabel,
+
+            layerLabel = frame {
+              width: 188px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 210px,
+                fill: palette.semantic.foreground,
+                contents: "Include registration marks",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+
+        layerFigure = frame {
+          width: 448px,
+          height: 173.98px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerImg, layerFigcaption],
+
+          layerImg = frame {
+            width: 240px,
+            height: 150px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.light,
+              contents: art97018195843037
+            }
+
+            darkArtwork = asset {
+              width: 240px,
+              height: 150px,
+              opacity: statePaint.artwork.dark,
+              contents: art263e4bd51068e0
+            }
+          }
+
+          layerFigcaption = frame {
+            width: 448px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 212.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Registration marks are printed.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}

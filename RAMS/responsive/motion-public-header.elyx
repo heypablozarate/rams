@@ -1,0 +1,689 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+title = text {
+  left: 48px,
+  top: 30px,
+  fill: palette.semantic.foreground,
+  contents: "Site Header · Fixed glass header with scroll response",
+  font-size: 36,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+compact = frame {
+  title: "Compact · 390 px",
+  meta: {density: "compact", variant: "motion-public-header"},
+  left: 48px,
+  top: 108px,
+  width: 438px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 1260px,
+    fill: palette.semantic.background,
+    overflow: .scroll,
+    children: layerDiv,
+
+    layerDiv = frame {
+      left: 0px,
+      top: 0px,
+      width: 390px,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: 100%,
+        height: 0px,
+        children: layerHeader,
+
+        layerHeader = frame {
+          left: 0px,
+          top: -12px,
+          width: 390px,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerDiv2,
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: 64px,
+            layout: {stack: {align-items: .center, item-gap: 246.25px}},
+            padding: [0px, 0px, 0px, 19.5px],
+            children: [layerA, layerOpenNavigation],
+
+            layerA = frame {
+              width: 60.75px,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 27.11px,
+                layout: {stack: {direction: .column}},
+                padding: [3px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 76.72px,
+                  fill: palette.semantic.foreground,
+                  contents: "Folio21",
+                  font-size: layoutRoles.typeSize.compact-390-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+            }
+
+            layerOpenNavigation = frame {
+              title: "Open navigation",
+              width: 44px,
+              height: 44px,
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                left: 21.5px,
+                top: 21.5px,
+                width: 1px,
+                height: 1px,
+                overflow: .clip,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: 2px,
+                  width: 53.51px,
+                  fill: palette.semantic.foreground,
+                  contents: "Menu",
+                  font-size: layoutRoles.typeSize.compact-390-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                left: 12px,
+                top: 13px,
+                width: 20px,
+                height: .auto,
+                layout: {stack: {direction: .column, item-gap: 6px}},
+                padding: 0px,
+                children: [layerSpan, layerSpan2, layerSpan3],
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: 2px,
+                  fill: palette.semantic.foreground
+                }
+
+                layerSpan2 = frame {
+                  width: 100%,
+                  height: 2px,
+                  fill: palette.semantic.foreground
+                }
+
+                layerSpan3 = frame {
+                  width: 100%,
+                  height: 2px,
+                  fill: palette.semantic.foreground
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [64px, 0px, 0px],
+        children: [layerSection, layerSection2],
+
+        layerSection = frame {
+          width: 100%,
+          height: 800px,
+          layout: {stack: {direction: .column}},
+          padding: [324.53px, 0px, 0px],
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 24px}},
+            padding: [0px, 0px, 0px, 19.5px],
+            children: [layerP, layerH1, layerP2],
+
+            layerP = frame {
+              width: 351px,
+              height: 21.11px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 173.02px,
+                fill: rgb(22.7451%, 22.7451%, 22.7451%),
+                contents: "Folio21 · Buenos Aires",
+                font-size: layoutRoles.typeSize.compact-390-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerH1 = frame {
+              width: 351px,
+              height: 33.59px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -3px,
+                width: 122.26px,
+                fill: palette.semantic.foreground,
+                contents: "Folio21",
+                font-size: 32,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -3.5%
+              }
+            }
+
+            layerP2 = frame {
+              width: 351px,
+              height: 48.22px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 367.08px,
+                fill: palette.semantic.foreground,
+                contents: "Buenos Aires · 140 sample copies · 24 text\npages.",
+                font-size: layoutRoles.typeSize.compact-390-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular",
+                line-height: 1.5
+              }
+            }
+          }
+        }
+
+        layerSection2 = frame {
+          width: 100%,
+          height: 1000px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          padding: [385.19px, 0px, 0px],
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 24px}},
+            padding: [0px, 0px, 0px, 19.5px],
+            children: [layerH2, layerOl],
+
+            layerH2 = frame {
+              width: 351px,
+              height: 28.97px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -1px,
+                width: 211.19px,
+                fill: palette.semantic.foreground,
+                contents: "Before trimming",
+                font-size: layoutRoles.typeSize.compact-390-2xl,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerOl = frame {
+              width: 351px,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 16px}},
+              padding: [0px, 0px, 0px, 24.11px],
+              children: [layerLi, layerLi2, layerLi3],
+
+              layerLi = frame {
+                width: 100%,
+                height: 48.22px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 326.89px,
+                  fill: palette.semantic.foreground,
+                  contents: "Fold one sheet and check the reader\nsequence.",
+                  font-size: layoutRoles.typeSize.compact-390-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+
+              layerLi2 = frame {
+                width: 100%,
+                height: 48.22px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 343.39px,
+                  fill: palette.semantic.foreground,
+                  contents: "Compare the oxide-red rule against the\nblack type plate.",
+                  font-size: layoutRoles.typeSize.compact-390-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+
+              layerLi3 = frame {
+                width: 100%,
+                height: 48.22px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 352.78px,
+                  fill: palette.semantic.foreground,
+                  contents: "Keep the cover rule 5 mm inside the trim\nedge.",
+                  font-size: layoutRoles.typeSize.compact-390-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular",
+                  line-height: 1.5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+wide = frame {
+  title: "Wide · 1180 px",
+  meta: {density: "wide", variant: "motion-public-header"},
+  left: 566px,
+  top: 108px,
+  width: 1228px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: 1260px,
+    fill: palette.semantic.background,
+    overflow: .scroll,
+    children: layerDiv,
+
+    layerDiv = frame {
+      left: 0px,
+      top: 0px,
+      width: 1180px,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: 100%,
+        height: 0px,
+        children: layerHeader,
+
+        layerHeader = frame {
+          left: 0px,
+          top: -12px,
+          width: 1180px,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 0px, 16px],
+          children: layerDiv2,
+
+          layerDiv2 = frame {
+            width: 1148px,
+            height: 64px,
+            layout: {stack: {align-items: .center, item-gap: 682.2px}},
+            padding: [0.01px, 0px, 0px, 28px],
+            children: [layerA, layerPrintArchive],
+
+            layerA = frame {
+              width: 73.27px,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 32.69px,
+                layout: {stack: {direction: .column}},
+                padding: [3px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 92.12px,
+                  fill: palette.semantic.foreground,
+                  contents: "Folio21",
+                  font-size: layoutRoles.typeSize.wide-1180-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+            }
+
+            layerPrintArchive = frame {
+              title: "Print archive",
+              width: 336.53px,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerUl,
+
+              layerUl = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {item-gap: 24px}},
+                padding: 0px,
+                children: [layerLi, layerLi2, layerLi3, layerLi4],
+
+                layerLi = frame {
+                  width: 57.94px,
+                  height: 29.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [4px, 0px, 0px],
+                  children: layerA,
+
+                  layerA = frame {
+                    width: 100%,
+                    height: 23.63px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 73.27px,
+                      fill: palette.semantic.foreground,
+                      contents: "ISSUES",
+                      font-size: 15.75,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Bold"
+                    }
+                  }
+                }
+
+                layerLi2 = frame {
+                  width: 60.72px,
+                  height: 29.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [4px, 0px, 0px],
+                  children: layerA,
+
+                  layerA = frame {
+                    width: 100%,
+                    height: 23.63px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 76.69px,
+                      fill: palette.semantic.foreground,
+                      contents: "PLATES",
+                      font-size: 15.75,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Bold"
+                    }
+                  }
+                }
+
+                layerLi3 = frame {
+                  width: 52.97px,
+                  height: 29.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [4px, 0px, 0px],
+                  children: layerA,
+
+                  layerA = frame {
+                    width: 100%,
+                    height: 23.63px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 67.15px,
+                      fill: palette.semantic.foreground,
+                      contents: "PAPER",
+                      font-size: 15.75,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Bold"
+                    }
+                  }
+                }
+
+                layerLi4 = frame {
+                  width: 92.91px,
+                  height: 29.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [4px, 0px, 0px],
+                  children: layerA,
+
+                  layerA = frame {
+                    width: 100%,
+                    height: 23.63px,
+                    layout: {stack: {direction: .column}},
+                    padding: [2px, 0px, 0px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 116.28px,
+                      fill: palette.semantic.foreground,
+                      contents: "COLOPHON",
+                      font-size: 15.75,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Bold"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [64px, 0px, 0px],
+        children: [layerSection, layerSection2],
+
+        layerSection = frame {
+          width: 100%,
+          height: 800px,
+          layout: {stack: {direction: .column}},
+          padding: [305.81px, 0px, 0px, 16px],
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 1148px,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 24px}},
+            padding: [0px, 0px, 0px, 28px],
+            children: [layerP, layerH1, layerP2],
+
+            layerP = frame {
+              width: 1092px,
+              height: 26.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 210.31px,
+                fill: rgb(22.7451%, 22.7451%, 22.7451%),
+                contents: "Folio21 · Buenos Aires",
+                font-size: layoutRoles.typeSize.wide-1180-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerH1 = frame {
+              width: 1092px,
+              height: 84px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -7px,
+                width: 276.42px,
+                fill: palette.semantic.foreground,
+                contents: "Folio21",
+                font-size: 80,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -3.5%
+              }
+            }
+
+            layerP2 = frame {
+              width: 454.3px,
+              height: 29.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 481.2px,
+                fill: palette.semantic.foreground,
+                contents: "Buenos Aires · 140 sample copies · 24 text pages.",
+                font-size: layoutRoles.typeSize.wide-1180-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerSection2 = frame {
+          width: 100%,
+          height: 1000px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          padding: [408.52px, 0px, 0px, 16px],
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 1148px,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 24px}},
+            padding: [0px, 0px, 0px, 28px],
+            children: [layerH2, layerOl],
+
+            layerH2 = frame {
+              width: 1092px,
+              height: 37.89px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -1px,
+                width: 266.42px,
+                fill: palette.semantic.foreground,
+                contents: "Before trimming",
+                font-size: layoutRoles.typeSize.wide-1180-2xl,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerOl = frame {
+              width: 1092px,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 16px}},
+              padding: [0px, 0px, 0px, 29.69px],
+              children: [layerLi, layerLi2, layerLi3],
+
+              layerLi = frame {
+                width: 100%,
+                height: 29.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 459.77px,
+                  fill: palette.semantic.foreground,
+                  contents: "Fold one sheet and check the reader sequence.",
+                  font-size: layoutRoles.typeSize.wide-1180-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerLi2 = frame {
+                width: 100%,
+                height: 29.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 540.39px,
+                  fill: palette.semantic.foreground,
+                  contents: "Compare the oxide-red rule against the black type plate.",
+                  font-size: layoutRoles.typeSize.wide-1180-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerLi3 = frame {
+                width: 100%,
+                height: 29.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 453.77px,
+                  fill: palette.semantic.foreground,
+                  contents: "Keep the cover rule 5 mm inside the trim edge.",
+                  font-size: layoutRoles.typeSize.wide-1180-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

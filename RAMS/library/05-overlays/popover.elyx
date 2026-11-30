@@ -1,0 +1,809 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/507d1a875a4a79.svg" as art3b484827d74f38
+import "resources/assets/catalog/vectors/4c122a33374528.svg" as art4e18c29df2c18b
+import "resources/assets/catalog/vectors/503cbbbb8382e7.svg" as art525c007c7e0ec3
+import "resources/assets/catalog/vectors/199aa43a40c041.svg" as arta81d75362ac74a
+import "resources/assets/catalog/vectors/68e12d379b40b9.svg" as artd8577e21e85682
+
+// Popover
+export baselinePopoverDemo = frame {
+  title: "Popover with checkbox controls",
+  meta: {family: "popover", variant: "baseline-popover-demo"},
+  left: 48px,
+  top: 84px,
+  width: 432px,
+  height: 301px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 384px,
+    height: 253px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [layerPrintSheetAndEnabledProductionMarks, layerButton],
+
+      layerPrintSheetAndEnabledProductionMarks = frame {
+        width: 384px,
+        height: 192px,
+        children: [lightArtwork, darkArtwork],
+
+        lightArtwork = asset {
+          width: 384px,
+          height: 192px,
+          opacity: specimenPaint.artwork.light,
+          contents: art4e18c29df2c18b
+        }
+
+        darkArtwork = asset {
+          width: 384px,
+          height: 192px,
+          opacity: specimenPaint.artwork.dark,
+          contents: artd8577e21e85682
+        }
+      }
+
+      layerButton = frame {
+        width: 384px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 150.67px],
+        children: layerText,
+
+        layerText = text {
+          width: 103.65px,
+          fill: palette.semantic.foreground,
+          contents: "Print marks",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export motionPopover = frame {
+  title: "Popover with nested selection",
+  meta: {family: "popover", variant: "motion-popover"},
+  left: 544px,
+  top: 84px,
+  width: 860px,
+  height: 363.38px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 315.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerMendozaInkProof,
+
+    layerMendozaInkProof = frame {
+      title: "Mendoza ink proof",
+      width: 812px,
+      height: 315.38px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [
+        layerHeader,
+        layerButton,
+        alignLayerMendozaProofWith1InkPass,
+        layerOutput
+      ],
+
+      alignLayerMendozaProofWith1InkPass = frame {
+        width: 812px,
+        height: 144px,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 286px],
+        children: layerMendozaProofWith1InkPass
+      }
+
+      layerHeader = frame {
+        width: 100%,
+        height: 46.03px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [layerP, layerStrong],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 204.75px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Mendoza / separation study",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 169.98px,
+          height: 20px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            width: 201.98px,
+            fill: palette.semantic.foreground,
+            contents: "One plate, two layers",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 109.84px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 96.37px,
+          fill: palette.semantic.foreground,
+          contents: "Ink passes",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerMendozaProofWith1InkPass = asset {
+        width: 240px,
+        height: 144px,
+        fill: palette.semantic.foreground,
+        contents: art3b484827d74f38
+      }
+
+      layerOutput = frame {
+        width: 812px,
+        height: 20.34px,
+        children: [
+          layerText,
+          layerText2,
+          layerText3,
+          layerText4,
+          layerText5,
+          layerText6
+        ],
+
+        layerText = text {
+          left: 0px,
+          top: 2px,
+          width: 95.71px,
+          fill: palette.semantic.muted-foreground,
+          contents: "60 sheets ×",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 76.19px,
+          top: 2px,
+          width: 9.18px,
+          fill: palette.semantic.muted-foreground,
+          contents: "1",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 85.34px,
+          top: 2px,
+          width: 38.11px,
+          fill: palette.semantic.muted-foreground,
+          contents: "pass",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText4 = text {
+          left: 114.7px,
+          top: 2px,
+          width: 20.04px,
+          fill: palette.semantic.muted-foreground,
+          contents: "=",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText5 = text {
+          left: 129.38px,
+          top: 2px,
+          width: 23.05px,
+          fill: palette.semantic.muted-foreground,
+          contents: "60",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText6 = text {
+          left: 149.8px,
+          top: 2px,
+          width: 98.04px,
+          fill: palette.semantic.muted-foreground,
+          contents: "impressions.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+
+export baselinePopoverDemoOpen = frame {
+  title: "Popover with checkbox controls — Abierto",
+  meta: {family: "popover", state: "open", variant: "baseline-popover-demo"},
+  left: 48px,
+  top: 551.38px,
+  width: 432px,
+  height: 433.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 384px,
+    height: 385.69px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+    fill: palette.semantic.background,
+    children: [layerDiv, layerDiv2],
+
+    layerDiv = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [layerPrintSheetAndEnabledProductionMarks, layerButton],
+
+      layerPrintSheetAndEnabledProductionMarks = frame {
+        width: 384px,
+        height: 192px,
+        children: [lightArtwork, darkArtwork],
+
+        lightArtwork = asset {
+          width: 384px,
+          height: 192px,
+          opacity: specimenPaint.artwork.light,
+          contents: art4e18c29df2c18b
+        }
+
+        darkArtwork = asset {
+          width: 384px,
+          height: 192px,
+          opacity: specimenPaint.artwork.dark,
+          contents: artd8577e21e85682
+        }
+      }
+
+      layerButton = frame {
+        width: 384px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 150.67px],
+        children: layerText,
+
+        layerText = text {
+          width: 103.65px,
+          fill: palette.semantic.foreground,
+          contents: "Print marks",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+
+    layerDiv2 = frame {
+      width: 320px,
+      height: 124.69px,
+      layout: {stack: {direction: .column}},
+      children: layerPopoverContent,
+
+      layerPopoverContent = frame {
+        title: "popover-content",
+        width: 320px,
+        height: 124.69px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.popover,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.panel,
+        overflow: .clip,
+        padding: [31px, 0px, 0px, 31px],
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 258px,
+          height: 62.69px,
+          layout: {stack: {direction: .column, item-gap: 16px}},
+          children: [layerDiv, layerDiv2],
+
+          layerDiv = frame {
+            width: 258px,
+            height: 23.34px,
+            layout: {stack: {align-items: .center, item-gap: 12.84px}},
+            padding: 0px,
+            children: [layerCheckbox, layerLabel],
+
+            layerCheckbox = frame {
+              title: "checkbox",
+              width: layoutRoles.selection.default-860-checkbox-size,
+              height: layoutRoles.selection.default-860-checkbox-size,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: layoutRoles.selection.default-860-checkbox-radius,
+              padding: [1px, 0px, 0px, 1px],
+              children: layerCheckboxIndicator,
+
+              layerCheckboxIndicator = frame {
+                title: "checkbox-indicator",
+                width: layoutRoles.selection.default-860-checkbox-indicator-size,
+                height: layoutRoles.selection.default-860-checkbox-indicator-size,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: layoutRoles.selection.default-860-checkbox-indicator-size,
+                  height: layoutRoles.selection.default-860-checkbox-indicator-size,
+                  fill: palette.semantic.primary-foreground,
+                  contents: art525c007c7e0ec3
+                }
+              }
+            }
+
+            layerLabel = frame {
+              width: 84.03px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 105.36px,
+                fill: palette.semantic.popover-foreground,
+                contents: "Grain arrow",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 258px,
+            height: 23.34px,
+            layout: {stack: {align-items: .center, item-gap: 12.84px}},
+            padding: 0px,
+            children: [layerCheckbox, layerLabel],
+
+            layerCheckbox = frame {
+              title: "checkbox",
+              width: layoutRoles.selection.default-860-checkbox-size,
+              height: layoutRoles.selection.default-860-checkbox-size,
+              fill: palette.semantic.background,
+              border: specimenPaint.colors.pair-6c20b0da1c9ec2,
+              corner-radius: layoutRoles.selection.default-860-checkbox-radius
+            }
+
+            layerLabel = frame {
+              width: 90.92px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 113.83px,
+                fill: palette.semantic.popover-foreground,
+                contents: "Trim corners",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionPopoverOpen = frame {
+  title: "Popover with nested selection — Abierto",
+  meta: {family: "popover", state: "open", variant: "motion-popover"},
+  left: 544px,
+  top: 551.38px,
+  width: 860px,
+  height: 423.03px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 375.03px,
+    fill: palette.semantic.background,
+    children: [layerMendozaInkProof, layerDiv],
+
+    layerMendozaInkProof = frame {
+      title: "Mendoza ink proof",
+      left: 0px,
+      top: 0px,
+      width: 812px,
+      height: 315.38px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [
+        layerHeader,
+        layerButton,
+        alignLayerMendozaProofWith1InkPass,
+        layerOutput
+      ],
+
+      alignLayerMendozaProofWith1InkPass = frame {
+        width: 812px,
+        height: 144px,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 286px],
+        children: layerMendozaProofWith1InkPass
+      }
+
+      layerHeader = frame {
+        width: 100%,
+        height: 46.03px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [layerP, layerStrong],
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 204.75px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Mendoza / separation study",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 169.98px,
+          height: 20px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            width: 201.98px,
+            fill: palette.semantic.foreground,
+            contents: "One plate, two layers",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+        }
+      }
+
+      layerButton = frame {
+        width: 109.84px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 96.37px,
+          fill: palette.semantic.foreground,
+          contents: "Ink passes",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerMendozaProofWith1InkPass = asset {
+        width: 240px,
+        height: 144px,
+        fill: palette.semantic.foreground,
+        contents: art3b484827d74f38
+      }
+
+      layerOutput = frame {
+        width: 812px,
+        height: 20.34px,
+        children: [
+          layerText,
+          layerText2,
+          layerText3,
+          layerText4,
+          layerText5,
+          layerText6
+        ],
+
+        layerText = text {
+          left: 0px,
+          top: 2px,
+          width: 95.71px,
+          fill: palette.semantic.muted-foreground,
+          contents: "60 sheets ×",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 76.19px,
+          top: 2px,
+          width: 9.18px,
+          fill: palette.semantic.muted-foreground,
+          contents: "1",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 85.34px,
+          top: 2px,
+          width: 38.11px,
+          fill: palette.semantic.muted-foreground,
+          contents: "pass",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText4 = text {
+          left: 114.7px,
+          top: 2px,
+          width: 20.04px,
+          fill: palette.semantic.muted-foreground,
+          contents: "=",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText5 = text {
+          left: 129.38px,
+          top: 2px,
+          width: 23.05px,
+          fill: palette.semantic.muted-foreground,
+          contents: "60",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText6 = text {
+          left: 149.8px,
+          top: 2px,
+          width: 98.04px,
+          fill: palette.semantic.muted-foreground,
+          contents: "impressions.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+
+    layerDiv = frame {
+      left: 0px,
+      top: 117px,
+      width: 320px,
+      height: 258.03px,
+      layout: {stack: {direction: .column}},
+      children: layerInkPassSettings,
+
+      layerInkPassSettings = frame {
+        title: "Ink pass settings",
+        width: 320px,
+        height: 258.03px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: specimenPaint.colors.pair-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: 26px,
+        overflow: .clip,
+        padding: [31px, 0px, 0px, 31px],
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 20px}},
+          children: [layerLabel, layerSelectTrigger, layerP, layerButton],
+
+          layerLabel = frame {
+            width: 100%,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 70.34px,
+              fill: palette.semantic.foreground,
+              contents: "Passes",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerSelectTrigger = frame {
+            title: "select-trigger",
+            width: 258px,
+            height: layoutRoles.nativeControlHeight.default-md,
+            layout: {stack: {align-items: .center, item-gap: 213.12px}},
+            fill: palette.semantic.background,
+            border: palette.semantic.border,
+            corner-radius: metrics.radii.control,
+            padding: [0px, 0px, 0px, 11.31px],
+            children: [layerSelectValue, layerSpan],
+
+            layerSelectValue = frame {
+              title: "select-value",
+              width: 6.7px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              padding: [1px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 10.24px,
+                fill: palette.semantic.foreground,
+                contents: "1",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: arta81d75362ac74a
+              }
+            }
+          }
+
+          layerP = frame {
+            width: 258px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 218.7px,
+              fill: palette.semantic.muted-foreground,
+              contents: "One pass per separation layer.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerButton = frame {
+            width: 258px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            border: palette.semantic.border,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 109.83px],
+            children: layerText,
+
+            layerText = text {
+              width: 49.15px,
+              fill: palette.semantic.foreground,
+              contents: "Done",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+      }
+    }
+  }
+}

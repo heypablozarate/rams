@@ -1,0 +1,3415 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/07-layouts/card-stack.elyx" as library
+import "resources/assets/catalog/vectors/496847314a5516.svg" as art496847314a5516
+import "resources/assets/catalog/vectors/baf41082ec389d.svg" as artbaf41082ec389d
+import "resources/assets/catalog/vectors/584be5b44ac1bf.svg" as art584be5b44ac1bf
+import "tokens/state-colors.elyx" as statePaint
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionCardStack
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Card Stack",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionCardStack = frame {
+  title: "Card decisions with undo",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 59px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 60px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 60px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state6]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state7]
+  }
+
+  stateRow4 = frame {
+    layout: {stack: {item-gap: 60px}},
+    children: [stateSpecimen7, stateSpecimen8]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateRow4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Card decisions with undo",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 656px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionCardStack {}
+
+  stateCaption2 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Revisión de cubiertas terminada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Revisión de cubiertas terminada",
+    meta: {
+      source: "recipe",
+      state: "completed",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                opacity: 0.19,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                opacity: 0.41,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [120px, 0px, 0px, 25px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 37.68px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 270.22px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                opacity: 0.73,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [120px, 0px, 0px, 25px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 60.04px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 282.83px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              opacity: 0.42,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              opacity: 0.42,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 299.17px,
+            fill: palette.semantic.foreground,
+            contents: "Kept studies: Fold. Reviewed 3 of 3.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Cubierta conservada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Cubierta conservada",
+    meta: {
+      source: "recipe",
+      state: "cover-kept",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 57.13px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 268.69px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [120px, 0px, 0px, 25px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 37.68px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 270.22px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                opacity: 0.75,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: statePaint.colors.tone-7d1340eaa9c239,
+              border: statePaint.colors.tone-7d1340eaa9c239,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 296.11px,
+            fill: palette.semantic.foreground,
+            contents: "Kept studies: Fold. Reviewed 1 of 3.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Cubierta descartada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Cubierta descartada",
+    meta: {
+      source: "recipe",
+      state: "cover-passed",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 57.13px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 268.69px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [120px, 0px, 0px, 25px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 37.68px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 270.22px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                opacity: 0.75,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.secondary,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 301.17px,
+            fill: palette.semantic.foreground,
+            contents: "Kept studies: none. Reviewed 1 of 3.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Activado · Pass",
+    meta: {
+      source: "browser-click",
+      state: "click-pass-1",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2],
+
+            layerDiv = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 57.13px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 268.69px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [120px, 0px, 0px, 25px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 37.68px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 270.22px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 301.17px,
+            fill: palette.semantic.foreground,
+            contents: "Kept studies: none. Reviewed 1 of 3.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Cover studies",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Foco · Cover studies",
+    meta: {
+      source: "browser-focus",
+      state: "focus-cover-studies-0",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 16px,
+              top: 54.4px,
+              width: 288px,
+              height: 273.6px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 273.6px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 212.61px,
+                    layout: {stack: {direction: .column, item-gap: 13.5px}},
+                    padding: [108px, 0px, 0px, 22.5px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 241.2px,
+                      height: 22.37px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 54.23px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 241.2px,
+                      height: 46.24px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.8px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 254.54px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 271.8px,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 35.89px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 256.7px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              opacity: 0.42,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 233.08px,
+            fill: palette.semantic.foreground,
+            contents: "No cover studies reviewed.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state6 = frame {
+    title: "Foco · Pass",
+    meta: {
+      source: "browser-focus",
+      state: "focus-pass-1",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 16px,
+              top: 54.4px,
+              width: 288px,
+              height: 273.6px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 273.6px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 212.61px,
+                    layout: {stack: {direction: .column, item-gap: 13.5px}},
+                    padding: [108px, 0px, 0px, 22.5px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 241.2px,
+                      height: 22.37px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 54.23px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 241.2px,
+                      height: 46.24px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.8px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 254.54px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 271.8px,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 35.89px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 256.7px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.card,
+              border: [
+                palette.semantic.border,
+                {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                }
+              ],
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              opacity: 0.42,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 233.08px,
+            fill: palette.semantic.foreground,
+            contents: "No cover studies reviewed.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 662px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state7 = frame {
+    title: "Puntero encima · Pass",
+    meta: {
+      source: "browser-hover",
+      state: "hover-pass-1",
+      variant: "motion-card-stack",
+      viewport: "860"
+    },
+    width: 662px,
+    height: 542.89px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 622px,
+      height: 502.89px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaCoverStudySelection,
+
+      layerCordobaCoverStudySelection = frame {
+        width: 608px,
+        height: 488.89px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerH2, layerDiv, layerStatus],
+
+        layerH2 = frame {
+          width: 608px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 550},
+            width: 284.84px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a booklet cover study",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 25px}
+          },
+          padding: [0px, 0px, 0px, 0.01px],
+          children: [layerGroup, layerDiv],
+
+          layerGroup = frame {
+            width: 320px,
+            height: 328px,
+            children: [layerDiv, layerDiv2, layerDiv3],
+
+            layerDiv = frame {
+              left: 16px,
+              top: 54.4px,
+              width: 288px,
+              height: 273.6px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 273.6px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 212.61px,
+                    layout: {stack: {direction: .column, item-gap: 13.5px}},
+                    padding: [108px, 0px, 0px, 22.5px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 241.2px,
+                      height: 22.37px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 54.23px,
+                        fill: palette.semantic.foreground,
+                        contents: "Steps",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 241.2px,
+                      height: 46.24px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.8px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 254.54px,
+                        fill: palette.semantic.foreground,
+                        contents: "Three short bars follow the trim\nmargin.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.9px,
+                    top: 0.9px,
+                    width: 286.2px,
+                    height: 271.8px,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv2 = frame {
+              left: 8px,
+              top: 27.2px,
+              width: 304px,
+              height: 288.8px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 288.8px,
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  children: [layerArticle, layerSpan],
+
+                  layerArticle = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 224.42px,
+                    layout: {stack: {direction: .column, item-gap: 14.25px}},
+                    padding: [114px, 0px, 0px, 23.75px],
+                    children: [layerH3, layerP],
+
+                    layerH3 = frame {
+                      width: 254.6px,
+                      height: 23.62px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 35.89px,
+                        fill: palette.semantic.foreground,
+                        contents: "Arc",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 254.6px,
+                      height: 48.81px,
+                      layout: {stack: {direction: .column}},
+                      padding: [1.9px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 256.7px,
+                        fill: palette.semantic.foreground,
+                        contents: "A single curved line meets the\npage edge.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+
+                  layerSpan = frame {
+                    left: 0.95px,
+                    top: 0.95px,
+                    width: 302.1px,
+                    height: 286.9px,
+                    opacity: 0.5,
+                    fill: statePaint.colors.tone-1a93fbe08b3a64
+                  }
+                }
+              }
+            }
+
+            layerDiv3 = frame {
+              left: 0px,
+              top: 0px,
+              width: 320px,
+              height: 304px,
+              layout: {stack: {direction: .column}},
+              children: layerGroup,
+
+              layerGroup = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                corner-radius: 34px,
+                children: layerDiv,
+
+                layerDiv = frame {
+                  width: 100%,
+                  height: 304px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.card,
+                  border: palette.semantic.border,
+                  corner-radius: 34px,
+                  overflow: .clip,
+                  padding: [1px, 0px, 0px, 1px],
+                  children: layerArticle,
+
+                  layerArticle = frame {
+                    width: 318px,
+                    height: 236.23px,
+                    layout: {stack: {direction: .column, item-gap: 15px}},
+                    padding: [25px, 0px, 0px, 25px],
+                    children: [layerDiv, layerH3, layerP],
+
+                    layerDiv = frame {
+                      width: 268px,
+                      height: 80px,
+                      fill: {
+                        linear-gradient: {
+                          angle: 90deg,
+                          stops: [
+                            stop(47%, .transparent),
+                            stop(47%, palette.semantic.brand),
+                            stop(49%, palette.semantic.brand),
+                            stop(49%, .transparent),
+                            stop(57%, .transparent),
+                            stop(57%, palette.semantic.brand),
+                            stop(59%, palette.semantic.brand),
+                            stop(59%, .transparent)
+                          ]
+                        }
+                      }
+                    }
+
+                    layerH3 = frame {
+                      width: 268px,
+                      height: 24.86px,
+                      layout: {stack: {direction: .column}},
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 550},
+                        width: 45.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "Fold",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium",
+                        letter-spacing: -0.5%
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 268px,
+                      height: 51.38px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 288.4px,
+                        fill: palette.semantic.foreground,
+                        contents: "Two offset rules cross the paper\nfold.",
+                        font-size: layoutRoles.typeSize.default-860-base,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular",
+                        line-height: 1.5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerDiv = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {item-gap: 10px}},
+            children: [layerButton, layerButton2, layerButton3],
+
+            layerButton = frame {
+              width: 102.56px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.secondary,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.foreground,
+                  contents: art584be5b44ac1bf
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 34.56px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 41.4px,
+                  fill: palette.semantic.foreground,
+                  contents: "Pass",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton2 = frame {
+              width: 106.8px,
+              height: 45.34px,
+              opacity: 0.42,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: art496847314a5516
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.8px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.23px,
+                  fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                  contents: "Undo",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+
+            layerButton3 = frame {
+              width: 106.11px,
+              height: 45.34px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              fill: palette.semantic.primary,
+              border: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [0px, 0px, 0px, 21px],
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artbaf41082ec389d
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 38.11px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 45.45px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Keep",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 608px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 233.08px,
+            fill: palette.semantic.foreground,
+            contents: "No cover studies reviewed.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}

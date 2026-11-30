@@ -1,0 +1,563 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/6a197b1485e4ec.svg" as arte0fbc556309172
+import "resources/assets/catalog/vectors/5f7e760657acaa.svg" as artf71ad23b8a6ba0
+
+// Tabs
+export baselineTabsDemo = frame {
+  title: "Immediate panel change",
+  meta: {family: "tabs", variant: "baseline-tabs-demo"},
+  left: 48px,
+  top: 84px,
+  width: 560px,
+  height: 263.34px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 215.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerTabs,
+
+      layerTabs = frame {
+        title: "tabs",
+        width: 512px,
+        height: 215.34px,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        padding: 0px,
+        children: [layerTabsList, layerTabsContent],
+
+        layerTabsList = frame {
+          title: "tabs-list",
+          width: 512px,
+          height: 46px,
+          layout: {stack: {item-gap: 3.19px}},
+          fill: palette.semantic.muted,
+          corner-radius: metrics.radii.control,
+          padding: [metrics.insets.tabs, 0px, 0px, metrics.insets.tabs],
+          children: [layerTabsTrigger, layerTabsTrigger2],
+
+          layerTabsTrigger = frame {
+            title: "tabs-trigger",
+            width: 252.34px,
+            height: layoutRoles.nativeControlHeight.default-sm,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            corner-radius: metrics.radii.tab-item,
+            padding: [10.11px, 0px, 0px, 104.94px],
+            children: layerText,
+
+            layerText = text {
+              width: 54.21px,
+              fill: palette.semantic.foreground,
+              contents: "Paper",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerTabsTrigger2 = frame {
+            title: "tabs-trigger",
+            width: 250.47px,
+            height: layoutRoles.nativeControlHeight.default-sm,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.tab-item,
+            padding: [10.11px, 0px, 0px, 104.94px],
+            children: layerText,
+
+            layerText = text {
+              width: 51.91px,
+              fill: palette.semantic.foreground,
+              contents: "Press",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerTabsContent = frame {
+          title: "tabs-content",
+          width: 512px,
+          height: 153.34px,
+          layout: {stack: {direction: .column}},
+          children: layerForm,
+
+          layerForm = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 20px}},
+            children: [layerLabel, layerInput, layerButton],
+
+            layerLabel = frame {
+              width: 100%,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 171.58px,
+                fill: palette.semantic.foreground,
+                contents: "Paper specification",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerInput = frame {
+              width: 512px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              overflow: .clip,
+              padding: [13.24px, 0px, 0px, 14.01px],
+              children: layerValue,
+
+              layerValue = text {
+                title: "Value",
+                width: 515.99px,
+                fill: palette.semantic.foreground,
+                contents: "Cotton / 180 gsm",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerButton = frame {
+              width: 512px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 195.23px],
+              children: layerText,
+
+              layerText = text {
+                width: 151.47px,
+                fill: palette.semantic.primary-foreground,
+                contents: "Keep paper note",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionTabs = frame {
+  title: "Moving indicator and panel transitions",
+  meta: {family: "tabs", variant: "motion-tabs"},
+  left: 675px,
+  top: 84px,
+  width: 560px,
+  height: 305.38px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 257.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerTabs,
+
+      layerTabs = frame {
+        title: "tabs",
+        width: 512px,
+        height: 257.38px,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        padding: 0px,
+        children: [layerDiv, layerTabsContent],
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 228.2px,
+            height: 46px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            children: layerTabsList,
+
+            layerTabsList = frame {
+              title: "tabs-list",
+              width: 228.2px,
+              height: 46px,
+              layout: {stack: {item-gap: 3.2px}},
+              fill: palette.semantic.muted,
+              corner-radius: metrics.radii.control,
+              padding: 3px,
+              children: [layerTabsTrigger, layerTabsTrigger2, layerTabsTrigger3],
+
+              layerTabsTrigger = frame {
+                title: "tabs-trigger",
+                width: 67.19px,
+                height: layoutRoles.nativeControlHeight.default-sm,
+                corner-radius: metrics.radii.tab-item,
+                children: [layerSpan, layerSpan2],
+
+                layerSpan = frame {
+                  left: 1px,
+                  top: 1px,
+                  width: 65.19px,
+                  height: 38px,
+                  fill: palette.semantic.background,
+                  shadow: {
+                    drop-shadow: {
+                      color: specimenPaint.colors.pair-6bb4b1a5c99323,
+                      offset: point(0px, 1px),
+                      blur-radius: 2px,
+                      spread: 0px
+                    }
+                  },
+                  corner-radius: metrics.radii.tab-item
+                }
+
+                layerSpan2 = frame {
+                  left: 12.67px,
+                  top: 9.11px,
+                  width: 41.84px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 53.46px,
+                    fill: palette.semantic.foreground,
+                    contents: "Stock",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+
+              layerTabsTrigger2 = frame {
+                title: "tabs-trigger",
+                width: 47.44px,
+                height: layoutRoles.nativeControlHeight.default-sm,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.tab-item,
+                padding: [9.11px, 0px, 0px, 12.67px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 22.09px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 29.17px,
+                    fill: palette.semantic.foreground,
+                    contents: "Ink",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+
+              layerTabsTrigger3 = frame {
+                title: "tabs-trigger",
+                width: 101.2px,
+                height: layoutRoles.nativeControlHeight.default-sm,
+                layout: {stack: {direction: .column}},
+                corner-radius: metrics.radii.tab-item,
+                padding: [9.11px, 0px, 0px, 12.67px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 75.86px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 95.31px,
+                    fill: palette.semantic.foreground,
+                    contents: "Imposition",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerTabsContent = frame {
+          title: "tabs-content",
+          width: 512px,
+          height: 195.38px,
+          layout: {stack: {direction: .column}},
+          children: [layerPatioStockSample, layerP, layerP2],
+
+          layerPatioStockSample = frame {
+            width: 240px,
+            height: 144px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 240px,
+              height: 144px,
+              opacity: specimenPaint.artwork.light,
+              contents: artf71ad23b8a6ba0
+            }
+
+            darkArtwork = asset {
+              width: 240px,
+              height: 144px,
+              opacity: specimenPaint.artwork.dark,
+              contents: arte0fbc556309172
+            }
+          }
+
+          layerP = frame {
+            width: 512px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 236px,
+              fill: palette.semantic.foreground,
+              contents: "Uncoated stock · 160 gsm",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerP2 = frame {
+            width: 512px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 356.28px,
+              fill: palette.semantic.foreground,
+              contents: "Score the centre before folding the cover.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineTabsDemoPress = frame {
+  title: "Immediate panel change — Pestaña Press",
+  meta: {family: "tabs", state: "press", variant: "baseline-tabs-demo"},
+  left: 48px,
+  top: 493.38px,
+  width: 560px,
+  height: 263.34px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 215.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerTabs,
+
+      layerTabs = frame {
+        title: "tabs",
+        width: 512px,
+        height: 215.34px,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        padding: 0px,
+        children: [layerTabsList, layerTabsContent],
+
+        layerTabsList = frame {
+          title: "tabs-list",
+          width: 512px,
+          height: 46px,
+          layout: {stack: {item-gap: 3.19px}},
+          fill: palette.semantic.muted,
+          corner-radius: metrics.radii.control,
+          padding: [metrics.insets.tabs, 0px, 0px, metrics.insets.tabs],
+          children: [layerTabsTrigger, layerTabsTrigger2],
+
+          layerTabsTrigger = frame {
+            title: "tabs-trigger",
+            width: 252.34px,
+            height: layoutRoles.nativeControlHeight.default-sm,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.tab-item,
+            padding: [10.11px, 0px, 0px, 104.94px],
+            children: layerText,
+
+            layerText = text {
+              width: 54.21px,
+              fill: palette.semantic.foreground,
+              contents: "Paper",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+
+          layerTabsTrigger2 = frame {
+            title: "tabs-trigger",
+            width: 250.47px,
+            height: layoutRoles.nativeControlHeight.default-sm,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: metrics.radii.tab-item,
+            padding: [10.11px, 0px, 0px, 104.94px],
+            children: layerText,
+
+            layerText = text {
+              width: 51.91px,
+              fill: palette.semantic.foreground,
+              contents: "Press",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerTabsContent = frame {
+          title: "tabs-content",
+          width: 512px,
+          height: 153.34px,
+          layout: {stack: {direction: .column}},
+          children: layerForm,
+
+          layerForm = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 20px}},
+            children: [layerLabel, layerInput, layerButton],
+
+            layerLabel = frame {
+              width: 100%,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 104.05px,
+                fill: palette.semantic.foreground,
+                contents: "Press order",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerInput = frame {
+              width: 512px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              overflow: .clip,
+              padding: [13.24px, 0px, 0px, 14.01px],
+              children: layerValue,
+
+              layerValue = text {
+                title: "Value",
+                width: 515.99px,
+                fill: palette.semantic.foreground,
+                contents: "Grid, then terrace",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerButton = frame {
+              width: 512px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 192.81px],
+              children: layerText,
+
+              layerText = text {
+                width: 157.45px,
+                fill: palette.semantic.primary-foreground,
+                contents: "Keep press order",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

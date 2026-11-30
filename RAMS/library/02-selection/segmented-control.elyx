@@ -1,0 +1,219 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/6f7efe75674edc.svg" as art7898f76fe65bb7
+import "resources/assets/catalog/vectors/4e7fb37e535b90.svg" as art7b70c79dffe380
+
+// Segmented Control
+export motionSegmentedControl = frame {
+  title: "Sliding selection",
+  meta: {family: "segmented-control", variant: "motion-segmented-control"},
+  left: 48px,
+  top: 84px,
+  width: 624px,
+  height: 316.38px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 576px,
+    height: 268.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPrintSheetViews,
+
+    layerPrintSheetViews = frame {
+      title: "Print sheet views",
+      width: 576px,
+      height: 268.38px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerChooseASheetView, layerDiv],
+
+      layerChooseASheetView = frame {
+        title: "Choose a sheet view",
+        width: 223.03px,
+        height: 48px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: 18px,
+        padding: [1px, 0px, 0px, 1px],
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 221.03px,
+          height: 46px,
+          layout: {stack: {item-gap: 2px}},
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: 3px,
+          children: [layerButton, layerButton2, layerButton3],
+
+          layerButton = frame {
+            width: 62.48px,
+            height: 40px,
+            corner-radius: 14px,
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              left: 0px,
+              top: 0px,
+              width: 62.48px,
+              height: 40px,
+              fill: palette.semantic.card,
+              border: palette.semantic.border,
+              shadow: {
+                drop-shadow: {
+                  color: specimenPaint.colors.pair-f8813e413fdc2c,
+                  offset: point(0px, 1px),
+                  blur-radius: 2px,
+                  spread: 0px
+                }
+              },
+              corner-radius: 14px
+            }
+
+            layerSpan2 = frame {
+              left: 12px,
+              top: 8.33px,
+              width: 38.48px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 49.33px,
+                fill: palette.semantic.foreground,
+                contents: "Front",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerButton2 = frame {
+            width: 82.27px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 14px,
+            padding: [8.33px, 0px, 0px, 12px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 58.27px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 73.67px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Reverse",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerButton3 = frame {
+            width: 66.28px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 14px,
+            padding: [8.33px, 0px, 0px, 12px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 42.28px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 54px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Detail",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerH3, layerP, layerFrontPlatePrintIllustration],
+
+        layerH3 = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 105.97px,
+            fill: palette.semantic.foreground,
+            contents: "Front plate",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 423.7px,
+            fill: palette.semantic.foreground,
+            contents: "A dark contour sits over a broad unprinted margin.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerFrontPlatePrintIllustration = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: specimenPaint.artwork.light,
+            contents: art7b70c79dffe380
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: specimenPaint.artwork.dark,
+            contents: art7898f76fe65bb7
+          }
+        }
+      }
+    }
+  }
+}

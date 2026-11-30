@@ -1,0 +1,183 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/355cab1bca7f9c.svg" as arta0b7b6a34120b1
+
+// Notification Center
+export motionNotificationCenter = frame {
+  title: "Unread filtering and dismiss actions",
+  meta: {family: "notification-center", variant: "motion-notification-center"},
+  left: 48px,
+  top: 84px,
+  width: 668px,
+  height: 215.81px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 620px,
+    height: 167.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerMendozaWorkshopUpdateDesk,
+
+    layerMendozaWorkshopUpdateDesk = frame {
+      title: "Mendoza: Workshop update desk",
+      width: 620px,
+      height: 167.81px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerSampleWorkshopUpdates2Unread, layerStatus],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -15.48px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 72.75px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Mendoza",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 620px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 234.73px,
+            fill: palette.semantic.foreground,
+            contents: "Workshop update desk",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerSampleWorkshopUpdates2Unread = frame {
+        title: "Sample workshop updates, 2 unread",
+        width: 42px,
+        height: 42px,
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: [layerSpan, layerSpan2],
+
+        layerSpan = frame {
+          left: 11.5px,
+          top: 11.5px,
+          width: 19px,
+          height: 19px,
+          layout: {stack: {direction: .column}},
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 19px,
+            height: 19px,
+            fill: palette.semantic.foreground,
+            contents: arta0b7b6a34120b1
+          }
+        }
+
+        layerSpan2 = frame {
+          left: 24.56px,
+          top: -5px,
+          width: 22.44px,
+          height: 20px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.foreground,
+          border: {color: palette.semantic.card, width: 2px},
+          corner-radius: 999px,
+          overflow: .clip,
+          padding: [3.22px, 0px, 0px, 7px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 8.44px,
+            height: 13.56px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 8.44px,
+              height: 13.56px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -2px,
+                width: 12.38px,
+                fill: palette.semantic.background,
+                contents: "2",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 620px,
+        height: 37.97px,
+        children: [layerText, layerText2],
+
+        layerText = text {
+          left: 0px,
+          top: 1px,
+          width: 231.58px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Two sample updates are unread.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 0px,
+          top: 1px,
+          width: 655.03px,
+          fill: palette.semantic.muted-foreground,
+          contents: "All notices are sample entries; no people or external services are\ninvolved.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular",
+          line-height: 1.4
+        }
+      }
+    }
+  }
+}

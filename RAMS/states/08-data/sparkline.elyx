@@ -1,0 +1,1353 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/08-data/sparkline.elyx" as library
+import "resources/assets/catalog/vectors/e69b2c4b6d1138.svg" as arte69b2c4b6d1138
+import "resources/assets/catalog/vectors/cfff7fc70e1961.svg" as artcfff7fc70e1961
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/12b8752d7408c8.svg" as art12b8752d7408c8
+import "resources/assets/states/56190b59d1036e.svg" as art56190b59d1036e
+import "resources/assets/states/b8529a0d35229b.svg" as artb8529a0d35229b
+import "resources/assets/states/e0f011556c3804.svg" as arte0f011556c3804
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionSparkline
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Sparkline",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionSparkline = frame {
+  title: "Interactive sparkline",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 55px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateSpecimen4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Interactive sparkline",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionSparkline {}
+
+  stateCaption2 = text {
+    width: 614px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Primera prueba del registro",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Primera prueba del registro",
+    meta: {
+      source: "recipe",
+      state: "earliest-run",
+      variant: "motion-sparkline",
+      viewport: "860"
+    },
+    width: 614px,
+    height: 354.16px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 574px,
+      height: 314.16px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaSpoiledSheetsEdition08,
+
+      layerCordobaSpoiledSheetsEdition08 = frame {
+        width: 560px,
+        height: 300.16px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerSpoiledSheetsPerProofRun3Sheets625, layerP],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 560px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 560px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 255.17px,
+              fill: palette.semantic.foreground,
+              contents: "Spoiled sheets · edition 08",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerSpoiledSheetsPerProofRun3Sheets625 = frame {
+          width: 560px,
+          height: 174.34px,
+          layout: {stack: {direction: .column, item-gap: 15px}},
+          children: [layerFigcaption, layerSlider],
+
+          layerFigcaption = frame {
+            width: 560px,
+            height: 28.69px,
+            layout: {stack: {item-gap: 10px}},
+            children: [alignLayerSpan, layerStrong, alignLayerSmall],
+
+            alignLayerSpan = frame {
+              width: 376.52px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [3px, 0px, 0px],
+              children: layerSpan
+            }
+
+            alignLayerSmall = frame {
+              width: 87.86px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [5px, 0px, 0px],
+              children: layerSmall
+            }
+
+            layerSpan = frame {
+              width: 376.52px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 201.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 201.52px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 201.52px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 201.52px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 223.52px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "Spoiled sheets per proof run",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerStrong = frame {
+              width: 75.63px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 75.63px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 75.63px,
+                  height: 28.69px,
+                  layout: {stack: {}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 16.38px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 16.38px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 20.67px,
+                        fill: palette.semantic.foreground,
+                        contents: "8 ",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 59.25px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 59.25px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 69.55px,
+                        fill: palette.semantic.foreground,
+                        contents: "sheets",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSmall = frame {
+              width: 87.86px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 45.08px,
+                height: 20.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 45.08px,
+                  height: 20.34px,
+                  layout: {stack: {}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 27.81px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 27.81px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 33.7px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "Run ",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 17.27px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 17.27px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 21.69px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "08",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerSlider = frame {
+            width: 560px,
+            height: 130.66px,
+            layout: {stack: {direction: .column}},
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 9px,
+            children: layerSvg,
+
+            layerSvg = frame {
+              width: 560px,
+              height: 130.66px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.light,
+                contents: arte0f011556c3804
+              }
+
+              darkArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.dark,
+                contents: art12b8752d7408c8
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 560px,
+          height: 37.97px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 315.66px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Fewer spoiled sheets is favorable. Runs 08–14:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 293.66px,
+            top: 1px,
+            width: 111.12px,
+            fill: palette.semantic.muted-foreground,
+            contents: "8, 7, 9, 6, 6, 4, 3",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 588.2px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sheets. Scrub the plot to\ninspect each labelled run.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 614px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Spoiled sheets per proof run, explore values",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Spoiled sheets per proof run, explore values",
+    meta: {
+      source: "browser-focus",
+      state: "focus-spoiled-sheets-per-proof-run-explore-values-0",
+      variant: "motion-sparkline",
+      viewport: "860"
+    },
+    width: 614px,
+    height: 354.16px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 574px,
+      height: 314.16px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaSpoiledSheetsEdition08,
+
+      layerCordobaSpoiledSheetsEdition08 = frame {
+        width: 560px,
+        height: 300.16px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerSpoiledSheetsPerProofRun3Sheets625, layerP],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 560px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 560px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 255.17px,
+              fill: palette.semantic.foreground,
+              contents: "Spoiled sheets · edition 08",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerSpoiledSheetsPerProofRun3Sheets625 = frame {
+          width: 560px,
+          height: 174.34px,
+          layout: {stack: {direction: .column, item-gap: 15px}},
+          children: [layerFigcaption, layerSlider],
+
+          layerFigcaption = frame {
+            width: 560px,
+            height: 28.69px,
+            layout: {stack: {item-gap: 10px}},
+            children: [alignLayerSpan, layerStrong, alignLayerSmall],
+
+            alignLayerSpan = frame {
+              width: 376.66px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [3px, 0px, 0px],
+              children: layerSpan
+            }
+
+            alignLayerSmall = frame {
+              width: 87.86px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [5px, 0px, 0px],
+              children: layerSmall
+            }
+
+            layerSpan = frame {
+              width: 376.66px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 201.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 201.52px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 201.52px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 201.52px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 223.52px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "Spoiled sheets per proof run",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerStrong = frame {
+              width: 75.48px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 75.48px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 75.48px,
+                  height: 28.69px,
+                  layout: {stack: {}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 16.23px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 16.23px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 20.5px,
+                        fill: palette.semantic.foreground,
+                        contents: "3 ",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 59.25px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 59.25px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 69.55px,
+                        fill: palette.semantic.foreground,
+                        contents: "sheets",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSmall = frame {
+              width: 87.86px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 47.63px,
+                height: 20.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 47.63px,
+                  height: 20.34px,
+                  layout: {stack: {}},
+                  children: [
+                    layerSpan,
+                    layerSpan2,
+                    layerSpan3,
+                    layerSpan4,
+                    layerSpan5,
+                    layerSpan6
+                  ],
+
+                  layerSpan = frame {
+                    width: 7.88px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 7.88px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 10.98px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "−",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 8.53px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 8.53px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 11.72px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "6",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    width: 8.44px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 8.44px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 11.62px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "2",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan4 = frame {
+                    width: 3.5px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 3.5px,
+                      height: 20.34px,
+                      children: layerText,
+
+                      layerText = text {
+                        left: 0px,
+                        top: 2px,
+                        width: 5.99px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: ".",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan5 = frame {
+                    width: 8.28px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 8.28px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 11.44px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "5",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan6 = frame {
+                    width: 11px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 11px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 14.54px,
+                        fill: statePaint.colors.tone-177926a490118b,
+                        contents: "%",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerSlider = frame {
+            width: 560px,
+            height: 130.66px,
+            layout: {stack: {direction: .column}},
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 9px,
+            children: layerSvg,
+
+            layerSvg = frame {
+              width: 560px,
+              height: 130.66px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.light,
+                contents: artcfff7fc70e1961
+              }
+
+              darkArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.dark,
+                contents: arte69b2c4b6d1138
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 560px,
+          height: 37.97px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 315.66px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Fewer spoiled sheets is favorable. Runs 08–14:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 293.66px,
+            top: 1px,
+            width: 111.12px,
+            fill: palette.semantic.muted-foreground,
+            contents: "8, 7, 9, 6, 6, 4, 3",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 588.2px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sheets. Scrub the plot to\ninspect each labelled run.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 614px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Spoiled sheets per proof run, explore values",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Puntero encima · Spoiled sheets per proof run, explore values",
+    meta: {
+      source: "browser-hover",
+      state: "hover-spoiled-sheets-per-proof-run-explore-values-0",
+      variant: "motion-sparkline",
+      viewport: "860"
+    },
+    width: 614px,
+    height: 354.16px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 574px,
+      height: 314.16px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaSpoiledSheetsEdition08,
+
+      layerCordobaSpoiledSheetsEdition08 = frame {
+        width: 560px,
+        height: 300.16px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerSpoiledSheetsPerProofRun3Sheets625, layerP],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 560px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 560px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 255.17px,
+              fill: palette.semantic.foreground,
+              contents: "Spoiled sheets · edition 08",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerSpoiledSheetsPerProofRun3Sheets625 = frame {
+          width: 560px,
+          height: 174.34px,
+          layout: {stack: {direction: .column, item-gap: 15px}},
+          children: [layerFigcaption, layerSlider],
+
+          layerFigcaption = frame {
+            width: 560px,
+            height: 28.69px,
+            layout: {stack: {item-gap: 10px}},
+            children: [alignLayerSpan, layerStrong, alignLayerSmall],
+
+            alignLayerSpan = frame {
+              width: 376.45px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [3px, 0px, 0px],
+              children: layerSpan
+            }
+
+            alignLayerSmall = frame {
+              width: 87.86px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              padding: [5px, 0px, 0px],
+              children: layerSmall
+            }
+
+            layerSpan = frame {
+              width: 376.45px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 201.52px,
+                height: 23.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 201.52px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 201.52px,
+                    height: 23.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 201.52px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        meta: {sourceWeight: 400},
+                        width: 223.52px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "Spoiled sheets per proof run",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerStrong = frame {
+              width: 75.69px,
+              height: 28.69px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 75.69px,
+                height: 28.69px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 75.69px,
+                  height: 28.69px,
+                  layout: {stack: {}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 16.44px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 16.44px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 20.74px,
+                        fill: palette.semantic.foreground,
+                        contents: "6 ",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 59.25px,
+                    height: 28.69px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 59.25px,
+                      height: 28.69px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 69.55px,
+                        fill: palette.semantic.foreground,
+                        contents: "sheets",
+                        font-size: layoutRoles.typeSize.default-860-lg,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSmall = frame {
+              width: 87.86px,
+              height: 20.34px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 39.89px,
+                height: 20.34px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 39.89px,
+                  height: 20.34px,
+                  layout: {stack: {}},
+                  children: [layerSpan, layerSpan2],
+
+                  layerSpan = frame {
+                    width: 27.81px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 27.81px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 33.7px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "Run ",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    width: 12.08px,
+                    height: 20.34px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 12.08px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 15.77px,
+                        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                        contents: "11",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerSlider = frame {
+            width: 560px,
+            height: 130.66px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 9px,
+            children: layerSvg,
+
+            layerSvg = frame {
+              width: 560px,
+              height: 130.66px,
+              children: [lightArtwork, darkArtwork],
+
+              lightArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.light,
+                contents: artb8529a0d35229b
+              }
+
+              darkArtwork = asset {
+                width: 560px,
+                height: 130.66px,
+                opacity: statePaint.artwork.dark,
+                contents: art56190b59d1036e
+              }
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 560px,
+          height: 37.97px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 315.66px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Fewer spoiled sheets is favorable. Runs 08–14:",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 293.66px,
+            top: 1px,
+            width: 111.12px,
+            fill: palette.semantic.muted-foreground,
+            contents: "8, 7, 9, 6, 6, 4, 3",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 1px,
+            width: 588.2px,
+            fill: palette.semantic.muted-foreground,
+            contents: "sheets. Scrub the plot to\ninspect each labelled run.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.4
+          }
+        }
+      }
+    }
+  }
+}

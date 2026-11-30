@@ -1,0 +1,535 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/06-feedback/badge.elyx" as library
+import "tokens/state-colors.elyx" as statePaint
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineBadgeDemo,
+    specimenBaselineBadgeSecondary,
+    specimenBaselineBadgeOutline,
+    specimenBaselineBadgeDestructive,
+    specimenMotionBadge
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Badge",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineBadgeDemo = frame {
+  title: "Styles",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Styles",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 477.64px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBadgeDemo {}
+}
+
+specimenBaselineBadgeSecondary = frame {
+  title: "Secondary",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Secondary",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBadgeSecondary {}
+}
+
+specimenBaselineBadgeOutline = frame {
+  title: "Outline",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Outline",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBadgeOutline {}
+}
+
+specimenBaselineBadgeDestructive = frame {
+  title: "Destructive",
+  min-width: 440px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Destructive",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineBadgeDestructive {}
+}
+
+specimenMotionBadge = frame {
+  title: "Animated label and tone",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Animated label and tone",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionBadge {}
+
+  stateCaption2 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Insignia de prueba verificada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Insignia de prueba verificada",
+    meta: {
+      source: "recipe",
+      state: "checked",
+      variant: "motion-badge",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 145px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 105px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: 448px,
+        height: 91px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerDiv, layerButton],
+
+        layerDiv = frame {
+          width: 448px,
+          height: 26px,
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [layerSpan, layerBadge],
+
+          layerSpan = frame {
+            width: 93.52px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 108.61px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof / 10",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerBadge = frame {
+            width: 77.45px,
+            height: 26px,
+            layout: {stack: {direction: .column}},
+            fill: statePaint.colors.tone-4e26c8cc015033,
+            border: statePaint.colors.tone-169d6a0e989b4a,
+            corner-radius: 999px,
+            overflow: .clip,
+            padding: [6.22px, 0px, 0px, 11px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 55.45px,
+              height: 13.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 55.45px,
+                height: 13.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 55.45px,
+                  height: 13.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 55.45px,
+                    height: 13.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 65.21px,
+                      fill: statePaint.colors.tone-177926a490118b,
+                      contents: "Checked",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium",
+                      letter-spacing: -1%
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 172.59px],
+          children: layerText,
+
+          layerText = text {
+            width: 119.2px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reopen check",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 502px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Mark checked",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Mark checked",
+    meta: {
+      source: "browser-focus",
+      state: "focus-mark-checked-0",
+      variant: "motion-badge",
+      viewport: "860"
+    },
+    width: 502px,
+    height: 145px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 462px,
+      height: 105px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: 448px,
+        height: 91px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerDiv, layerButton],
+
+        layerDiv = frame {
+          width: 448px,
+          height: 26px,
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [layerSpan, layerBadge],
+
+          layerSpan = frame {
+            width: 93.52px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 108.61px,
+              fill: palette.semantic.foreground,
+              contents: "Ink proof / 10",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerBadge = frame {
+            width: 85.75px,
+            height: 26px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.secondary,
+            border: palette.semantic.border,
+            corner-radius: 999px,
+            overflow: .clip,
+            padding: [6.22px, 0px, 0px, 11px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 63.75px,
+              height: 13.56px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 63.75px,
+                height: 13.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 63.75px,
+                  height: 13.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 63.75px,
+                    height: 13.56px,
+                    children: layerText,
+
+                    layerText = text {
+                      left: 0px,
+                      top: -2px,
+                      width: 74.68px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: "Unverified",
+                      font-size: layoutRoles.typeSize.default-860-xs,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium",
+                      letter-spacing: -1%
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 448px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: {
+            color: palette.semantic.ring,
+            width: layoutRoles.focus.outline-width,
+            position: .outside
+          },
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 172.69px],
+          children: layerText,
+
+          layerText = text {
+            width: 119px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Mark checked",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}

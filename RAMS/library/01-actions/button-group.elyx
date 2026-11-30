@@ -1,0 +1,1299 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/0dda14a0db5f98.svg" as art75e8ee43e0e269
+import "resources/assets/catalog/vectors/ca36032a5ee2f7.svg" as arta68dfd88e132ab
+import "resources/assets/catalog/vectors/0dedf172a88d12.svg" as artca1948eaa17219
+import "resources/assets/catalog/vectors/9e5bc444369830.svg" as arte08b6d78c25b79
+import "resources/assets/catalog/vectors/52ceda27db4d49.svg" as artf44fd3ebd64658
+
+// Button Group
+export baselineButtonGroupDemo = frame {
+  title: "Joined actions with undo",
+  meta: {family: "button-group", variant: "baseline-button-group-demo"},
+  left: 48px,
+  top: 84px,
+  width: 688px,
+  height: 188.88px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 140.88px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [layerScrollArea, layerCurrentEdition],
+
+      layerScrollArea = frame {
+        title: "scroll-area",
+        width: 640px,
+        height: 73.5px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerScrollAreaViewport,
+
+        layerScrollAreaViewport = frame {
+          title: "scroll-area-viewport",
+          width: 640px,
+          height: 73.5px,
+          layout: {stack: {direction: .column}},
+          overflow: .clip,
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 237.13px,
+              height: 73.5px,
+              layout: {stack: {direction: .column}},
+              padding: [8px, 0px, 0px, 8px],
+              children: layerButtonGroup,
+
+              layerButtonGroup = frame {
+                title: "button-group",
+                width: 221.13px,
+                height: 45px,
+                layout: {stack: {}},
+                children: [layerButton, layerToggle, layerButton2],
+
+                layerButton = frame {
+                  width: 45px,
+                  height: 45px,
+                  opacity: 0.5,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  border: palette.semantic.border,
+                  corner-radius: [18px, 0px, 0px, 18px],
+                  padding: [14.72px, 0px, 0px, 14.72px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: arte08b6d78c25b79
+                  }
+                }
+
+                layerToggle = frame {
+                  title: "toggle",
+                  width: 87.97px,
+                  height: 45px,
+                  layout: {stack: {direction: .column}},
+                  border: palette.semantic.border,
+                  padding: [12.61px, 0px, 0px, 13.44px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 77.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "Shortlist",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerButton2 = frame {
+                  width: 88.16px,
+                  height: 45px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  border: palette.semantic.border,
+                  corner-radius: [0px, 18px, 18px, 0px],
+                  padding: [12.61px, 0px, 0px, 16.56px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 69.69px,
+                    fill: palette.semantic.foreground,
+                    contents: "Archive",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerCurrentEdition = frame {
+        title: "Current edition",
+        width: 640px,
+        height: 51.38px,
+        layout: {stack: {direction: .column}},
+        children: [layerH3, layerP],
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 115.02px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 145.41px,
+            fill: palette.semantic.foreground,
+            contents: "Not shortlisted",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 116.59px,
+            top: 2px,
+            width: 12.84px,
+            fill: palette.semantic.foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 129.48px,
+            top: 2px,
+            width: 170.31px,
+            fill: palette.semantic.foreground,
+            contents: "In the print queue",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonGroupSize = frame {
+  title: "Small, default and large controls",
+  meta: {family: "button-group", variant: "baseline-button-group-size"},
+  left: 48px,
+  top: 360.88px,
+  width: 688px,
+  height: 160.19px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 112.19px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerScrollArea,
+
+    layerScrollArea = frame {
+      title: "scroll-area",
+      width: 640px,
+      height: 112.19px,
+      layout: {stack: {direction: .column}},
+      overflow: .clip,
+      children: layerScrollAreaViewport,
+
+      layerScrollAreaViewport = frame {
+        title: "scroll-area-viewport",
+        width: 640px,
+        height: 112.19px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: 112.19px,
+            layout: {stack: {direction: .column}},
+            padding: [8px, 0px, 0px, 8px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 624px,
+              height: .auto,
+              layout: {stack: {item-gap: 24px}},
+              children: [layerDiv, layerDiv2, layerDiv3],
+
+              layerDiv = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column, item-gap: 8px}},
+                children: [layerP, layerButtonGroup],
+
+                layerP = frame {
+                  width: 42.92px,
+                  height: 25.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 54.79px,
+                    fill: palette.semantic.foreground,
+                    contents: "Small",
+                    font-size: layoutRoles.typeSize.default-860-base,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerButtonGroup = frame {
+                  title: "button-group",
+                  width: 128.03px,
+                  height: 40.91px,
+                  layout: {stack: {}},
+                  padding: 0px,
+                  children: [layerButton, layerButtonGroupText, layerButton2],
+
+                  layerButton = frame {
+                    width: 40.13px,
+                    height: 40.91px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [18px, 0px, 0px, 18px],
+                    padding: [10.56px, 0px, 0px, 16.56px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 10.61px,
+                      fill: palette.semantic.foreground,
+                      contents: "-",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerButtonGroupText = frame {
+                    title: "button-group-text",
+                    width: 46.3px,
+                    height: 40.91px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.muted,
+                    border: palette.semantic.border,
+                    padding: [8.78px, 0px, 0px, 15px],
+                    children: layerSmallCount,
+
+                    layerSmallCount = frame {
+                      title: "Small count",
+                      width: 16.3px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 22.05px,
+                        fill: palette.semantic.foreground,
+                        contents: "12",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+
+                  layerButton2 = frame {
+                    width: 41.61px,
+                    height: 40.91px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [0px, 18px, 18px, 0px],
+                    padding: [10.56px, 0px, 0px, 16.56px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 12.43px,
+                      fill: palette.semantic.foreground,
+                      contents: "+",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+
+              layerDiv2 = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column, item-gap: 8px}},
+                children: [layerP, layerButtonGroup],
+
+                layerP = frame {
+                  width: 56.58px,
+                  height: 25.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 71.59px,
+                    fill: palette.semantic.foreground,
+                    contents: "Default",
+                    font-size: layoutRoles.typeSize.default-860-base,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerButtonGroup = frame {
+                  title: "button-group",
+                  width: 128.03px,
+                  height: 45px,
+                  layout: {stack: {}},
+                  padding: 0px,
+                  children: [layerButton, layerButtonGroupText, layerButton2],
+
+                  layerButton = frame {
+                    width: 40.13px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [18px, 0px, 0px, 18px],
+                    padding: [12.61px, 0px, 0px, 16.56px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 10.61px,
+                      fill: palette.semantic.foreground,
+                      contents: "-",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerButtonGroupText = frame {
+                    title: "button-group-text",
+                    width: 46.3px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.muted,
+                    border: palette.semantic.border,
+                    padding: [10.83px, 0px, 0px, 15px],
+                    children: layerDefaultCount,
+
+                    layerDefaultCount = frame {
+                      title: "Default count",
+                      width: 16.3px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 22.05px,
+                        fill: palette.semantic.foreground,
+                        contents: "12",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+
+                  layerButton2 = frame {
+                    width: 41.61px,
+                    height: 45px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [0px, 18px, 18px, 0px],
+                    padding: [12.61px, 0px, 0px, 16.57px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 12.43px,
+                      fill: palette.semantic.foreground,
+                      contents: "+",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+
+              layerDiv3 = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column, item-gap: 8px}},
+                children: [layerP, layerButtonGroup],
+
+                layerP = frame {
+                  width: 44.58px,
+                  height: 25.69px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 56.83px,
+                    fill: palette.semantic.foreground,
+                    contents: "Large",
+                    font-size: layoutRoles.typeSize.default-860-base,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerButtonGroup = frame {
+                  title: "button-group",
+                  width: 128.03px,
+                  height: 50px,
+                  layout: {stack: {}},
+                  padding: 0px,
+                  children: [layerButton, layerButtonGroupText, layerButton2],
+
+                  layerButton = frame {
+                    width: 40.13px,
+                    height: 50px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [18px, 0px, 0px, 18px],
+                    padding: [15.11px, 0px, 0px, 16.57px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 10.61px,
+                      fill: palette.semantic.foreground,
+                      contents: "-",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+
+                  layerButtonGroupText = frame {
+                    title: "button-group-text",
+                    width: 46.3px,
+                    height: 50px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.muted,
+                    border: palette.semantic.border,
+                    padding: [13.33px, 0px, 0px, 15px],
+                    children: layerLargeCount,
+
+                    layerLargeCount = frame {
+                      title: "Large count",
+                      width: 16.3px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 22.05px,
+                        fill: palette.semantic.foreground,
+                        contents: "12",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+
+                  layerButton2 = frame {
+                    width: 41.61px,
+                    height: 50px,
+                    layout: {stack: {direction: .column}},
+                    fill: palette.semantic.background,
+                    border: palette.semantic.border,
+                    corner-radius: [0px, 18px, 18px, 0px],
+                    padding: [15.11px, 0px, 0px, 16.57px],
+                    children: layerText,
+
+                    layerText = text {
+                      width: 12.43px,
+                      fill: palette.semantic.foreground,
+                      contents: "+",
+                      font-size: layoutRoles.typeSize.default-860-sm,
+                      font-family: layoutRoles.typeFamily.interface,
+                      font-style: "Medium"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonGroupOrientation = frame {
+  title: "Vertical group",
+  meta: {family: "button-group", variant: "baseline-button-group-orientation"},
+  left: 819px,
+  top: 360.88px,
+  width: 280px,
+  height: 212.59px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 110.05px],
+  children: specimen,
+
+  specimen = frame {
+    width: 59.91px,
+    height: 164.59px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [layerP, layerButtonGroup],
+
+      layerP = frame {
+        width: 59.91px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 75.69px,
+          fill: palette.semantic.foreground,
+          contents: "Vertical",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerButtonGroup = frame {
+        title: "button-group",
+        width: 46.3px,
+        height: 130.91px,
+        layout: {stack: {direction: .column}},
+        padding: 0px,
+        children: [layerButton, layerButtonGroupText, layerButton2],
+
+        layerButton = frame {
+          width: 46.3px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: [18px, 18px, 0px, 0px],
+          padding: [12.61px, 0px, 0px, 19.64px],
+          children: layerText,
+
+          layerText = text {
+            width: 10.61px,
+            fill: palette.semantic.foreground,
+            contents: "-",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerButtonGroupText = frame {
+          title: "button-group-text",
+          width: 46.3px,
+          height: 40.91px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          padding: [8.78px, 0px, 0px, 15px],
+          children: layerVerticalCount,
+
+          layerVerticalCount = frame {
+            title: "Vertical count",
+            width: 16.3px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 22.05px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerButton2 = frame {
+          width: 46.3px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: [0px, 0px, 18px, 18px],
+          padding: [12.61px, 0px, 0px, 18.9px],
+          children: layerText,
+
+          layerText = text {
+            width: 12.43px,
+            fill: palette.semantic.foreground,
+            contents: "+",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonGroupDropdown = frame {
+  title: "Group with dropdown menu",
+  meta: {family: "button-group", variant: "baseline-button-group-dropdown"},
+  left: 48px,
+  top: 661.47px,
+  width: 688px,
+  height: 188.88px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 140.88px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [layerScrollArea, layerProofTrayRecord],
+
+      layerScrollArea = frame {
+        title: "scroll-area",
+        width: 640px,
+        height: 73.5px,
+        layout: {stack: {direction: .column}},
+        overflow: .clip,
+        children: layerScrollAreaViewport,
+
+        layerScrollAreaViewport = frame {
+          title: "scroll-area-viewport",
+          width: 640px,
+          height: 73.5px,
+          layout: {stack: {direction: .column}},
+          overflow: .clip,
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 253.7px,
+              height: 73.5px,
+              layout: {stack: {direction: .column}},
+              padding: [8px, 0px, 0px, 8px],
+              children: layerButtonGroup,
+
+              layerButtonGroup = frame {
+                title: "button-group",
+                width: 237.7px,
+                height: 45px,
+                layout: {stack: {}},
+                children: [layerButton, layerButton2, layerButton3],
+
+                layerButton = frame {
+                  width: 56px,
+                  height: 45px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  border: palette.semantic.border,
+                  corner-radius: [18px, 0px, 0px, 18px],
+                  padding: [12.61px, 0px, 0px, 16.56px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 30.14px,
+                    fill: palette.semantic.foreground,
+                    contents: "Pin",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerButton2 = frame {
+                  width: 90.14px,
+                  height: 45px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  border: palette.semantic.border,
+                  padding: [12.61px, 0px, 0px, 16.56px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 72.13px,
+                    fill: palette.semantic.foreground,
+                    contents: "Options",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+
+                layerButton3 = frame {
+                  width: 91.56px,
+                  height: 45px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.background,
+                  border: palette.semantic.border,
+                  corner-radius: [0px, 18px, 18px, 0px],
+                  padding: [12.61px, 0px, 0px, 16.56px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 73.88px,
+                    fill: palette.semantic.foreground,
+                    contents: "Remove",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerProofTrayRecord = frame {
+        title: "Proof tray record",
+        width: 640px,
+        height: 51.38px,
+        layout: {stack: {direction: .column}},
+        children: [layerH3, layerP],
+
+        layerH3 = frame {
+          width: 640px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 95.21px,
+            fill: palette.semantic.foreground,
+            contents: "Patio / 07",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3, layerText4, layerText5],
+
+          layerText = text {
+            left: 0px,
+            top: 2px,
+            width: 68.19px,
+            fill: palette.semantic.foreground,
+            contents: "Cotton",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            left: 53.81px,
+            top: 2px,
+            width: 17.85px,
+            fill: palette.semantic.foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            left: 66.7px,
+            top: 2px,
+            width: 117.89px,
+            fill: palette.semantic.foreground,
+            contents: "Loose proof",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText4 = text {
+            left: 160.92px,
+            top: 2px,
+            width: 12.84px,
+            fill: palette.semantic.foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText5 = text {
+            left: 173.81px,
+            top: 2px,
+            width: 108.94px,
+            fill: palette.semantic.foreground,
+            contents: "Not pinned",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionButtonGroup = frame {
+  title: "Collapsing labels and selection menu",
+  meta: {family: "button-group", variant: "motion-button-group"},
+  left: 819px,
+  top: 661.47px,
+  width: 496px,
+  height: 350.66px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 302.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 15px}
+      },
+      children: [layerHeader, layerDiv, layerSheet1NORTERiverWalk, layerStatus],
+
+      layerHeader = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 169.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Print room / Argentina",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 252.02px,
+            fill: palette.semantic.foreground,
+            contents: "Rosario / wayfinding sheets",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 448px,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [0px, 0px, 0px, 56.86px],
+        children: layerButtonGroup,
+
+        layerButtonGroup = frame {
+          title: "button-group",
+          width: 334.28px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [1px, 0px, 0px, 1px],
+          children: [layerButton, layerButton2, layerDropdownMenuTrigger],
+
+          layerButton = frame {
+            width: 160.69px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [13.5px, 0px, 0px, 14px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              opacity: 0.4,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: .auto,
+                    layout: {stack: {item-gap: 10px}},
+                    padding: 0px,
+                    children: [layerSpan, layerSpan2],
+
+                    layerSpan = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerSvg,
+
+                      layerSvg = asset {
+                        width: 16px,
+                        height: 16px,
+                        fill: palette.semantic.foreground,
+                        contents: art75e8ee43e0e269
+                      }
+                    }
+
+                    layerSpan2 = frame {
+                      width: 106.69px,
+                      height: 15.56px,
+                      children: layerText,
+
+                      layerText = text {
+                        left: 0px,
+                        top: -2px,
+                        width: 133.23px,
+                        fill: palette.semantic.foreground,
+                        contents: "Previous sheet",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              left: 79.84px,
+              top: 21px,
+              width: 1px,
+              height: 1px,
+              ignore-stack: .true,
+              overflow: .clip,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -2px,
+                width: 133.23px,
+                fill: palette.semantic.foreground,
+                contents: "Previous sheet",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerButton2 = frame {
+            width: 132.59px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [13.5px, 0px, 0px, 14px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: .auto,
+                    layout: {stack: {item-gap: 10px}},
+                    padding: 0px,
+                    children: [layerSpan, layerSpan2],
+
+                    layerSpan = frame {
+                      width: .auto,
+                      height: .auto,
+                      layout: {stack: {direction: .column}},
+                      children: layerSvg,
+
+                      layerSvg = asset {
+                        width: 16px,
+                        height: 16px,
+                        fill: palette.semantic.foreground,
+                        contents: artca1948eaa17219
+                      }
+                    }
+
+                    layerSpan2 = frame {
+                      width: 78.59px,
+                      height: 15.56px,
+                      children: layerText,
+
+                      layerText = text {
+                        left: 0px,
+                        top: -2px,
+                        width: 98.67px,
+                        fill: palette.semantic.foreground,
+                        contents: "Next sheet",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Medium"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              left: 65.79px,
+              top: 21px,
+              width: 1px,
+              height: 1px,
+              ignore-stack: .true,
+              overflow: .clip,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -2px,
+                width: 98.67px,
+                fill: palette.semantic.foreground,
+                contents: "Next sheet",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerDropdownMenuTrigger = frame {
+            title: "dropdown-menu-trigger",
+            width: 39px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            padding: [13.5px, 0px, 0px, 11.5px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 16px,
+                height: 16px,
+                fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                contents: arta68dfd88e132ab
+              }
+            }
+          }
+        }
+      }
+
+      layerSheet1NORTERiverWalk = asset {
+        width: 240px,
+        height: 144px,
+        fill: palette.semantic.foreground,
+        contents: artf44fd3ebd64658
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 448px,
+        height: 18.98px,
+        children: [
+          layerText,
+          layerText2,
+          layerText3,
+          layerText4,
+          layerText5,
+          layerText6
+        ],
+
+        layerText = text {
+          left: 0px,
+          top: 1px,
+          width: 50.45px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Sheet",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 39.39px,
+          top: 1px,
+          width: 9.18px,
+          fill: palette.semantic.muted-foreground,
+          contents: "1",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 45.23px,
+          top: 1px,
+          width: 25.57px,
+          fill: palette.semantic.muted-foreground,
+          contents: "of",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText4 = text {
+          left: 64.39px,
+          top: 1px,
+          width: 12.18px,
+          fill: palette.semantic.muted-foreground,
+          contents: "3",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText5 = text {
+          left: 72.67px,
+          top: 1px,
+          width: 14.57px,
+          fill: palette.semantic.muted-foreground,
+          contents: "·",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText6 = text {
+          left: 82.89px,
+          top: 1px,
+          width: 79.47px,
+          fill: palette.semantic.muted-foreground,
+          contents: "River walk",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

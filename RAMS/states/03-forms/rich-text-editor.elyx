@@ -1,0 +1,2316 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/elevation.elyx" as elevation
+import "resources/assets/states/rich-editor-unlink.svg" as editorIconUnlink
+import "resources/assets/states/rich-editor-text.svg" as editorIconText
+import "resources/assets/states/45e3c58c4fe57c.svg" as editorIconHeadingOne
+import "resources/assets/states/158908669c48ba.svg" as editorIconHeadingTwo
+import "resources/assets/states/rich-editor-headingThree.svg" as editorIconHeadingThree
+import "resources/assets/states/rich-editor-bullets.svg" as editorIconBullets
+import "resources/assets/states/rich-editor-numbered.svg" as editorIconNumbered
+import "resources/assets/states/73a0e9328eb19e.svg" as editorIconQuote
+import "resources/assets/states/rich-editor-code.svg" as editorIconCode
+import "resources/assets/catalog/vectors/4da29b2d9969ba.svg" as editorIconDivider
+import "library/03-forms/rich-text-editor.elyx" as library
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/2563271ef21adc.svg" as art2563271ef21adc
+import "resources/assets/states/3b7acc0b188077.svg" as art3b7acc0b188077
+import "resources/assets/states/43d4217f94c8de.svg" as art43d4217f94c8de
+import "resources/assets/states/94f2e694a2dbe0.svg" as art94f2e694a2dbe0
+import "resources/assets/states/c1c180693fc830.svg" as artc1c180693fc830
+import "resources/assets/states/c69175323a9d54.svg" as artc69175323a9d54
+import "resources/assets/states/d63302c987d6c0.svg" as artd63302c987d6c0
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionRichTextEditor
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Rich Text Editor",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionRichTextEditor = frame {
+  title: "Formatting, history and Markdown",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 60px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  slashMenuExamples = frame {
+    layout: {stack: {item-gap: 72px}},
+    children: [slashOpen, slashNavigation, slashOpenMobile]
+  }
+
+  slashSearchExamples = frame {
+    layout: {stack: {item-gap: 72px}},
+    children: [slashFiltered, slashNoMatch]
+  }
+
+  blockHistoryExamples = frame {
+    layout: {stack: {item-gap: 72px}},
+    children: [dividerApplied, dividerUndone]
+  }
+
+  linkExamples = frame {
+    layout: {stack: {item-gap: 72px}},
+    children: [linkApplied, linkEditing, linkRemoved]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [
+      stateRow1,
+      stateSpecimen3,
+      slashMenuExamples,
+      slashSearchExamples,
+      blockHistoryExamples,
+      linkExamples,
+      emptyDraft
+    ]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Formatting, history and Markdown",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 668px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionRichTextEditor {}
+
+  stateCaption2 = text {
+    width: 674px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Selección en negrita · Markdown actualizado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Selección en negrita · Markdown actualizado",
+    meta: {
+      source: "recipe",
+      state: "formatted",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+    width: 674px,
+    height: 543.84px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 634px,
+      height: 503.84px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioEdition18WorkingProofNotes,
+
+      layerRosarioEdition18WorkingProofNotes = frame {
+        width: 620px,
+        height: 489.84px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerStatus, layerDiv2, layerP],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.12px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 55.44px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 620px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 297.97px,
+              fill: palette.semantic.foreground,
+              contents: "Edition 18 · working proof notes",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 620px,
+          height: 162.77px,
+          children: [layerP, layerTextbox, layerToolbar],
+
+          layerP = frame {
+            left: 0px,
+            top: 0px,
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 284.42px,
+              fill: statePaint.colors.tone-6c20b0da1c9ec2,
+              contents: "Edit the text. Select a passage to format it.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerTextbox = frame {
+            left: 0px,
+            top: 33.99px,
+            width: 620px,
+            height: 128.78px,
+            layout: {stack: {direction: .column}},
+            border: {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            },
+            corner-radius: 10px,
+            padding: [2px, 0px, 0px],
+            children: [layerH2, layoutGap1, layerP, layerUl],
+
+            layoutGap1 = frame {
+              width: 0px,
+              height: 7.7px
+            }
+
+            layerH2 = frame {
+              width: 620px,
+              height: 28.91px,
+              layout: {stack: {direction: .column}},
+              children: layerText,
+
+              layerText = text {
+                width: 255.34px,
+                fill: palette.semantic.foreground,
+                contents: "Edition 18 · proof notes",
+                font-size: layoutRoles.typeSize.default-860-xl,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -2%
+              }
+            }
+
+            layerP = frame {
+              width: 620px,
+              height: 28.25px,
+              children: [layerText, layerStrong],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                left: 0px,
+                top: 4px,
+                width: 329.89px,
+                fill: palette.semantic.foreground,
+                contents: "Trim to 210 × 297 mm after the second ",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerStrong = frame {
+                left: 307.89px,
+                top: 4px,
+                width: 42.72px,
+                height: 20px,
+                layout: {stack: {direction: .column}},
+                children: layerText,
+
+                layerText = text {
+                  width: 50.7px,
+                  fill: palette.semantic.foreground,
+                  contents: "pass.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "SemiBold"
+                }
+              }
+            }
+
+            layerUl = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 3.42px}},
+              padding: [0px, 0px, 0px, 24.83px],
+              children: [layerLi, layerLi2],
+
+              layerLi = frame {
+                width: 100%,
+                height: 28.25px,
+                layout: {stack: {direction: .column}},
+                padding: [4px, 0px, 0px, 3.42px],
+                children: layerStrong,
+
+                layerStrong = frame {
+                  width: 203.09px,
+                  height: 20px,
+                  layout: {stack: {direction: .column}},
+                  children: layerText,
+
+                  layerText = text {
+                    width: 225.09px,
+                    fill: palette.semantic.foreground,
+                    contents: "Check registration marks",
+                    font-size: layoutRoles.typeSize.default-860-base,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "SemiBold"
+                  }
+                }
+              }
+
+              layerLi2 = frame {
+                width: 100%,
+                height: 28.25px,
+                layout: {stack: {direction: .column}},
+                padding: [4px, 0px, 0px, 3.42px],
+                children: layerStrong,
+
+                layerStrong = frame {
+                  width: 236.53px,
+                  height: 20px,
+                  layout: {stack: {direction: .column}},
+                  children: layerText,
+
+                  layerText = text {
+                    width: 258.53px,
+                    fill: palette.semantic.foreground,
+                    contents: "Confirm paper grain direction",
+                    font-size: layoutRoles.typeSize.default-860-base,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "SemiBold"
+                  }
+                }
+              }
+            }
+          }
+
+          layerToolbar = frame {
+            left: 177.91px,
+            top: 28.6px,
+            width: 289px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.card,
+            border: palette.semantic.border,
+            shadow: [
+              {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 4.5%),
+                  offset: point(0px, 3px),
+                  blur-radius: 10px,
+                  spread: 0px
+                }
+              },
+              {
+                drop-shadow: {
+                  color: statePaint.colors.tone-f5fc0cc835b6fc,
+                  offset: point(0px, 20px),
+                  blur-radius: 48px,
+                  spread: 0px
+                }
+              }
+            ],
+            corner-radius: 26px,
+            overflow: .clip,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 289px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerDiv,
+
+              layerDiv = frame {
+                width: 289px,
+                height: 40px,
+                layout: {stack: {item-gap: 2px}},
+                padding: [4px, 0px, 0px, 4px],
+                children: [
+                  layerBold,
+                  layerItalic,
+                  layerStrikethrough,
+                  layerInlineCode,
+                  layerLink,
+                  layerSpan
+                ],
+
+                layerBold = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.secondary,
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.foreground,
+                    contents: art43d4217f94c8de
+                  }
+                }
+
+                layerItalic = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: art2563271ef21adc
+                  }
+                }
+
+                layerStrikethrough = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: artc69175323a9d54
+                  }
+                }
+
+                layerInlineCode = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: art94f2e694a2dbe0
+                  }
+                }
+
+                layerLink = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: art3b7acc0b188077
+                  }
+                }
+
+                layerSpan = frame {
+                  width: 111px,
+                  height: 32px,
+                  layout: {stack: {align-items: .center}},
+                  padding: [0px, 0px, 0px, 4px],
+                  children: [
+                    layerSpan,
+                    layoutGap1,
+                    layerHeading1,
+                    layoutGap2,
+                    layerHeading2,
+                    layoutGap3,
+                    layerQuote
+                  ],
+
+                  layoutGap1 = frame {
+                    width: 6px,
+                    height: 0px
+                  }
+
+                  layoutGap2 = frame {
+                    width: 2px,
+                    height: 0px
+                  }
+
+                  layoutGap3 = frame {
+                    width: 2px,
+                    height: 0px
+                  }
+
+                  layerSpan = frame {
+                    width: 1px,
+                    height: 18px,
+                    fill: palette.semantic.border
+                  }
+
+                  layerHeading1 = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [8px, 0px, 0px, 8px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: editorIconHeadingOne
+                    }
+                  }
+
+                  layerHeading2 = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [8px, 0px, 0px, 8px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: editorIconHeadingTwo
+                    }
+                  }
+
+                  layerQuote = frame {
+                    width: 32px,
+                    height: 32px,
+                    layout: {stack: {direction: .column}},
+                    corner-radius: 18px,
+                    padding: [8px, 0px, 0px, 8px],
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                      contents: editorIconQuote
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 478.58px,
+            fill: palette.semantic.muted-foreground,
+            contents: "123 characters in the current local draft · undo available · redo unavailable.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.01px}},
+          children: [layerP, layerPre],
+
+          layerP = frame {
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 134.67px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Current Markdown",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerPre = frame {
+            width: 620px,
+            height: 138.28px,
+            layout: {stack: {direction: .column}},
+            padding: [3px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 620px,
+              fill: palette.semantic.foreground,
+              contents: "## Edition 18 · proof notes\nTrim to 210 × 297 mm after the second **pass.**\n- **Check registration marks**\n- **Confirm paper grain direction**",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular",
+              line-height: 1.7
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 393.06px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Editing is local to this preview; no note is uploaded or saved.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 674px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Editor de enlace abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Editor de enlace abierto",
+    meta: {
+      source: "recipe",
+      state: "link-editor",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+    width: 674px,
+    height: 543.84px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 634px,
+      height: 503.84px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioEdition18WorkingProofNotes,
+
+      layerRosarioEdition18WorkingProofNotes = frame {
+        width: 620px,
+        height: 489.84px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerHeader, layerDiv, layerStatus, layerDiv2, layerP],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.12px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 55.44px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 620px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 297.97px,
+              fill: palette.semantic.foreground,
+              contents: "Edition 18 · working proof notes",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 620px,
+          height: 162.77px,
+          children: [layerP, layerTextbox, layerToolbar],
+
+          layerP = frame {
+            left: 0px,
+            top: 0px,
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 284.42px,
+              fill: statePaint.colors.tone-6c20b0da1c9ec2,
+              contents: "Edit the text. Select a passage to format it.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerTextbox = frame {
+            left: 0px,
+            top: 33.99px,
+            width: 620px,
+            height: 128.78px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: [layerH2, layoutGap1, layerP, layerUl],
+
+            layoutGap1 = frame {
+              width: 0px,
+              height: 7.7px
+            }
+
+            layerH2 = frame {
+              width: 620px,
+              height: 28.91px,
+              layout: {stack: {direction: .column}},
+              children: layerText,
+
+              layerText = text {
+                width: 255.34px,
+                fill: palette.semantic.foreground,
+                contents: "Edition 18 · proof notes",
+                font-size: layoutRoles.typeSize.default-860-xl,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -2%
+              }
+            }
+
+            layerP = frame {
+              width: 620px,
+              height: 28.25px,
+              layout: {stack: {direction: .column}},
+              padding: [4px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 370.92px,
+                fill: palette.semantic.foreground,
+                contents: "Trim to 210 × 297 mm after the second pass.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerUl = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 3.42px}},
+              padding: [0px, 0px, 0px, 24.83px],
+              children: [layerLi, layerLi2],
+
+              layerLi = frame {
+                width: 100%,
+                height: 28.25px,
+                layout: {stack: {direction: .column}},
+                padding: [4px, 0px, 0px, 3.42px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 218.3px,
+                  fill: palette.semantic.foreground,
+                  contents: "Check registration marks",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerLi2 = frame {
+                width: 100%,
+                height: 28.25px,
+                layout: {stack: {direction: .column}},
+                padding: [4px, 0px, 0px, 3.42px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 252.38px,
+                  fill: palette.semantic.foreground,
+                  contents: "Confirm paper grain direction",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+
+          layerToolbar = frame {
+            left: 164.41px,
+            top: 28.6px,
+            width: 316px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.card,
+            border: palette.semantic.border,
+            shadow: [
+              {
+                drop-shadow: {
+                  color: rgb(0%, 0%, 0%, 4.5%),
+                  offset: point(0px, 3px),
+                  blur-radius: 10px,
+                  spread: 0px
+                }
+              },
+              {
+                drop-shadow: {
+                  color: statePaint.colors.tone-f5fc0cc835b6fc,
+                  offset: point(0px, 20px),
+                  blur-radius: 48px,
+                  spread: 0px
+                }
+              }
+            ],
+            corner-radius: 26px,
+            overflow: .clip,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 316px,
+              height: 40px,
+              layout: {stack: {direction: .column}},
+              children: layerForm,
+
+              layerForm = frame {
+                width: 316px,
+                height: 40px,
+                layout: {stack: {item-gap: 2px}},
+                padding: [4px, 0px, 0px, 4px],
+                children: [
+                  layerBackToFormatting,
+                  layerLinkAddress,
+                  layerApplyLink
+                ],
+
+                layerBackToFormatting = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: statePaint.colors.tone-6c20b0da1c9ec2,
+                    contents: artc1c180693fc830
+                  }
+                }
+
+                layerLinkAddress = frame {
+                  width: 240px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  overflow: .clip,
+                  padding: [6.74px, 0px, 0px, 8px],
+                  children: layerPlaceholder,
+
+                  layerPlaceholder = text {
+                    meta: {sourceWeight: 400},
+                    width: 246px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "Paste or type a link",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerApplyLink = frame {
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  fill: palette.semantic.secondary,
+                  corner-radius: 18px,
+                  padding: [8px, 0px, 0px, 8px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 16px,
+                    height: 16px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: artd63302c987d6c0
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerStatus = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 493.92px,
+            fill: palette.semantic.muted-foreground,
+            contents: "123 characters in the current local draft · undo unavailable · redo unavailable.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4.01px}},
+          children: [layerP, layerPre],
+
+          layerP = frame {
+            width: 620px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 134.67px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Current Markdown",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerPre = frame {
+            width: 620px,
+            height: 138.28px,
+            layout: {stack: {direction: .column}},
+            padding: [3px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 620px,
+              fill: palette.semantic.foreground,
+              contents: "## Edition 18 · proof notes\nTrim to 210 × 297 mm after the second pass.\n- Check registration marks\n- Confirm paper grain direction",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: "Menlo",
+              font-style: "Regular",
+              line-height: 1.7
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 393.06px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Editing is local to this preview; no note is uploaded or saved.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  draftWithQuery = frame : library.motionRichTextEditor {
+    height: .auto,
+    padding-bottom: 24px,
+    padding-right: 24px,
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        width: 100%,
+
+        layerDiv2 {
+          layerPre {
+            layerText {
+              width: 100%,
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction\n\n/",
+              line-height: metrics.typeLineHeight.code-leading
+            }
+
+            height: 184.38px
+          }
+        }
+
+        layerStatus {
+          layerText {
+            width: 100%,
+            contents: "125 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+
+        height: .auto,
+        layout.stack.item-gap: layoutRoles.space.default-4,
+
+        layerDiv {
+          layout.stack.item-gap: layoutRoles.space.default-3,
+
+          layerEditTheEdition18ProofNotes {
+            overrides: [
+              insert(
+                queryLine,
+                after = library.motionRichTextEditor.specimen.layerRosarioEdition18WorkingProofNotes.layerDiv.layerEditTheEdition18ProofNotes.layerUl
+              )
+            ],
+            border[1].color: palette.semantic.background,
+            border[0].color: palette.semantic.ring,
+            border[1].width: layoutRoles.focus.outline-offset,
+            border[0].width: layoutRoles.focus.outline-extent,
+            border[1].position: .outside,
+            border[0].position: .outside,
+            width: 100%,
+            height: .auto,
+            corner-radius: metrics.radii.inset,
+            padding-top: layoutRoles.richEditor.writing-inset,
+
+            layerUl {
+              padding-left: 8px,
+
+              layerLi2 {
+                overrides: [insert(secondBullet, after = .nil)],
+
+                layerText {
+                  width: .auto
+                }
+
+                height: layoutRoles.richEditor.default-860-line-box,
+                layout.stack.direction: .row,
+                layout.stack.align-items: .center,
+                layout.stack.item-gap: 15.25px,
+                padding-top: 0px,
+                padding-left: 0px
+              }
+
+              layerLi {
+                overrides: [insert(firstBullet, after = .nil)],
+
+                layerText {
+                  width: .auto
+                }
+
+                height: layoutRoles.richEditor.default-860-line-box,
+                layout.stack.direction: .row,
+                layout.stack.align-items: .center,
+                layout.stack.item-gap: 15.25px,
+                padding-top: 0px,
+                padding-left: 0px
+              }
+            }
+
+            padding-bottom: layoutRoles.richEditor.writing-inset,
+
+            layerP {
+              width: 100%,
+
+              layerText {
+                width: .auto
+              }
+
+              height: layoutRoles.richEditor.default-860-line-box
+            }
+
+            layerH2 {
+              width: 100%,
+
+              layerText {
+                width: .auto
+              }
+            }
+          }
+        }
+
+        layerHeader {
+          layerP {
+            overrides: [
+              remove(
+                library.motionRichTextEditor.specimen.layerRosarioEdition18WorkingProofNotes.layerHeader.layerP.layerText2
+              )
+            ],
+
+            layerText {
+              width: .auto,
+              contents: "Rosario · print room"
+            }
+
+            layout.stack.item-gap: 0
+          }
+        }
+      }
+
+      height: .auto
+    }
+  }
+
+  firstBullet = frame {
+    width: 5px,
+    height: 5px,
+    fill: palette.semantic.muted-foreground,
+    corner-radius: metrics.radii.pill
+  }
+
+  secondBullet = frame : firstBullet {}
+
+  queryLine = frame {
+    width: 100%,
+    height: layoutRoles.richEditor.default-860-line-box,
+    layout: {stack: {align-items: .center}},
+    children: queryText,
+
+    queryText = text {
+      fill: palette.semantic.foreground,
+      contents: "/",
+      font-size: layoutRoles.typeSize.default-860-base,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular",
+      line-height: layoutRoles.richEditor.body-leading
+    }
+  }
+
+  slashRow = frame {
+    width: 100%,
+    height: layoutRoles.richEditor.menu-row-block,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    corner-radius: metrics.radii.control,
+    padding: [0px, layoutRoles.richEditor.menu-row-inset],
+    children: [highlight, option, shortcut],
+
+    highlight = frame {
+      width: 100%,
+      height: 100%,
+      opacity: 0,
+      ignore-stack: .true,
+      fill: palette.semantic.foreground,
+      corner-radius: metrics.radii.control
+    }
+
+    option = frame {
+      layout: {
+        stack: {
+          align-items: .center,
+          item-gap: layoutRoles.richEditor.menu-row-gap
+        }
+      },
+      children: [iconSlot, label],
+
+      iconSlot = frame {
+        width: layoutRoles.richEditor.menu-icon-slot,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        children: glyph,
+
+        glyph = asset {
+          width: layoutRoles.richEditor.menu-icon-size,
+          height: layoutRoles.richEditor.menu-icon-size,
+          fill: statePaint.colors.tone-6c20b0da1c9ec2,
+          contents: editorIconText
+        }
+      }
+
+      label = text {
+        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+        contents: "Text",
+        font-size: layoutRoles.typeSize.default-860-sm,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium"
+      }
+    }
+
+    shortcut = text {
+      fill: palette.semantic.muted-foreground,
+      contents: "#",
+      font-size: layoutRoles.typeSize.default-860-xs,
+      font-family: "Menlo",
+      font-style: "Regular"
+    }
+  }
+
+  slashPanel = frame {
+    title: "Blocks",
+    left: 0px,
+    top: 258.61px,
+    width: layoutRoles.richEditor.menu-width,
+    height: .auto,
+    ignore-stack: .true,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.popover,
+    border: palette.semantic.border,
+    shadow: [
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-2,
+          offset: point(0px, elevation.length.floating-2-offset),
+          blur-radius: elevation.length.floating-2-blur
+        }
+      },
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-1,
+          offset: point(0px, elevation.length.floating-1-offset),
+          blur-radius: elevation.length.floating-1-blur
+        }
+      }
+    ],
+    corner-radius: metrics.radii.panel,
+    padding: [
+      layoutRoles.richEditor.menu-inset,
+      layoutRoles.richEditor.menu-inset,
+      layoutRoles.richEditor.menu-end-inset
+    ],
+    children: [
+      textRow,
+      headingOne,
+      headingTwo,
+      headingThree,
+      bullets,
+      numbered,
+      quote,
+      codeBlock,
+      divider
+    ],
+
+    textRow = frame : slashRow {
+      title: "Text",
+
+      option {
+        label {
+          fill[0].color: palette.semantic.popover-foreground
+        }
+
+        iconSlot {
+          glyph {
+            fill[0].color: palette.semantic.popover-foreground
+          }
+        }
+      }
+
+      shortcut {
+        display: .none
+      }
+
+      highlight {
+        opacity: layoutRoles.richEditor.menu-highlight-opacity
+      }
+    }
+
+    headingOne = frame : slashRow {
+      title: "Heading 1",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconHeadingOne
+          }
+        }
+
+        label {
+          contents: "Heading 1"
+        }
+      }
+
+      shortcut {
+        contents: "#"
+      }
+    }
+
+    headingTwo = frame : slashRow {
+      title: "Heading 2",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconHeadingTwo
+          }
+        }
+
+        label {
+          contents: "Heading 2"
+        }
+      }
+
+      shortcut {
+        contents: "##"
+      }
+    }
+
+    headingThree = frame : slashRow {
+      title: "Heading 3",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconHeadingThree
+          }
+        }
+
+        label {
+          contents: "Heading 3"
+        }
+      }
+
+      shortcut {
+        contents: "###"
+      }
+    }
+
+    bullets = frame : slashRow {
+      title: "Bulleted list",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconBullets
+          }
+        }
+
+        label {
+          contents: "Bulleted list"
+        }
+      }
+
+      shortcut {
+        contents: "-"
+      }
+    }
+
+    numbered = frame : slashRow {
+      title: "Numbered list",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconNumbered
+          }
+        }
+
+        label {
+          contents: "Numbered list"
+        }
+      }
+
+      shortcut {
+        contents: "1."
+      }
+    }
+
+    quote = frame : slashRow {
+      title: "Quote",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconQuote
+          }
+        }
+
+        label {
+          contents: "Quote"
+        }
+      }
+
+      shortcut {
+        contents: ">"
+      }
+    }
+
+    codeBlock = frame : slashRow {
+      title: "Code block",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconCode
+          }
+        }
+
+        label {
+          contents: "Code block"
+        }
+      }
+
+      shortcut {
+        contents: "```"
+      }
+    }
+
+    divider = frame : slashRow {
+      title: "Divider",
+
+      option {
+        iconSlot {
+          glyph {
+            contents: editorIconDivider
+          }
+        }
+
+        label {
+          contents: "Divider"
+        }
+      }
+
+      shortcut {
+        contents: "---"
+      }
+    }
+  }
+
+  slashOpen = frame : draftWithQuery {
+    title: "Menú de bloques abierto",
+    meta: {
+      source: "recipe",
+      state: "slash-menu-open",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        overrides: [
+          insert(
+            slashPanel,
+            after = library.motionRichTextEditor.specimen.layerRosarioEdition18WorkingProofNotes.layerP
+          )
+        ]
+      }
+    }
+  }
+
+  slashNavigation = frame : slashOpen {
+    title: "Menú de bloques · Separador activo",
+    meta: {
+      source: "recipe",
+      state: "slash-keyboard-selection",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        slashPanel {
+          divider {
+            option {
+              label {
+                fill[0].color: palette.semantic.popover-foreground
+              }
+
+              iconSlot {
+                glyph {
+                  fill[0].color: palette.semantic.popover-foreground
+                }
+              }
+            }
+
+            highlight {
+              opacity: layoutRoles.richEditor.menu-highlight-opacity
+            }
+          }
+
+          textRow {
+            option {
+              label {
+                fill[0].color: statePaint.colors.tone-6c20b0da1c9ec2
+              }
+
+              iconSlot {
+                glyph {
+                  fill[0].color: statePaint.colors.tone-6c20b0da1c9ec2
+                }
+              }
+            }
+
+            highlight {
+              opacity: 0
+            }
+          }
+        }
+      }
+    }
+  }
+
+  slashNoMatch = frame : draftWithQuery {
+    title: "Comando sin coincidencias",
+    meta: {
+      source: "recipe",
+      state: "slash-no-match",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            queryLine {
+              queryText {
+                contents: "/zz"
+              }
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "127 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+
+        layerDiv2 {
+          layerPre {
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction\n\n/zz"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  slashFiltered = frame : slashNavigation {
+    title: "Menú filtrado · Separador",
+    meta: {
+      source: "recipe",
+      state: "slash-menu-filtered",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        slashPanel {
+          overrides: [
+            remove(slashPanel.bullets),
+            remove(slashPanel.headingThree),
+            remove(slashPanel.headingTwo),
+            remove(slashPanel.numbered),
+            remove(slashPanel.headingOne),
+            remove(slashPanel.codeBlock),
+            remove(slashPanel.quote),
+            remove(slashPanel.textRow)
+          ]
+        }
+
+        layerDiv2 {
+          layerPre {
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction\n\n/divider"
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "132 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            queryLine {
+              queryText {
+                contents: "/divider"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  dividerApplied = frame : draftWithQuery {
+    title: "Separador insertado o rehecho",
+    caption: "Insertar o rehacer muestra el mismo separador y actualiza el Markdown.",
+    meta: {
+      source: "recipe",
+      state: "divider-applied",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            overrides: [insert(dividerWithHint, after = queryLine)],
+
+            queryLine {
+              display: .none
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "123 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+
+        layerDiv2 {
+          layerPre {
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction\n\n---"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  dividerWithHint = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        direction: .column,
+        item-gap: layoutRoles.richEditor.default-860-divider-gap
+      }
+    },
+    padding-top: layoutRoles.richEditor.default-860-divider-gap,
+    children: [rule, hintLine],
+
+    rule = frame {
+      width: 100%,
+      height: layoutRoles.separator.thickness,
+      fill: palette.semantic.border
+    }
+
+    hintLine = frame : queryLine {
+      queryText {
+        fill[0].color: palette.semantic.muted-foreground,
+        contents: "Type / for a block"
+      }
+    }
+  }
+
+  dividerUndone = frame : draftWithQuery {
+    title: "Separador deshecho · Rehacer disponible",
+    meta: {
+      source: "recipe",
+      state: "divider-undone-redo-available",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            queryLine {
+              queryText {
+                contents: "/divider"
+              }
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "132 characters in the current local draft · undo available · redo available."
+          }
+        }
+
+        layerDiv2 {
+          layerPre {
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction\n\n/divider"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  slashOpenMobile = frame : slashOpen {
+    title: "Menú de bloques · 390 px",
+    meta: {
+      source: "recipe",
+      state: "slash-menu-mobile",
+      variant: "motion-rich-text-editor",
+      viewport: "390"
+    },
+    width: 438px,
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        slashPanel {
+          top: 248.19px,
+
+          textRow {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+          }
+
+          headingOne {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          headingTwo {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          headingThree {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          bullets {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          numbered {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          quote {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          codeBlock {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          divider {
+            option {
+              label {
+                font-size: layoutRoles.typeSize.default-390-sm
+              }
+            }
+
+            shortcut {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+        }
+
+        layerHeader {
+          layerP {
+            width: 100%,
+            height: 18.3px,
+
+            layerText {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+
+          layerH2 {
+            width: 100%,
+
+            layerText {
+              width: .auto,
+              font-size: layoutRoles.typeSize.default-390-lg
+            }
+
+            height: 23.58px
+          }
+        }
+
+        layerDiv {
+          layerP {
+            width: 100%,
+
+            layerText {
+              width: .auto,
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+
+            height: 18.3px
+          }
+
+          layerEditTheEdition18ProofNotes {
+            layerH2 {
+              height: 27.67px,
+
+              layerText {
+                font-size: layoutRoles.typeSize.default-390-xl
+              }
+            }
+
+            layoutGap1 {
+              height: 7.25px
+            }
+
+            layerP {
+              height: layoutRoles.richEditor.default-390-line-box,
+
+              layerText {
+                font-size: layoutRoles.typeSize.default-390-base
+              }
+            }
+
+            layerUl {
+              layerLi {
+                height: layoutRoles.richEditor.default-390-line-box,
+                layout.stack.item-gap: 13.65px,
+
+                layerText {
+                  font-size: layoutRoles.typeSize.default-390-base
+                }
+              }
+
+              layerLi2 {
+                height: layoutRoles.richEditor.default-390-line-box,
+                layout.stack.item-gap: 13.65px,
+
+                layerText {
+                  font-size: layoutRoles.typeSize.default-390-base
+                }
+              }
+
+              layout.stack.item-gap: 3.22px
+            }
+
+            queryLine {
+              height: layoutRoles.richEditor.default-390-line-box,
+
+              queryText {
+                font-size: layoutRoles.typeSize.default-390-base
+              }
+            }
+          }
+        }
+
+        layerStatus {
+          width: 100%,
+          height: 36.59px,
+
+          layerText {
+            font-size: layoutRoles.typeSize.default-390-xs,
+            line-height: metrics.typeLineHeight.caption-leading
+          }
+        }
+
+        layerDiv2 {
+          layerP {
+            width: 100%,
+
+            layerText {
+              width: .auto,
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+
+            height: 18.3px
+          }
+
+          layerPre {
+            width: 100%,
+            height: 177.75px,
+
+            layerText {
+              font-size: layoutRoles.typeSize.default-390-xs
+            }
+          }
+        }
+
+        layerP {
+          width: 100%,
+
+          layerText {
+            width: .auto,
+            font-size: layoutRoles.typeSize.default-390-xs
+          }
+
+          height: 18.3px
+        }
+      }
+
+      width: 390px
+    }
+  }
+
+  linkRemoved = frame : draftWithQuery {
+    title: "Enlace quitado · Markdown actualizado",
+    meta: {
+      source: "recipe",
+      state: "link-removed",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv2 {
+          layerPre {
+            height: 138.28px,
+
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check registration marks\n- Confirm paper grain direction"
+            }
+          }
+        }
+
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            queryLine {
+              display: .none
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "123 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+      }
+    }
+  }
+
+  linkApplied = frame : linkRemoved {
+    title: "Enlace aplicado · Markdown actualizado",
+    meta: {
+      source: "recipe",
+      state: "link-applied",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv2 {
+          layerPre {
+            layerText {
+              contents: "## Edition 18 · proof notes\n\nTrim to 210 × 297 mm after the second pass.\n\n- Check [registration marks](https://example.org/proofs)\n- Confirm paper grain direction"
+            }
+          }
+        }
+
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            layerUl {
+              layerLi {
+                overrides: [
+                  insert(linkedWords, after = firstBullet),
+                  remove(
+                    library.motionRichTextEditor.specimen.layerRosarioEdition18WorkingProofNotes.layerDiv.layerEditTheEdition18ProofNotes.layerUl.layerLi.layerText
+                  )
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  linkedWords = frame {
+    layout: {stack: {align-items: .center}},
+    children: [plainWord, link],
+
+    plainWord = text {
+      fill: palette.semantic.foreground,
+      contents: "Check ",
+      font-size: layoutRoles.typeSize.default-860-base,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    link = frame {
+      layout: {stack: {direction: .column}},
+      children: [linkedLabel, underline],
+
+      linkedLabel = text : plainWord {
+        contents: "registration marks"
+      }
+
+      underline = frame {
+        bottom: 0px,
+        width: 100%,
+        height: layoutRoles.richEditor.link-decoration-width,
+        opacity: layoutRoles.richEditor.link-decoration-opacity,
+        ignore-stack: .true,
+        fill: palette.semantic.brand
+      }
+    }
+  }
+
+  linkEditing = frame : linkApplied {
+    title: "Enlace existente · Editar o quitar",
+    meta: {
+      source: "recipe",
+      state: "link-existing-edit",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        overrides: [
+          insert(
+            linkToolbar,
+            after = library.motionRichTextEditor.specimen.layerRosarioEdition18WorkingProofNotes.layerP
+          )
+        ],
+
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            border[0].visible: .false,
+            border[1].visible: .false
+          }
+        }
+      }
+    }
+  }
+
+  linkToolbar = frame {
+    title: "Edit link",
+    left: 4px,
+    top: 124.69px,
+    width: 350px,
+    height: layoutRoles.richEditor.toolbar-height,
+    ignore-stack: .true,
+    layout: {stack: {item-gap: layoutRoles.richEditor.toolbar-gap}},
+    fill: palette.semantic.popover,
+    border: palette.semantic.border,
+    shadow: [
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-2,
+          offset: point(0px, elevation.length.floating-2-offset),
+          blur-radius: elevation.length.floating-2-blur
+        }
+      },
+      {
+        drop-shadow: {
+          color: elevation.ink.floating-1,
+          offset: point(0px, elevation.length.floating-1-offset),
+          blur-radius: elevation.length.floating-1-blur
+        }
+      }
+    ],
+    corner-radius: metrics.radii.panel,
+    padding: [
+      layoutRoles.richEditor.toolbar-inset,
+      0px,
+      0px,
+      layoutRoles.richEditor.toolbar-inset
+    ],
+    children: [backButton, addressField, removeButton, applyButton],
+
+    backButton = frame {
+      title: "Back to formatting",
+      width: layoutRoles.richEditor.toolbar-control-size,
+      height: layoutRoles.richEditor.toolbar-control-size,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      corner-radius: metrics.radii.control,
+      children: glyph,
+
+      glyph = asset {
+        width: layoutRoles.richEditor.menu-icon-size,
+        height: layoutRoles.richEditor.menu-icon-size,
+        fill: statePaint.colors.tone-6c20b0da1c9ec2,
+        contents: artc1c180693fc830
+      }
+    }
+
+    addressField = frame {
+      title: "Link address",
+      width: layoutRoles.richEditor.link-input-width,
+      height: layoutRoles.richEditor.toolbar-control-size,
+      layout: {stack: {align-items: .center}},
+      padding-left: layoutRoles.richEditor.link-input-inset,
+      children: address,
+
+      address = text {
+        fill: palette.semantic.foreground,
+        contents: "https://example.org/proofs",
+        font-size: layoutRoles.typeSize.default-860-sm,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular"
+      }
+    }
+
+    removeButton = frame : backButton {
+      title: "Remove link",
+
+      glyph {
+        contents: editorIconUnlink
+      }
+    }
+
+    applyButton = frame : backButton {
+      title: "Apply link",
+      fill[0].color: palette.semantic.primary,
+
+      glyph {
+        fill[0].color: palette.semantic.primary-foreground,
+        contents: artd63302c987d6c0
+      }
+    }
+  }
+
+  emptyDraft = frame : linkRemoved {
+    title: "Borrador vacío",
+    meta: {
+      source: "recipe",
+      state: "empty-draft",
+      variant: "motion-rich-text-editor",
+      viewport: "860"
+    },
+
+    specimen {
+      layerRosarioEdition18WorkingProofNotes {
+        layerDiv {
+          layerEditTheEdition18ProofNotes {
+            layerH2 {
+              layerText {
+                fill[0].color: palette.semantic.muted-foreground,
+                contents: "Write proof notes…"
+              }
+            }
+
+            height: layoutRoles.richEditor.writing-min-block,
+
+            layerUl {
+              display: .none
+            }
+
+            layerP {
+              display: .none
+            }
+
+            layoutGap1 {
+              display: .none
+            }
+          }
+        }
+
+        layerDiv2 {
+          layerPre {
+            height: 23.05px,
+
+            layerText {
+              contents: "## "
+            }
+          }
+        }
+
+        layerStatus {
+          layerText {
+            contents: "0 characters in the current local draft · undo available · redo unavailable."
+          }
+        }
+      }
+    }
+  }
+}

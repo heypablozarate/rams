@@ -1,0 +1,438 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/9b2f32eb321434.svg" as art2c46d229e8eb1f
+import "resources/assets/catalog/vectors/0f5a6b904baf85.svg" as art37de3b57030ecc
+import "resources/assets/catalog/vectors/cfd5593736ebe9.svg" as arta559f461a0e47b
+import "resources/assets/catalog/vectors/087964b90f06ab.svg" as artad8ad6fbb522a2
+import "resources/assets/catalog/vectors/1a2d25e738389f.svg" as arte1bf197bba1177
+
+// Alert
+export baselineAlertDemo = frame {
+  title: "With and without description",
+  meta: {family: "alert", variant: "baseline-alert-demo"},
+  left: 48px,
+  top: 84px,
+  width: 624px,
+  height: 213.91px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 576px,
+    height: 165.91px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerAlert, layerAlert2],
+
+      layerAlert = frame {
+        title: "alert",
+        width: 576px,
+        height: 87.05px,
+        layout: {stack: {item-gap: 11.67px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: 18px,
+        padding: [0px, 0px, 0px, 17px],
+        children: [alignLayerSvg, alignLayerDiv],
+
+        alignLayerSvg = frame {
+          width: 20px,
+          height: 87.05px,
+          layout: {stack: {direction: .column}},
+          padding: [19.5px, 0px, 0px],
+          children: layerSvg
+        }
+
+        alignLayerDiv = frame {
+          width: 510.33px,
+          height: 87.05px,
+          layout: {stack: {direction: .column}},
+          padding: [17px, 0px, 0px],
+          children: layerDiv
+        }
+
+        layerSvg = asset {
+          width: 20px,
+          height: 20px,
+          fill: palette.semantic.foreground,
+          contents: arte1bf197bba1177
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 2.5px}},
+          children: [layerAlertTitle, layerAlertDescription],
+
+          layerAlertTitle = frame {
+            title: "alert-title",
+            width: 510.33px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: "550"},
+              width: 219.55px,
+              fill: palette.semantic.foreground,
+              contents: "Registration checked",
+              font-size: layoutRoles.typeSize.default-860-title,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerAlertDescription = frame {
+            title: "alert-description",
+            width: 510.33px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 352.05px,
+              fill: palette.semantic.muted-foreground,
+              contents: "The two plates align on the terrace proof.",
+              font-size: layoutRoles.typeSize.default-860-body,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+
+      layerAlert2 = frame {
+        title: "alert",
+        width: 576px,
+        height: 58.86px,
+        layout: {stack: {align-items: .center, item-gap: 11.67px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: 18px,
+        padding: [0.07px, 0px, 0px, 17px],
+        children: [layerSvg, layerDiv],
+
+        layerSvg = asset {
+          width: 20px,
+          height: 20px,
+          fill: palette.semantic.foreground,
+          contents: artad8ad6fbb522a2
+        }
+
+        layerDiv = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerAlertTitle,
+
+          layerAlertTitle = frame {
+            title: "alert-title",
+            width: 510.33px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: "550"},
+              width: 213.27px,
+              fill: palette.semantic.foreground,
+              contents: "Binding notes added",
+              font-size: layoutRoles.typeSize.default-860-title,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineAlertDestructive = frame {
+  title: "Destructive message",
+  meta: {family: "alert", variant: "baseline-alert-destructive"},
+  left: 747px,
+  top: 84px,
+  width: 641.73px,
+  height: 135.05px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 593.73px,
+    height: 87.05px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerAlert,
+
+    layerAlert = frame {
+      title: "alert",
+      width: 593.73px,
+      height: 87.05px,
+      layout: {stack: {item-gap: 11.67px}},
+      fill: palette.semantic.background,
+      border: palette.semantic.destructive,
+      corner-radius: 18px,
+      padding: [0px, 0px, 0px, 17px],
+      children: [alignLayerSvg, alignLayerDiv],
+
+      alignLayerSvg = frame {
+        width: 20px,
+        height: 87.05px,
+        layout: {stack: {direction: .column}},
+        padding: [19.5px, 0px, 0px],
+        children: layerSvg
+      }
+
+      alignLayerDiv = frame {
+        width: 528.06px,
+        height: 87.05px,
+        layout: {stack: {direction: .column}},
+        padding: [17px, 0px, 0px],
+        children: layerDiv
+      }
+
+      layerSvg = asset {
+        width: 20px,
+        height: 20px,
+        fill: palette.semantic.destructive,
+        contents: arta559f461a0e47b
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 2.5px}},
+        children: [layerAlertTitle, layerAlertDescription],
+
+        layerAlertTitle = frame {
+          title: "alert-title",
+          width: 528.06px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 275.63px,
+            fill: palette.semantic.destructive,
+            contents: "Paper specification missing",
+            font-size: layoutRoles.typeSize.default-860-title,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+
+        layerAlertDescription = frame {
+          title: "alert-description",
+          width: 528.06px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 560.06px,
+            fill: palette.semantic.destructive,
+            contents: "Add the stock and weight before sending this edition to the bindery.",
+            font-size: layoutRoles.typeSize.default-860-body,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionAlert = frame {
+  title: "Changing tone and message",
+  meta: {family: "alert", variant: "motion-alert"},
+  left: 48px,
+  top: 385.91px,
+  width: 560px,
+  height: 343.05px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 512px,
+    height: 295.05px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [layerAlert, layerPatioCoverWithoutTrimMarks],
+
+      layerAlert = frame {
+        title: "alert",
+        width: 512px,
+        height: 127.05px,
+        layout: {stack: {item-gap: 11.67px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: 18px,
+        padding: [0px, 0px, 0px, 17px],
+        children: [alignLayerSpan, alignLayerDiv],
+
+        alignLayerSpan = frame {
+          width: 20px,
+          height: 127.05px,
+          layout: {stack: {direction: .column}},
+          padding: [19.5px, 0px, 0px],
+          children: layerSpan
+        }
+
+        alignLayerDiv = frame {
+          width: 446.33px,
+          height: 127.05px,
+          layout: {stack: {direction: .column}},
+          padding: [17px, 0px, 0px],
+          children: layerDiv
+        }
+
+        layerSpan = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 20px,
+              height: 20px,
+              fill: specimenPaint.colors.pair-76e30f6dfa7ca5,
+              contents: art2c46d229e8eb1f
+            }
+          }
+        }
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 2.5px}},
+            children: [layerAlertTitle, layerAlertDescription],
+
+            layerAlertTitle = frame {
+              title: "alert-title",
+              width: 446.33px,
+              height: 24.86px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 24.86px,
+                layout: {stack: {direction: .column}},
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: "550"},
+                  width: 202.86px,
+                  fill: palette.semantic.foreground,
+                  contents: "Trim marks missing",
+                  font-size: layoutRoles.typeSize.default-860-lg,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium",
+                  letter-spacing: -0.5%
+                }
+              }
+            }
+
+            layerAlertDescription = frame {
+              title: "alert-description",
+              width: 446.33px,
+              height: 65.69px,
+              layout: {stack: {direction: .column}},
+              children: [layerP, layerButton],
+
+              layerP = frame {
+                width: 446.33px,
+                height: 25.69px,
+                layout: {stack: {direction: .column}},
+                padding: [2px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 352.77px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Add four corner marks to the cover plate.",
+                  font-size: layoutRoles.typeSize.default-860-base,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerButton = frame {
+                width: 110.61px,
+                height: 40px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.muted,
+                corner-radius: metrics.radii.control,
+                padding: [10.11px, 0px, 0px, 16.56px],
+                children: layerText,
+
+                layerText = text {
+                  width: 97.3px,
+                  fill: palette.semantic.accent-foreground,
+                  contents: "Add marks",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerPatioCoverWithoutTrimMarks = asset {
+        width: 240px,
+        height: 144px,
+        fill: palette.semantic.foreground,
+        contents: art37de3b57030ecc
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/f5e4e5d7f3a73c.svg" as artf2d245fe9adc83
+
+// Navigation Menu
+export baselineNavigationMenuDemo = frame {
+  title: "Dropdown navigation",
+  meta: {family: "navigation-menu", variant: "baseline-navigation-menu-demo"},
+  left: 48px,
+  top: 84px,
+  width: 860px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [36.5px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 812px,
+    height: 45px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerNavigationMenu,
+
+    layerNavigationMenu = frame {
+      title: "navigation-menu",
+      width: 812px,
+      height: 45px,
+      layout: {stack: {direction: .column}},
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerNavigationMenuList,
+
+        layerNavigationMenuList = frame {
+          title: "navigation-menu-list",
+          width: 812px,
+          height: 45px,
+          layout: {stack: {item-gap: 4px}},
+          children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+          layerNavigationMenuItem = frame {
+            title: "navigation-menu-item",
+            width: 187.19px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            children: layerNavigationMenuTrigger,
+
+            layerNavigationMenuTrigger = frame {
+              title: "navigation-menu-trigger",
+              width: 187.19px,
+              height: 45px,
+              corner-radius: metrics.radii.control,
+              children: [layerText, layerSpan],
+
+              layerText = text {
+                left: 16.56px,
+                top: 12.61px,
+                width: 162.72px,
+                fill: palette.semantic.foreground,
+                contents: "Explore the studio",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerSpan = frame {
+                left: 155.06px,
+                top: 14.72px,
+                width: 15.56px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artf2d245fe9adc83
+                }
+              }
+            }
+          }
+
+          layerNavigationMenuItem2 = frame {
+            title: "navigation-menu-item",
+            width: 115.45px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            children: layerNavigationMenuTrigger,
+
+            layerNavigationMenuTrigger = frame {
+              title: "navigation-menu-trigger",
+              width: 115.45px,
+              height: 45px,
+              corner-radius: metrics.radii.control,
+              children: [layerText, layerSpan],
+
+              layerText = text {
+                left: 16.56px,
+                top: 12.61px,
+                width: 74.55px,
+                fill: palette.semantic.foreground,
+                contents: "Reading",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+
+              layerSpan = frame {
+                left: 83.33px,
+                top: 14.72px,
+                width: 15.56px,
+                height: 15.56px,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artf2d245fe9adc83
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

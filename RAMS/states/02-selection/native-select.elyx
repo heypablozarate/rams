@@ -1,0 +1,775 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/02-selection/native-select.elyx" as library
+import "resources/assets/states/2574a15a040a0e.svg" as art2574a15a040a0e
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineNativeSelectDemo,
+    specimenBaselineNativeSelectGroups,
+    specimenBaselineNativeSelectInvalid,
+    specimenBaselineNativeSelectDisabled
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Native Select",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineNativeSelectDemo = frame {
+  title: "Simple selection",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Simple selection",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineNativeSelectDemo {}
+
+  stateCaption2 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco de teclado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Foco de teclado",
+    meta: {
+      source: "recipe",
+      state: "keyboard-focus",
+      variant: "baseline-native-select-demo",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 137.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 97.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 99.5px,
+            fill: palette.semantic.foreground,
+            contents: "Paper finish",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerValue,
+
+          layerValue = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Uncoated",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Opción aplicada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Opción aplicada",
+    meta: {
+      source: "recipe",
+      state: "selected",
+      variant: "baseline-native-select-demo",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 137.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 97.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 99.5px,
+            fill: palette.semantic.foreground,
+            contents: "Paper finish",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerValue,
+
+          layerValue = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Linen",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineNativeSelectGroups = frame {
+  title: "Grouped options",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Grouped options",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineNativeSelectGroups {}
+
+  stateCaption2 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco de teclado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Foco de teclado",
+    meta: {
+      source: "recipe",
+      state: "keyboard-focus",
+      variant: "baseline-native-select-groups",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 137.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 97.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 155.49px,
+            fill: palette.semantic.foreground,
+            contents: "Edition destination",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerValue,
+
+          layerValue = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Rosario",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Opción aplicada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Opción aplicada",
+    meta: {
+      source: "recipe",
+      state: "selected",
+      variant: "baseline-native-select-groups",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 137.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 97.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 155.49px,
+            fill: palette.semantic.foreground,
+            contents: "Edition destination",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerValue,
+
+          layerValue = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Mendoza",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineNativeSelectInvalid = frame {
+  title: "Invalid state",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateRow1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Invalid state",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineNativeSelectInvalid {}
+
+  stateCaption2 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco de teclado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Foco de teclado",
+    meta: {
+      source: "recipe",
+      state: "keyboard-focus",
+      variant: "baseline-native-select-invalid",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 171.33px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 131.33px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect, layerAlert],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 125.55px,
+            fill: palette.semantic.foreground,
+            contents: "Delivery region",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: [
+            palette.semantic.destructive,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerPlaceholder,
+
+          layerPlaceholder = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Choose a region",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerAlert = frame {
+          width: 384px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 231.94px,
+            fill: palette.semantic.destructive,
+            contents: "Choose the region for this edition.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Opción aplicada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Opción aplicada",
+    meta: {
+      source: "recipe",
+      state: "selected",
+      variant: "baseline-native-select-invalid",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 137.34px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 97.34px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 15px}},
+        children: [layerLabel, layerNativeSelect],
+
+        layerLabel = frame {
+          width: 100%,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 125.55px,
+            fill: palette.semantic.foreground,
+            contents: "Delivery region",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerNativeSelect = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: [palette.semantic.background, {image: {ref: art2574a15a040a0e}}],
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 15.01px],
+          children: layerValue,
+
+          layerValue = text {
+            meta: {sourceWeight: 400},
+            width: 354.99px,
+            fill: palette.semantic.foreground,
+            contents: "Cuyo",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineNativeSelectDisabled = frame {
+  title: "Disabled selection",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column}},
+    padding: [26px, 0px, 0px],
+    children: stateSpecimen1
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Disabled selection",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineNativeSelectDisabled {}
+}

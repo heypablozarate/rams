@@ -1,0 +1,105 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+title = text {
+  left: 48px,
+  top: 30px,
+  fill: palette.semantic.foreground,
+  contents: "Input · Single-line field",
+  font-size: 36,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+compact = frame {
+  title: "Compact · 390 px",
+  meta: {density: "compact", variant: "baseline-input-demo"},
+  left: 48px,
+  top: 108px,
+  width: 398px,
+  height: 108px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 24px, 0px],
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerInput,
+
+    layerInput = frame {
+      width: 100%,
+      height: layoutRoles.nativeControlHeight.compact-md,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      border: palette.semantic.input,
+      corner-radius: metrics.radii.control,
+      overflow: .clip,
+      padding: [8.48px, 0px, 0px, 14.4px],
+      children: layerPlaceholder,
+
+      layerPlaceholder = text {
+        title: "Placeholder",
+        width: 353.2px,
+        fill: palette.semantic.muted-foreground,
+        contents: "e.g. Terrace study / 12",
+        font-size: 16,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular"
+      }
+    }
+  }
+}
+
+wide = frame {
+  title: "Wide · 1180 px",
+  meta: {density: "wide", variant: "baseline-input-demo"},
+  left: 526px,
+  top: 108px,
+  width: 1180px,
+  height: 108px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 24px, 0px],
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerInput,
+
+    layerInput = frame {
+      width: 100%,
+      height: layoutRoles.nativeControlHeight.wide-md,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      border: palette.semantic.input,
+      corner-radius: metrics.radii.control,
+      overflow: .clip,
+      padding: [16.41px, 0px, 0px, 16.01px],
+      children: layerPlaceholder,
+
+      layerPlaceholder = text {
+        title: "Placeholder",
+        width: 1131.97px,
+        fill: palette.semantic.muted-foreground,
+        contents: "e.g. Terrace study / 12",
+        font-size: layoutRoles.typeSize.wide-1180-sm,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Regular"
+      }
+    }
+  }
+}

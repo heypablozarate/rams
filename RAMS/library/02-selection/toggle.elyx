@@ -1,0 +1,279 @@
+use "resources/fonts/GeistSans-Italic-VF.ttf"
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+// Toggle
+export baselineToggleDemo = frame {
+  title: "Text formatting toggle",
+  meta: {family: "toggle", variant: "baseline-toggle-demo"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: 142.86px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 94.86px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 25px}},
+      children: [layerToggle, layerP],
+
+      layerToggle = frame {
+        title: "toggle",
+        width: 448px,
+        height: 45px,
+        layout: {stack: {item-gap: 7.78px}},
+        corner-radius: 18px,
+        padding: [11.61px, 0px, 0px, 184.59px],
+        children: [layerSpan, layerSpan2],
+
+        layerSpan = frame {
+          width: 4.55px,
+          height: 21.78px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 1px,
+            width: 7.6px,
+            fill: palette.semantic.foreground,
+            contents: "I",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium Italic"
+          }
+        }
+
+        layerSpan2 = frame {
+          width: 66.48px,
+          height: 21.78px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 83.77px,
+            fill: palette.semantic.foreground,
+            contents: "Italic title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 448px,
+        height: 24.86px,
+        layout: {stack: {direction: .column}},
+        children: layerText,
+
+        layerText = text {
+          width: 289.39px,
+          fill: palette.semantic.foreground,
+          contents: "Barranca / A folded afternoon",
+          font-size: layoutRoles.typeSize.default-860-lg,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+
+export baselineToggleOutline = frame {
+  title: "Outlined style",
+  meta: {family: "toggle", variant: "baseline-toggle-outline"},
+  left: 608px,
+  top: 84px,
+  width: 496px,
+  height: 142.86px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 94.86px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 25px}},
+      children: [layerToggle, layerP],
+
+      layerToggle = frame {
+        title: "toggle",
+        width: 448px,
+        height: 45px,
+        layout: {stack: {item-gap: 7.78px}},
+        border: palette.semantic.border,
+        corner-radius: 18px,
+        padding: [11.61px, 0px, 0px, 184.59px],
+        children: [layerSpan, layerSpan2],
+
+        layerSpan = frame {
+          width: 4.55px,
+          height: 21.78px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 1px,
+            width: 7.6px,
+            fill: palette.semantic.foreground,
+            contents: "I",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium Italic"
+          }
+        }
+
+        layerSpan2 = frame {
+          width: 66.48px,
+          height: 21.78px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 83.77px,
+            fill: palette.semantic.foreground,
+            contents: "Italic title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 448px,
+        height: 24.86px,
+        layout: {stack: {direction: .column}},
+        children: layerText,
+
+        layerText = text {
+          width: 289.39px,
+          fill: palette.semantic.foreground,
+          contents: "Barranca / A folded afternoon",
+          font-size: layoutRoles.typeSize.default-860-lg,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+
+export baselineToggleDisabled = frame {
+  title: "Disabled",
+  meta: {family: "toggle", variant: "baseline-toggle-disabled"},
+  left: 48px,
+  top: 314.86px,
+  width: 496px,
+  height: 142.86px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 94.86px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 25px}},
+      children: [layerToggle, layerP],
+
+      layerToggle = frame {
+        title: "toggle",
+        width: 448px,
+        height: 45px,
+        opacity: 0.5,
+        layout: {stack: {item-gap: 7.78px}},
+        corner-radius: 18px,
+        padding: [11.61px, 0px, 0px, 184.59px],
+        children: [layerSpan, layerSpan2],
+
+        layerSpan = frame {
+          width: 4.55px,
+          height: 21.78px,
+          children: layerText,
+
+          layerText = text {
+            left: 0px,
+            top: 1px,
+            width: 7.6px,
+            fill: palette.semantic.foreground,
+            contents: "I",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium Italic"
+          }
+        }
+
+        layerSpan2 = frame {
+          width: 66.48px,
+          height: 21.78px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 83.77px,
+            fill: palette.semantic.foreground,
+            contents: "Italic title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 448px,
+        height: 24.86px,
+        layout: {stack: {direction: .column}},
+        children: layerText,
+
+        layerText = text {
+          width: 289.39px,
+          fill: palette.semantic.foreground,
+          contents: "Barranca / A folded afternoon",
+          font-size: layoutRoles.typeSize.default-860-lg,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

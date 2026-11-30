@@ -1,0 +1,951 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/49c0dd0451a75c.svg" as art08f46989cdfa99
+import "resources/assets/catalog/vectors/726ce88be37d18.svg" as art1461e3a4921259
+import "resources/assets/catalog/vectors/23b87e67aef691.svg" as art1c928a8ed160d2
+import "resources/assets/catalog/vectors/596508091df5b4.svg" as art6459f45cd9b29a
+import "resources/assets/catalog/vectors/31e35eefbdd65c.svg" as art7b368b7876c93a
+import "resources/assets/catalog/vectors/e260618de2b583.svg" as art832ab33da8b67d
+import "resources/assets/catalog/vectors/ca2d2fb84d347e.svg" as art88d1dd7f1093f0
+import "resources/assets/catalog/vectors/b0e05605259acd.svg" as artb4837d793e4564
+
+// Rating
+export motionRating = frame {
+  title: "Clearable star rating",
+  meta: {family: "rating", variant: "motion-rating"},
+  left: 48px,
+  top: 84px,
+  width: 624px,
+  height: 368.7px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 576px,
+    height: 320.7px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPrintInspectionRating,
+
+    layerPrintInspectionRating = frame {
+      title: "Print inspection rating",
+      width: 576px,
+      height: 320.7px,
+      layout: {stack: {direction: .column, item-gap: 15px}},
+      children: [layerFigure, layerDiv, layerP],
+
+      layerFigure = frame {
+        width: 576px,
+        height: 174.69px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerTwoInkContoursAlignedOnAPrintProof, layerFigcaption],
+
+        layerTwoInkContoursAlignedOnAPrintProof = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: specimenPaint.artwork.light,
+            contents: art7b368b7876c93a
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: specimenPaint.artwork.dark,
+            contents: art1461e3a4921259
+          }
+        }
+
+        layerFigcaption = frame {
+          width: 576px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 145.77px,
+            fill: palette.semantic.foreground,
+            contents: "Proof sheet 04",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 576px,
+        height: 90.33px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [layerSpan, layerDiv, layerSpan2],
+
+        layerSpan = frame {
+          width: 155.11px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 187.11px,
+            fill: palette.semantic.foreground,
+            contents: "Impression alignment",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerDiv = frame {
+          width: 261.63px,
+          height: 36px,
+          children: [layerRadiogroup, layerSpan],
+
+          layerRadiogroup = frame {
+            title: "radiogroup",
+            left: layoutRoles.rating.default-star-optical-offset,
+            top: 0px,
+            width: 188px,
+            height: 36px,
+            layout: {stack: {item-gap: 2px}},
+            padding: 0px,
+            children: [
+              layerSpan,
+              layerSpan2,
+              layerSpan3,
+              layerSpan4,
+              layerSpan5
+            ],
+
+            layerSpan = frame {
+              width: 36px,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 12px,
+              padding: [6px, 0px, 0px, 6px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 24px,
+                height: 24px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 24px,
+                  height: 24px,
+                  children: [layerSpan, layerSpan2, layerSpan3],
+
+                  layerSpan = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art08f46989cdfa99
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: artb4837d793e4564
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art832ab33da8b67d
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art88d1dd7f1093f0
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art1c928a8ed160d2
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art6459f45cd9b29a
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 36px,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 12px,
+              padding: [6px, 0px, 0px, 6px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 24px,
+                height: 24px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 24px,
+                  height: 24px,
+                  children: [layerSpan, layerSpan2, layerSpan3],
+
+                  layerSpan = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art08f46989cdfa99
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: artb4837d793e4564
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art832ab33da8b67d
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art88d1dd7f1093f0
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art1c928a8ed160d2
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art6459f45cd9b29a
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan3 = frame {
+              width: 36px,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 12px,
+              padding: [6px, 0px, 0px, 6px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 24px,
+                height: 24px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 24px,
+                  height: 24px,
+                  children: [layerSpan, layerSpan2, layerSpan3],
+
+                  layerSpan = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art08f46989cdfa99
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: artb4837d793e4564
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art832ab33da8b67d
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art88d1dd7f1093f0
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art1c928a8ed160d2
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art6459f45cd9b29a
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan4 = frame {
+              width: 36px,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 12px,
+              padding: [6px, 0px, 0px, 6px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 24px,
+                height: 24px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 24px,
+                  height: 24px,
+                  children: [layerSpan, layerSpan2, layerSpan3],
+
+                  layerSpan = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art08f46989cdfa99
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: artb4837d793e4564
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art832ab33da8b67d
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art88d1dd7f1093f0
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art1c928a8ed160d2
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art6459f45cd9b29a
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan5 = frame {
+              width: 36px,
+              height: 36px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 12px,
+              padding: [6px, 0px, 0px, 6px],
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 24px,
+                height: 24px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 24px,
+                  height: 24px,
+                  children: [layerSpan, layerSpan2, layerSpan3],
+
+                  layerSpan = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art08f46989cdfa99
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: artb4837d793e4564
+                      }
+                    }
+                  }
+
+                  layerSpan2 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art832ab33da8b67d
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art88d1dd7f1093f0
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    left: 0px,
+                    top: 0px,
+                    width: 24px,
+                    height: 24px,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = frame {
+                      width: 24px,
+                      height: 24px,
+                      children: [lightArtwork, darkArtwork],
+
+                      lightArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.light,
+                        contents: art1c928a8ed160d2
+                      }
+
+                      darkArtwork = asset {
+                        width: 24px,
+                        height: 24px,
+                        opacity: specimenPaint.artwork.dark,
+                        contents: art6459f45cd9b29a
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          layerSpan = frame {
+            left: 184px,
+            top: 6.33px,
+            width: 77.63px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 23.34px,
+              layout: {stack: {direction: .column, item-gap: 1px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: 1px,
+                height: 1px,
+                overflow: .clip,
+                children: layerText,
+
+                layerText = text {
+                  left: 0px,
+                  top: 2px,
+                  width: 84.88px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Not rated",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan2 = frame {
+                width: .auto,
+                height: 19px,
+                layout: {stack: {align-items: .center, item-gap: 3.69px}},
+                padding: [0.34px, 0px, 0px],
+                children: [layerSpan, layerSpan3],
+
+                layerSpan = frame {
+                  width: 26.33px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 34.39px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "Not",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+
+                layerSpan3 = frame {
+                  width: 37.23px,
+                  height: 23.34px,
+                  layout: {stack: {direction: .column}},
+                  padding: [2px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 47.79px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: "rated",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Regular"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan2 = frame {
+          width: .auto,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 1px,
+              height: 1px,
+              overflow: .clip,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: 1px,
+                width: 288.05px,
+                fill: palette.semantic.muted-foreground,
+                contents: "Score how closely the two contours align.",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 100%,
+              height: 16px,
+              layout: {stack: {align-items: .center, item-gap: 3.2px}},
+              padding: [0.98px, 0px, 0px],
+              children: [
+                layerSpan,
+                layerSpan3,
+                layerSpan5,
+                layerSpan7,
+                layerSpan9,
+                layerSpan11,
+                layerSpan13
+              ],
+
+              layerSpan = frame {
+                width: 36.16px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 46.48px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "Score",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan3 = frame {
+                width: 26.02px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 34px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "how",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan5 = frame {
+                width: 43.41px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 55.39px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "closely",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan7 = frame {
+                width: 19.91px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 26.49px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "the",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan9 = frame {
+                width: 22.91px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 30.18px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "two",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan11 = frame {
+                width: 54.98px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 69.63px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "contours",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerSpan13 = frame {
+                width: 32.7px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 42.22px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: "align.",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 576px,
+        height: 25.69px,
+        layout: {stack: {item-gap: -15.87px}},
+        padding: [2px, 0px, 0px],
+        children: [layerText, layerText2],
+
+        layerText = text {
+          width: 74.73px,
+          fill: palette.semantic.foreground,
+          contents: "Rating:",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          width: 93.22px,
+          fill: palette.semantic.foreground,
+          contents: "Not rated",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

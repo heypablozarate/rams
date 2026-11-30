@@ -1,0 +1,443 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+
+// Color Picker
+export motionColorPicker = frame {
+  title: "Color controls, swatches and contrast",
+  meta: {family: "color-picker", variant: "motion-color-picker"},
+  left: 48px,
+  top: 84px,
+  width: 688px,
+  height: 350.98px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 302.98px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerBuenosAiresInkProofSwatches,
+
+    layerBuenosAiresInkProofSwatches = frame {
+      title: "Buenos Aires: Ink proof swatches",
+      width: 640px,
+      height: 302.98px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [
+        layerHeader,
+        layerDiv,
+        layerP,
+        layerOriginalSampleInkValues,
+        layerP2,
+        layerP3
+      ],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -21.03px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 102.82px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Buenos Aires",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 640px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 199.53px,
+            fill: palette.semantic.foreground,
+            contents: "Ink proof swatches",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 640px,
+        height: 47.48px,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 136.86px,
+          height: 47.48px,
+          layout: {stack: {item-gap: 10px}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          shadow: {
+            drop-shadow: {
+              color: specimenPaint.colors.pair-f8813e413fdc2c,
+              offset: point(0px, 1px),
+              blur-radius: 2px,
+              spread: 0px
+            }
+          },
+          corner-radius: 999px,
+          padding: [7px, 17px, 7px, 7px],
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: 32px,
+            height: 32px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 16px,
+            overflow: .clip,
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 32px,
+              fill: rgb(12.549%, 12.549%, 12.549%),
+              shadow: {
+                inner-shadow: {
+                  color: rgb(0%, 0%, 0%, 10%),
+                  offset: point(0px, 0px),
+                  blur-radius: 0px,
+                  spread: 1px
+                }
+              },
+              corner-radius: 16px
+            }
+          }
+
+          layerSpan2 = frame {
+            width: 70.86px,
+            height: 33.48px,
+            layout: {stack: {direction: .column, item-gap: 0.01px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: 70.86px,
+              height: 15.59px,
+              layout: {stack: {align-items: .end}},
+              padding: [0px, 0px, 0.59px],
+              children: layerText,
+
+              layerText = text {
+                width: 69.93px,
+                fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+                contents: "Proof ink",
+                font-size: layoutRoles.typeSize.default-860-xs,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 70.86px,
+              height: 17.89px,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: -1px,
+                width: 89.16px,
+                fill: palette.semantic.foreground,
+                contents: "#202020",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 640px,
+        height: 18.98px,
+        children: [layerText, layerCode],
+
+        layerText = text {
+          left: 0px,
+          top: 1px,
+          width: 163.22px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Selected sample ink:",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerCode = frame {
+          left: 131.22px,
+          top: 1px,
+          width: 57.16px,
+          height: 16px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            width: 72.31px,
+            fill: palette.semantic.muted-foreground,
+            contents: "#202020",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: "Menlo",
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerOriginalSampleInkValues = frame {
+        title: "Original sample ink values",
+        width: 640px,
+        height: 45.69px,
+        layout: {stack: {item-gap: 10px}},
+        children: [layerDiv, layerDiv2, layerDiv3],
+
+        layerDiv = frame {
+          width: 206.66px,
+          height: 45.69px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: 206.66px,
+            height: 20px,
+            fill: rgb(12.549%, 12.549%, 12.549%),
+            border: palette.semantic.foreground
+          }
+
+          layerSpan2 = frame {
+            width: 123.8px,
+            height: 16px,
+            children: [layerText, layerText2, layerText3],
+
+            layerText = text {
+              left: 0px,
+              top: 0px,
+              width: 66.82px,
+              fill: palette.semantic.muted-foreground,
+              contents: "deep ink",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              left: 52.7px,
+              top: 0px,
+              width: 14.55px,
+              fill: palette.semantic.muted-foreground,
+              contents: "·",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText3 = text {
+              left: 62.91px,
+              top: 0px,
+              width: 76.89px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#202020",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv2 = frame {
+          width: 206.67px,
+          height: 45.69px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: 206.67px,
+            height: 20px,
+            fill: rgb(9.0196%, 41.96%, 52.94%),
+            border: palette.semantic.foreground
+          }
+
+          layerSpan2 = frame {
+            width: 125.75px,
+            height: 16px,
+            children: [layerText, layerText2, layerText3],
+
+            layerText = text {
+              left: 0px,
+              top: 0px,
+              width: 72.97px,
+              fill: palette.semantic.muted-foreground,
+              contents: "river blue",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              left: 57.7px,
+              top: 0px,
+              width: 14.55px,
+              fill: palette.semantic.muted-foreground,
+              contents: "·",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText3 = text {
+              left: 67.9px,
+              top: 0px,
+              width: 73.14px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#176B87",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDiv3 = frame {
+          width: 206.67px,
+          height: 45.69px,
+          layout: {stack: {direction: .column, item-gap: 5px}},
+          children: [layerSpan, layerSpan2],
+
+          layerSpan = frame {
+            width: 206.67px,
+            height: 20px,
+            fill: rgb(72.1569%, 27.84%, 17.6471%),
+            border: palette.semantic.foreground
+          }
+
+          layerSpan2 = frame {
+            width: 172.8px,
+            height: 16px,
+            children: [layerText, layerText2, layerText3],
+
+            layerText = text {
+              left: 0px,
+              top: 0px,
+              width: 124.46px,
+              fill: palette.semantic.muted-foreground,
+              contents: "poster vermilion",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              left: 99.56px,
+              top: 0px,
+              width: 14.55px,
+              fill: palette.semantic.muted-foreground,
+              contents: "·",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText3 = text {
+              left: 109.76px,
+              top: 0px,
+              width: 79.53px,
+              fill: palette.semantic.muted-foreground,
+              contents: "#B8472D",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+
+      layerP2 = frame {
+        width: 640px,
+        height: 24px,
+        children: [layerSpan, layerText, layerText2],
+
+        layerSpan = frame {
+          left: 0px,
+          top: 0px,
+          width: 24px,
+          height: 24px,
+          fill: rgb(95.6863%, 92.1569%, 86.6667%),
+          border: palette.semantic.muted-foreground
+        }
+
+        layerText = text {
+          left: 32px,
+          top: 3.5px,
+          width: 50.78px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Paper",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 71.66px,
+          top: 3.5px,
+          width: 81.68px,
+          fill: palette.semantic.muted-foreground,
+          contents: "#F4EBDD",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerP3 = frame {
+        width: 640px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 586.03px,
+          fill: palette.semantic.muted-foreground,
+          contents: "The grade applies to this digital text/background pair, not the full interface or print output.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

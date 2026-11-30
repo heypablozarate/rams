@@ -1,0 +1,173 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/b4cc65b0351425.svg" as artc57f11c8730e76
+
+// Expanding Search
+export motionExpandingSearch = frame {
+  title: "Icon-to-search with suggestions",
+  meta: {family: "expanding-search", variant: "motion-expanding-search"},
+  left: 48px,
+  top: 84px,
+  width: 688px,
+  height: 257.8px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 640px,
+    height: 209.8px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerLaPlataSearchTheSamplePrintManifest,
+
+    layerLaPlataSearchTheSamplePrintManifest = frame {
+      title: "La Plata: Search the sample print manifest",
+      width: 640px,
+      height: 209.8px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerDiv, layerP, layerP2],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -14.3px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 63.13px,
+            fill: palette.semantic.muted-foreground,
+            contents: "La Plata",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 640px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 323.48px,
+            fill: palette.semantic.foreground,
+            contents: "Search the sample print manifest",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 45px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 22.5px,
+          overflow: .clip,
+          padding: [13.5px, 0px, 0px, 13.5px],
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 18px,
+            height: 18px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: artc57f11c8730e76
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 640px,
+        height: 18.98px,
+        children: [layerText, layerText2, layerText3],
+
+        layerText = text {
+          left: 0px,
+          top: 1px,
+          width: 121.03px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Selected entry:",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText2 = text {
+          left: 96.77px,
+          top: 1px,
+          width: 39.96px,
+          fill: palette.semantic.muted-foreground,
+          contents: "none",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerText3 = text {
+          left: 127.63px,
+          top: 1px,
+          width: 6.1px,
+          fill: palette.semantic.muted-foreground,
+          contents: ".",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerP2 = frame {
+        width: 640px,
+        height: 37.97px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 658.86px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Search filters this four-entry local manifest; selecting a result shows its title and does not navigate\nelsewhere.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular",
+          line-height: 1.4
+        }
+      }
+    }
+  }
+}

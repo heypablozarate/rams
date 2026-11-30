@@ -1,0 +1,367 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+export Accessibility = frame {
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 36px}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: 56px,
+  children: [intro, field-pattern, checks],
+
+  intro = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [name, description],
+
+    name = text {
+      fill: palette.semantic.foreground,
+      contents: "Accesibilidad",
+      font-size: 48,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Bold",
+      letter-spacing: -3.5%
+    }
+
+    description = text {
+      width: 100%,
+      fill: palette.semantic.muted-foreground,
+      contents: "Revisá cada composición con su contenido y sus estados finales.",
+      font-size: 18,
+      font-family: layoutRoles.typeFamily.interface,
+      line-height: 1.35
+    }
+  }
+
+  field-pattern = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, states],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Patrón de campo",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    states = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 21px}},
+      children: [resting, focused, invalid],
+
+      resting = frame {
+        width: 282px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        padding: 16px,
+        children: [state, label, input, description],
+
+        state = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Reposo",
+          font-size: 14,
+          font-family: "Menlo"
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Correo de contacto",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        input = frame {
+          width: 100%,
+          height: 42px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: palette.semantic.input,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 16px],
+          children: value,
+
+          value = text {
+            fill: palette.semantic.muted-foreground,
+            contents: "nombre@dominio.com",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface
+          }
+        }
+
+        description = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Usá el correo al que querés recibir la respuesta.",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.4
+        }
+      }
+
+      focused = frame {
+        width: 282px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        padding: 16px,
+        children: [state, label, input, description],
+
+        state = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Foco",
+          font-size: 14,
+          font-family: "Menlo"
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Correo de contacto",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        input = frame {
+          width: 100%,
+          height: 42px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.input,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, 16px],
+          children: value,
+
+          value = text {
+            fill: palette.semantic.foreground,
+            contents: "nombre@dominio.com",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface
+          }
+        }
+
+        description = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "El contorno indica el foco de teclado.",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.4
+        }
+      }
+
+      invalid = frame {
+        width: 282px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 10px}},
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        padding: 16px,
+        children: [state, label, input, description],
+
+        state = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Error",
+          font-size: 14,
+          font-family: "Menlo"
+        }
+
+        label = text {
+          fill: palette.semantic.foreground,
+          contents: "Correo de contacto",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        input = frame {
+          width: 100%,
+          height: 42px,
+          layout: {stack: {align-items: .center}},
+          fill: palette.semantic.background,
+          border: palette.semantic.destructive,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 16px],
+          children: value,
+
+          value = text {
+            fill: palette.semantic.foreground,
+            contents: "nombre@",
+            font-size: 16,
+            font-family: layoutRoles.typeFamily.interface
+          }
+        }
+
+        description = text {
+          width: 100%,
+          fill: palette.semantic.destructive,
+          contents: "Completá el dominio de tu dirección de correo.",
+          font-size: 14,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.4
+        }
+      }
+    }
+  }
+
+  checks = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Antes de integrar",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [names, keyboard],
+
+      names = frame {
+        width: 436px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [name, body],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Nombres accesibles",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        body = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Asociá el campo a su etiqueta, instrucción y error. Nombrá los controles que solo muestran un icono.",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.35
+        }
+      }
+
+      keyboard = frame {
+        width: 436px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [name, body],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Teclado y foco",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        body = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Respetá Tab, las flechas y Escape según el patrón. Cuando cierre una capa, devolvé el foco al disparador.",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.35
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [contrast, preferences],
+
+      contrast = frame {
+        width: 436px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [name, body],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Foco y contraste",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        body = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Mantené visible el indicador de foco. Explicá el error con texto además del color.",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.35
+        }
+      }
+
+      preferences = frame {
+        width: 436px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [name, body],
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Preferencias y entrada",
+          font-size: 17,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Bold"
+        }
+
+        body = text {
+          width: 100%,
+          fill: palette.semantic.muted-foreground,
+          contents: "Probá ampliación de texto, movimiento reducido, lector de pantalla y entrada táctil.",
+          font-size: 15,
+          font-family: layoutRoles.typeFamily.interface,
+          line-height: 1.35
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,561 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/c8c414f759b48e.svg" as art4c9829d2b8c122
+import "resources/assets/catalog/vectors/0081b38558bd34.svg" as art599495a5fae348
+
+// Card
+export baselineCardDemo = frame {
+  title: "Content and action",
+  meta: {family: "card", variant: "baseline-card-demo"},
+  left: 48px,
+  top: 84px,
+  width: 432px,
+  height: 373.3px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 384px,
+    height: 325.3px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: 325.3px,
+      layout: {stack: {direction: .column}},
+      children: layerCard,
+
+      layerCard = frame {
+        title: "card",
+        width: 384px,
+        height: 279.61px,
+        layout: {stack: {direction: .column, item-gap: 24px}},
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        padding: [25px, 1px],
+        children: [layerCardHeader, layerCardContent, layerCardFooter],
+
+        layerCardHeader = frame {
+          title: "card-header",
+          width: 382px,
+          height: 84.23px,
+          layout: {stack: {direction: .column, item-gap: 8px}},
+          padding: [0px, 0px, 0px, 22.91px],
+          children: [layerCardTitle, layerCardDescription],
+
+          layerCardTitle = frame {
+            title: "card-title",
+            width: 336.19px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: "550"},
+              width: 201.59px,
+              fill: palette.semantic.card-foreground,
+              contents: "Passage study / 09",
+              font-size: layoutRoles.typeSize.default-860-title,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerCardDescription = frame {
+            title: "card-description",
+            width: 336.19px,
+            height: 51.38px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 348.77px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Three impressions on warm uncoated\nstock.",
+              font-size: layoutRoles.typeSize.default-860-body,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular",
+              line-height: 1.5
+            }
+          }
+        }
+
+        layerCardContent = frame {
+          title: "card-content",
+          width: 382px,
+          height: 52.38px,
+          layout: {stack: {direction: .column, item-gap: 0.3px}},
+          padding: [0px, 0px, 0px, 22.91px],
+          children: [layerP, layerBadge],
+
+          layerP = frame {
+            width: 336.19px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 176.92px,
+              fill: palette.semantic.card-foreground,
+              contents: "Rosario print room",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerBadge = frame {
+            title: "badge",
+            width: 99.7px,
+            height: 26.39px,
+            layout: {stack: {direction: .column}},
+            border: palette.semantic.border,
+            corner-radius: 18px,
+            padding: [4.7px, 0px, 0px, 9.81px],
+            children: layerText,
+
+            layerText = text {
+              width: 100.5px,
+              fill: palette.semantic.card-foreground,
+              contents: "Edition of 60",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerCardFooter = frame {
+          title: "card-footer",
+          width: 382px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 0px, 22.91px],
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 192.09px,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: layerButton,
+
+            layerButton = frame {
+              width: 123.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 113.11px,
+                fill: palette.semantic.card-foreground,
+                contents: "Keep edition",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineCardWithForm = frame {
+  title: "Embedded form",
+  meta: {family: "card", variant: "baseline-card-with-form"},
+  left: 544px,
+  top: 84px,
+  width: 496px,
+  height: 522.3px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 474.3px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerCard,
+
+      layerCard = frame {
+        title: "card",
+        width: 448px,
+        height: 474.3px,
+        layout: {stack: {direction: .column, item-gap: 24px}},
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.panel,
+        padding: [25px, 1px],
+        children: [layerCardHeader, layerForm],
+
+        layerCardHeader = frame {
+          title: "card-header",
+          width: 446px,
+          height: 58.55px,
+          layout: {stack: {direction: .column, item-gap: 8px}},
+          padding: [0px, 0px, 0px, 24px],
+          children: [layerCardTitle, layerCardDescription],
+
+          layerCardTitle = frame {
+            title: "card-title",
+            width: 398px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: "550"},
+              width: 180.75px,
+              fill: palette.semantic.card-foreground,
+              contents: "New print record",
+              font-size: layoutRoles.typeSize.default-860-title,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerCardDescription = frame {
+            title: "card-description",
+            width: 398px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 333.14px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Keep the title and paper note together.",
+              font-size: layoutRoles.typeSize.default-860-body,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerForm = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 20px}},
+          children: [layerCardContent, layerCardFooter],
+
+          layerCardContent = frame {
+            title: "card-content",
+            width: 446px,
+            height: 276.75px,
+            layout: {stack: {direction: .column, item-gap: 15px}},
+            padding: [0px, 0px, 0px, 24px],
+            children: [layerLabel, layerInput, layerLabel2, layerTextarea],
+
+            layerLabel = frame {
+              width: 398px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 40.46px,
+                fill: palette.semantic.card-foreground,
+                contents: "Title",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerInput = frame {
+              width: 398px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              overflow: .clip,
+              padding: [13.24px, 0px, 0px, 14.01px],
+              children: layerValue,
+
+              layerValue = text {
+                title: "Value",
+                width: 401.99px,
+                fill: palette.semantic.card-foreground,
+                contents: "Courtyard / 12",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerLabel2 = frame {
+              width: 398px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 98.58px,
+                fill: palette.semantic.card-foreground,
+                contents: "Paper note",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+
+            layerTextarea = frame {
+              width: 398px,
+              height: 140.06px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.background,
+              border: palette.semantic.border,
+              corner-radius: metrics.radii.control,
+              overflow: .clip,
+              padding: [13.72px, 0px, 0px, 14.01px],
+              children: layerValue,
+
+              layerValue = text {
+                title: "Value",
+                width: 401.99px,
+                fill: palette.semantic.card-foreground,
+                contents: "160 gsm, short grain.",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerCardFooter = frame {
+            title: "card-footer",
+            width: 446px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 24px],
+            children: layerButton,
+
+            layerButton = frame {
+              width: 123.75px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              fill: palette.semantic.primary,
+              corner-radius: metrics.radii.control,
+              padding: [12.61px, 0px, 0px, 16.56px],
+              children: layerText,
+
+              layerText = text {
+                width: 113.47px,
+                fill: palette.semantic.primary-foreground,
+                contents: "Keep record",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export motionCard = frame {
+  title: "Quick-look details",
+  meta: {family: "card", variant: "motion-card"},
+  left: 48px,
+  top: 694.3px,
+  width: 464px,
+  height: 575.22px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 416px,
+    height: 527.22px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerArticle,
+
+    layerArticle = frame {
+      width: 416px,
+      height: 527.22px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.card,
+      border: palette.semantic.border,
+      corner-radius: metrics.radii.panel,
+      overflow: .clip,
+      padding: [1px, 0px, 0px, 1px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: 414px,
+        height: 345px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        overflow: .clip,
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerOriginalDeltaFoldReliefPrintWithADarkRiverBendOn,
+
+          layerOriginalDeltaFoldReliefPrintWithADarkRiverBendOn = frame {
+            width: 414px,
+            height: 345px,
+            children: [lightArtwork, darkArtwork],
+
+            lightArtwork = asset {
+              width: 414px,
+              height: 345px,
+              opacity: specimenPaint.artwork.light,
+              contents: art599495a5fae348
+            }
+
+            darkArtwork = asset {
+              width: 414px,
+              height: 345px,
+              opacity: specimenPaint.artwork.dark,
+              contents: art4c9829d2b8c122
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 414px,
+        height: 180.22px,
+        layout: {stack: {direction: .column}},
+        padding: [25px, 0px, 0px, 25px],
+        children: [layerH3, layoutGap1, layerP, layoutGap2, layerDiv],
+
+        layoutGap1 = frame {
+          width: 0px,
+          height: 10px
+        }
+
+        layoutGap2 = frame {
+          width: 0px,
+          height: 24.99px
+        }
+
+        layerH3 = frame {
+          width: 175.47px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerButton,
+
+          layerButton = frame {
+            width: 175.47px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: "550"},
+              width: 207.47px,
+              fill: palette.semantic.card-foreground,
+              contents: "Delta fold · proof 04",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 364px,
+          height: 51.38px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 415.31px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: "Cotton rag paper, 180 × 240 mm; ink field, 120\n× 180 mm.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular",
+            line-height: 1.5
+          }
+        }
+
+        layerDiv = frame {
+          width: 364px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 364px,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 364px,
+              height: 18.98px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 364px,
+                height: 18.98px,
+                layout: {stack: {direction: .column}},
+                overflow: .clip,
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 146.56px,
+                  fill: palette.semantic.card-foreground,
+                  contents: "Rosario print index",
+                  font-size: layoutRoles.typeSize.default-860-xs,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

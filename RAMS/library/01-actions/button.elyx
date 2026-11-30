@@ -1,0 +1,921 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "resources/assets/catalog/vectors/a589ca3cb35520.svg" as art493a6e4cb388ca
+import "resources/assets/catalog/vectors/b83e05b0cade4c.svg" as art8596e7d07abc9f
+import "resources/assets/catalog/vectors/6595298bdf5695.svg" as artc7aa25c61bd195
+import "resources/assets/catalog/vectors/9ad95195527449.svg" as artf742c916deb0c1
+
+// Button
+export baselineButtonDemo = frame {
+  title: "Text and icon buttons",
+  meta: {family: "button", variant: "baseline-button-demo"},
+  left: 48px,
+  top: 84px,
+  width: 372.23px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 324.23px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 20px}},
+      children: [layerDiv, layerButton],
+
+      layerDiv = frame {
+        width: 259.23px,
+        height: 90.69px,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 170.41px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 169.28px,
+            fill: palette.semantic.foreground,
+            contents: "Keep terrace study",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerButton = frame {
+        title: "button",
+        width: 45px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [14.72px, 0px, 0px, 14.72px],
+        children: layerSvg,
+
+        layerSvg = asset {
+          width: 15.56px,
+          height: 15.56px,
+          fill: palette.semantic.foreground,
+          contents: art8596e7d07abc9f
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonOutline = frame {
+  title: "Outline",
+  meta: {family: "button", variant: "baseline-button-outline"},
+  left: 484.23px,
+  top: 84px,
+  width: 307.23px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 259.23px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: 90.69px,
+      layout: {stack: {direction: .column}},
+      children: layerButton,
+
+      layerButton = frame {
+        width: 170.41px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 169.28px,
+          fill: palette.semantic.foreground,
+          contents: "Keep terrace study",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonSecondary = frame {
+  title: "Secondary",
+  meta: {family: "button", variant: "baseline-button-secondary"},
+  left: 855.46px,
+  top: 84px,
+  width: 307.23px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 259.23px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: 90.69px,
+      layout: {stack: {direction: .column}},
+      children: layerButton,
+
+      layerButton = frame {
+        width: 170.41px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 169.28px,
+          fill: palette.semantic.accent-foreground,
+          contents: "Keep terrace study",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonGhost = frame {
+  title: "No surface",
+  meta: {family: "button", variant: "baseline-button-ghost"},
+  left: 48px,
+  top: 310.69px,
+  width: 307.23px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 259.23px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: 90.69px,
+      layout: {stack: {direction: .column}},
+      children: layerButton,
+
+      layerButton = frame {
+        width: 170.41px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 169.28px,
+          fill: palette.semantic.foreground,
+          contents: "Keep terrace study",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonLink = frame {
+  title: "Link appearance",
+  meta: {family: "button", variant: "baseline-button-link"},
+  left: 419.23px,
+  top: 310.69px,
+  width: 280px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [36.5px, 0px, 0px, 77.81px],
+  children: specimen,
+
+  specimen = frame {
+    width: 124.39px,
+    height: 45px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerButton,
+
+    layerButton = frame {
+      title: "button",
+      width: 124.39px,
+      height: layoutRoles.nativeControlHeight.default-md,
+      layout: {stack: {direction: .column}},
+      corner-radius: metrics.radii.control,
+      padding: [12.61px, 0px, 0px, 16.56px],
+      children: layerText,
+
+      layerText = text {
+        width: 114.26px,
+        fill: palette.semantic.foreground,
+        contents: "Pablo Zarate",
+        font-size: layoutRoles.typeSize.default-860-sm,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium",
+        underline: .single
+      }
+    }
+  }
+}
+
+export baselineButtonDestructive = frame {
+  title: "Destructive action",
+  meta: {family: "button", variant: "baseline-button-destructive"},
+  left: 763.23px,
+  top: 310.69px,
+  width: 333.58px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 285.58px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerButton, layerStatus],
+
+      layerButton = frame {
+        width: 131.02px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.destructive,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.57px],
+        children: layerText,
+
+        layerText = text {
+          width: 122.4px,
+          fill: .white,
+          contents: "Discard proof",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 285.58px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        children: layerSpan,
+
+        layerSpan = frame {
+          width: 100%,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 317.58px,
+            fill: palette.semantic.foreground,
+            contents: "Folded proof / 03 is ready for review.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonSize = frame {
+  title: "Sizes",
+  meta: {family: "button", variant: "baseline-button-size"},
+  left: 48px,
+  top: 537.38px,
+  width: 586.81px,
+  height: 173.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 538.81px,
+    height: 125.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 5px}},
+      children: [layerLabel, layerDiv],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 2.69px}},
+        padding: [2px, 0px, 0px],
+        children: [layerText, layerNativeSelect],
+
+        layerText = text {
+          width: 49.86px,
+          fill: palette.semantic.foreground,
+          contents: "Style",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+
+        layerNativeSelect = frame {
+          title: "native-select",
+          width: 538.81px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          overflow: .clip,
+          padding: [13.24px, 0px, 0px, 14.01px],
+          children: layerValue,
+
+          layerValue = text {
+            title: "Value",
+            width: 520.8px,
+            fill: palette.semantic.foreground,
+            contents: "outline",
+            font-size: layoutRoles.typeSize.default-860-input,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: 50px,
+        layout: {stack: {align-items: .center, item-gap: 15px}},
+        children: [layerButton, layerButton2, layerButton3, layerButton4],
+
+        layerButton = frame {
+          width: 123.45px,
+          height: layoutRoles.nativeControlHeight.default-xs,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [7.61px, 0px, 0px, 16.57px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.11px,
+            fill: palette.semantic.foreground,
+            contents: "Keep edition",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerButton2 = frame {
+          width: 123.45px,
+          height: layoutRoles.nativeControlHeight.default-sm,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [10.11px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.11px,
+            fill: palette.semantic.foreground,
+            contents: "Keep edition",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerButton3 = frame {
+          width: 123.45px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.11px,
+            fill: palette.semantic.foreground,
+            contents: "Keep edition",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerButton4 = frame {
+          width: 123.45px,
+          height: layoutRoles.nativeControlHeight.default-lg,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [15.11px, 0px, 0px, 16.57px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.11px,
+            fill: palette.semantic.foreground,
+            contents: "Keep edition",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonIcon = frame {
+  title: "Icon only",
+  meta: {family: "button", variant: "baseline-button-icon"},
+  left: 704.81px,
+  top: 537.38px,
+  width: 280px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [36.5px, 0px, 0px, 117.5px],
+  children: specimen,
+
+  specimen = frame {
+    width: 45px,
+    height: 45px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerButton,
+
+    layerButton = frame {
+      title: "button",
+      width: 45px,
+      height: layoutRoles.nativeControlHeight.default-md,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      border: palette.semantic.border,
+      corner-radius: metrics.radii.control,
+      padding: [14.72px, 0px, 0px, 14.72px],
+      children: layerSvg,
+
+      layerSvg = asset {
+        width: 15.56px,
+        height: 15.56px,
+        fill: palette.semantic.foreground,
+        contents: art8596e7d07abc9f
+      }
+    }
+  }
+}
+
+export baselineButtonLoading = frame {
+  title: "Loading state",
+  meta: {family: "button", variant: "baseline-button-loading"},
+  left: 1048.81px,
+  top: 537.38px,
+  width: 280px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [36.5px, 0px, 0px, 75.33px],
+  children: specimen,
+
+  specimen = frame {
+    width: 129.34px,
+    height: 45px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerButton,
+
+    layerButton = frame {
+      width: 129.34px,
+      height: layoutRoles.nativeControlHeight.default-md,
+      opacity: 0.5,
+      layout: {stack: {item-gap: 7.78px}},
+      fill: palette.semantic.primary,
+      corner-radius: metrics.radii.control,
+      padding: [12.61px, 0px, 0px, 16.56px],
+      children: [alignLayerSpinner, layerText],
+
+      alignLayerSpinner = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2.11px, 0px, 0px],
+        children: layerSpinner
+      }
+
+      layerSpinner = asset {
+        width: 15.56px,
+        height: 15.56px,
+        fill: palette.semantic.primary-foreground,
+        contents: art493a6e4cb388ca
+      }
+
+      layerText = text {
+        width: 91.64px,
+        fill: palette.semantic.primary-foreground,
+        contents: "Preparing",
+        font-size: layoutRoles.typeSize.default-860-sm,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold"
+      }
+    }
+  }
+}
+
+export motionButton = frame {
+  title: "Label and width morph",
+  meta: {family: "button", variant: "motion-button"},
+  left: 48px,
+  top: 799.07px,
+  width: 496px,
+  height: 339.55px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 291.55px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 448px,
+      height: 291.55px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 15px}
+      },
+      children: [
+        layerHeader,
+        layerDiv,
+        layerFoldedRosarioBookletCover,
+        layerStatus
+      ],
+
+      layerHeader = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 169.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Print room / Argentina",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 175.72px,
+            fill: palette.semantic.foreground,
+            contents: "A river, four pages",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 448px,
+        height: 45px,
+        layout: {stack: {item-gap: 9.99px}},
+        padding: [0px, 0px, 0px, 88.88px],
+        children: [layerButton, layerButton2],
+
+        layerButton = frame {
+          width: 154.13px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.primary,
+          corner-radius: metrics.radii.control,
+          padding: [11.61px, 0px, 0px, 16.56px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 121px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 0.29px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 120.39px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 120.39px,
+                height: 21.78px,
+                layout: {stack: {item-gap: 10px}},
+                padding: [1px, 0px, 0px],
+                children: [alignLayerSvg, layerText],
+
+                alignLayerSvg = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  padding: [1.89px, 0px, 0px],
+                  children: layerSvg
+                }
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: artc7aa25c61bd195
+                }
+
+                layerText = text {
+                  width: 118.1px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Unfold sheet",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+
+        layerButton2 = frame {
+          width: 106.13px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [11.61px, 0px, 0px, 16.56px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 73px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 0.11px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 72.78px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 72.78px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 91.52px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reset fold",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerFoldedRosarioBookletCover = asset {
+        width: 240px,
+        height: 132.89px,
+        fill: palette.semantic.foreground,
+        contents: artf742c916deb0c1
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 448px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 222.97px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Folded cover · one page visible",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}
+
+export baselineButtonDemoKept = frame {
+  title: "Text and icon buttons — Guardado",
+  meta: {family: "button", state: "kept", variant: "baseline-button-demo"},
+  left: 48px,
+  top: 1242.62px,
+  width: 372.23px,
+  height: 138.69px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 324.23px,
+    height: 90.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 20px}},
+      children: [layerDiv, layerButton],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [layerButton, layerStatus],
+
+        layerButton = frame {
+          width: 192.09px,
+          height: layoutRoles.nativeControlHeight.default-md,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 190.97px,
+            fill: palette.semantic.foreground,
+            contents: "Remove from shortlist",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerStatus = frame {
+          title: "status",
+          width: 259.23px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 291.23px,
+              fill: palette.semantic.foreground,
+              contents: "Shortlist: Terrace study / Rosario.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+
+      layerButton = frame {
+        title: "button",
+        width: 45px,
+        height: layoutRoles.nativeControlHeight.default-md,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [14.72px, 0px, 0px, 14.72px],
+        children: layerSvg,
+
+        layerSvg = asset {
+          width: 15.56px,
+          height: 15.56px,
+          fill: palette.semantic.foreground,
+          contents: art8596e7d07abc9f
+        }
+      }
+    }
+  }
+}

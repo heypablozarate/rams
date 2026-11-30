@@ -1,0 +1,1417 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/01-actions/hold-to-confirm.elyx" as library
+import "resources/assets/catalog/vectors/85f86deb550689.svg" as art85f86deb550689
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/3c72fad5cc1d6b.svg" as art3c72fad5cc1d6b
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenMotionHoldToConfirm
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Hold To Confirm",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenMotionHoldToConfirm = frame {
+  title: "Press-and-hold confirmation",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 62px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateSpecimen5]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Press-and-hold confirmation",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionHoldToConfirm {}
+
+  stateCaption2 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Prueba local marcada como aprobada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Prueba local marcada como aprobada",
+    meta: {
+      source: "recipe",
+      state: "confirmed",
+      variant: "motion-hold-to-confirm",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 309.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 269.81px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaMarkTheSampleProof,
+
+      layerCordobaMarkTheSampleProof = frame {
+        width: 640px,
+        height: 255.81px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerP,
+          layerSampleProofMarked,
+          layerSpan,
+          layerStatus,
+          layerButton,
+          layerP2
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 220.66px,
+              fill: palette.semantic.foreground,
+              contents: "Mark the sample proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 293.94px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Local sample state: proof marked approved.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerSampleProofMarked = frame {
+          width: 640px,
+          height: 45px,
+          fill: palette.semantic.card,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          children: [layerSpan2, layerSpan3],
+
+          layerSpan2 = frame {
+            left: 228.73px,
+            top: 11.61px,
+            width: 182.52px,
+            height: 21.78px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 18px,
+                  height: 18px,
+                  fill: palette.semantic.foreground,
+                  contents: art3c72fad5cc1d6b
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 154.52px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan2,
+
+              layerSpan2 = frame {
+                width: 154.52px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 176.52px,
+                  fill: palette.semantic.foreground,
+                  contents: "Sample proof marked",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerSpan3 = frame {
+            left: 0px,
+            top: 0px,
+            width: 640px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            corner-radius: metrics.radii.control,
+            padding: [11.61px, 0px, 0px, 228.73px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 182.52px,
+              height: 21.78px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.background,
+                    contents: art3c72fad5cc1d6b
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 154.52px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 154.52px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 176.52px,
+                    fill: palette.semantic.background,
+                    contents: "Sample proof marked",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 648.17px,
+            fill: palette.semantic.foreground,
+            contents: "Press and hold for 0.9 seconds to confirm. With a keyboard, hold Space or Enter.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStatus = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 189.81px,
+            fill: palette.semantic.foreground,
+            contents: "Sample proof marked",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 251.08px],
+          children: layerText,
+
+          layerText = text {
+            width: 159.13px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset sample state",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 607.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The 900 ms hold changes only this local example state; it does not approve a production proof.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Confirmación en curso",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Confirmación en curso",
+    meta: {
+      source: "recipe",
+      state: "holding",
+      variant: "motion-hold-to-confirm",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 309.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 269.81px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaMarkTheSampleProof,
+
+      layerCordobaMarkTheSampleProof = frame {
+        width: 640px,
+        height: 255.81px,
+        layout: {stack: {direction: .column, align-items: .center}},
+        children: [
+          layerHeader,
+          layoutGap1,
+          layerP,
+          layoutGap2,
+          layerHoldToMarkSampleProofApproved,
+          layoutGap3,
+          layerSpan,
+          layerButton,
+          layoutGap4,
+          layerP2
+        ],
+
+        layoutGap1 = frame {
+          width: 0px,
+          height: 20px
+        }
+
+        layoutGap2 = frame {
+          width: 0px,
+          height: 20.35px
+        }
+
+        layoutGap3 = frame {
+          width: 0px,
+          height: 20.33px
+        }
+
+        layoutGap4 = frame {
+          width: 0px,
+          height: 20px
+        }
+
+        layerHeader = frame {
+          width: 640px,
+          height: 47.84px,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 220.66px,
+              fill: palette.semantic.foreground,
+              contents: "Mark the sample proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 278.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Local sample state: proof not yet marked.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerHoldToMarkSampleProofApproved = frame {
+          width: 630.4px,
+          height: 44.33px,
+          fill: statePaint.colors.tone-f97d5d58c4c106,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          children: [layerSpan2, layerSpan3],
+
+          layerSpan2 = frame {
+            left: 171.9px,
+            top: 11.43px,
+            width: 286.6px,
+            height: 21.45px,
+            layout: {stack: {align-items: .center, item-gap: 9.85px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 17.73px,
+                  height: 17.73px,
+                  fill: palette.semantic.foreground,
+                  contents: art85f86deb550689
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 259.02px,
+              height: 21.45px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan2,
+
+              layerSpan2 = frame {
+                width: 259.02px,
+                height: 21.45px,
+                layout: {stack: {direction: .column}},
+                padding: [0.99px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 281.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Hold to mark sample proof approved",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerSpan3 = frame {
+            left: 0px,
+            top: 0px,
+            width: 630.4px,
+            height: 44.33px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            corner-radius: metrics.radii.control,
+            padding: [11.43px, 0px, 0px, 171.9px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 286.6px,
+              height: 21.45px,
+              layout: {stack: {align-items: .center, item-gap: 9.85px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 17.73px,
+                    height: 17.73px,
+                    fill: palette.semantic.background,
+                    contents: art85f86deb550689
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 259.02px,
+                height: 21.45px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 259.02px,
+                  height: 21.45px,
+                  layout: {stack: {direction: .column}},
+                  padding: [0.99px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 281.02px,
+                    fill: palette.semantic.background,
+                    contents: "Hold to mark sample proof approved",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 648.17px,
+            fill: palette.semantic.foreground,
+            contents: "Press and hold for 0.9 seconds to confirm. With a keyboard, hold Space or Enter.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 251.08px],
+          children: layerText,
+
+          layerText = text {
+            width: 159.13px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset sample state",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 607.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The 900 ms hold changes only this local example state; it does not approve a production proof.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Hold to mark sample proof approved",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Hold to mark sample proof approved",
+    meta: {
+      source: "browser-focus",
+      state: "focus-hold-to-mark-sample-proof-approved-0",
+      variant: "motion-hold-to-confirm",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 309.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 269.81px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaMarkTheSampleProof,
+
+      layerCordobaMarkTheSampleProof = frame {
+        width: 640px,
+        height: 255.81px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerP,
+          layerHoldToMarkSampleProofApproved,
+          layerSpan,
+          layerButton,
+          layerP2
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 220.66px,
+              fill: palette.semantic.foreground,
+              contents: "Mark the sample proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 278.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Local sample state: proof not yet marked.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerHoldToMarkSampleProofApproved = frame {
+          width: 640px,
+          height: 45px,
+          fill: palette.semantic.card,
+          border: [
+            statePaint.colors.tone-ded0cf43bfb231,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          children: [layerSpan2, layerSpan3],
+
+          layerSpan2 = frame {
+            left: 174.52px,
+            top: 11.61px,
+            width: 290.97px,
+            height: 21.78px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 18px,
+                  height: 18px,
+                  fill: palette.semantic.foreground,
+                  contents: art85f86deb550689
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 262.97px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan2,
+
+              layerSpan2 = frame {
+                width: 262.97px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 284.97px,
+                  fill: palette.semantic.foreground,
+                  contents: "Hold to mark sample proof approved",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerSpan3 = frame {
+            left: 0px,
+            top: 0px,
+            width: 640px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            corner-radius: metrics.radii.control,
+            padding: [11.61px, 0px, 0px, 174.52px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 290.97px,
+              height: 21.78px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.background,
+                    contents: art85f86deb550689
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 262.97px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 262.97px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 284.97px,
+                    fill: palette.semantic.background,
+                    contents: "Hold to mark sample proof approved",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 648.17px,
+            fill: palette.semantic.foreground,
+            contents: "Press and hold for 0.9 seconds to confirm. With a keyboard, hold Space or Enter.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 251.08px],
+          children: layerText,
+
+          layerText = text {
+            width: 159.13px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset sample state",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 607.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The 900 ms hold changes only this local example state; it does not approve a production proof.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 694px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Hold to mark sample proof approved",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Puntero encima · Hold to mark sample proof approved",
+    meta: {
+      source: "browser-hover",
+      state: "hover-hold-to-mark-sample-proof-approved-0",
+      variant: "motion-hold-to-confirm",
+      viewport: "860"
+    },
+    width: 694px,
+    height: 309.81px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 654px,
+      height: 269.81px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerCordobaMarkTheSampleProof,
+
+      layerCordobaMarkTheSampleProof = frame {
+        width: 640px,
+        height: 255.81px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        children: [
+          layerHeader,
+          layerP,
+          layerHoldToMarkSampleProofApproved,
+          layerSpan,
+          layerButton,
+          layerP2
+        ],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 4px}},
+          children: [layerP, layerH2],
+
+          layerP = frame {
+            width: 640px,
+            height: 18.98px,
+            layout: {stack: {item-gap: -9.92px}},
+            padding: [1px, 0px, 0px],
+            children: [layerText, layerText2],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 63.65px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Córdoba",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerText2 = text {
+              meta: {sourceWeight: 400},
+              width: 87.4px,
+              fill: palette.semantic.muted-foreground,
+              contents: "· print room",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH2 = frame {
+            width: 640px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 220.66px,
+              fill: palette.semantic.foreground,
+              contents: "Mark the sample proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 100%,
+            height: 18.98px,
+            layout: {stack: {direction: .column}},
+            padding: [1px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 278.13px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Local sample state: proof not yet marked.",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerHoldToMarkSampleProofApproved = frame {
+          width: 640px,
+          height: 45px,
+          fill: statePaint.colors.tone-f97d5d58c4c106,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          children: [layerSpan2, layerSpan3],
+
+          layerSpan2 = frame {
+            left: 174.52px,
+            top: 11.61px,
+            width: 290.97px,
+            height: 21.78px,
+            layout: {stack: {align-items: .center, item-gap: 10px}},
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 18px,
+                  height: 18px,
+                  fill: palette.semantic.foreground,
+                  contents: art85f86deb550689
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              width: 262.97px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan2,
+
+              layerSpan2 = frame {
+                width: 262.97px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 284.97px,
+                  fill: palette.semantic.foreground,
+                  contents: "Hold to mark sample proof approved",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+
+          layerSpan3 = frame {
+            left: 0px,
+            top: 0px,
+            width: 640px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.foreground,
+            corner-radius: metrics.radii.control,
+            padding: [11.61px, 0px, 0px, 174.52px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 290.97px,
+              height: 21.78px,
+              layout: {stack: {align-items: .center, item-gap: 10px}},
+              children: [layerSpan, layerSpan2],
+
+              layerSpan = frame {
+                width: .auto,
+                height: .auto,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 100%,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.background,
+                    contents: art85f86deb550689
+                  }
+                }
+              }
+
+              layerSpan2 = frame {
+                width: 262.97px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: 262.97px,
+                  height: 21.78px,
+                  layout: {stack: {direction: .column}},
+                  padding: [1px, 0px, 0px],
+                  children: layerText,
+
+                  layerText = text {
+                    width: 284.97px,
+                    fill: palette.semantic.background,
+                    contents: "Hold to mark sample proof approved",
+                    font-size: layoutRoles.typeSize.default-860-sm,
+                    font-family: layoutRoles.typeFamily.interface,
+                    font-style: "Medium"
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerSpan = frame {
+          left: 0px,
+          top: 0px,
+          width: 1px,
+          height: 1px,
+          ignore-stack: .true,
+          overflow: .clip,
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 648.17px,
+            fill: palette.semantic.foreground,
+            contents: "Press and hold for 0.9 seconds to confirm. With a keyboard, hold Space or Enter.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 640px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 251.08px],
+          children: layerText,
+
+          layerText = text {
+            width: 159.13px,
+            fill: palette.semantic.secondary-foreground,
+            contents: "Reset sample state",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerP2 = frame {
+          width: 640px,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 607.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "The 900 ms hold changes only this local example state; it does not approve a production proof.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}

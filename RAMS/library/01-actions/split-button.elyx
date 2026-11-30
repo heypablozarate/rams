@@ -1,0 +1,456 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/526a9fed2a4c56.svg" as art547ceb6dd4400f
+import "resources/assets/catalog/vectors/7d949fc40912bc.svg" as art8755b86106dd8a
+import "resources/assets/catalog/vectors/c04da682f2a5af.svg" as artd15801e0b72413
+
+// Split Button
+export motionSplitButton = frame {
+  title: "Primary action with alternatives",
+  meta: {family: "split-button", variant: "motion-split-button"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: 350.66px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 302.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 15px}
+      },
+      children: [
+        layerHeader,
+        layerDiv,
+        layerPortraitPrintExchangePoster,
+        layerStatus
+      ],
+
+      layerHeader = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerSpan, layerStrong],
+
+        layerSpan = frame {
+          width: 100%,
+          height: 18.98px,
+          layout: {stack: {direction: .column}},
+          padding: [1px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 169.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Print room / Argentina",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerStrong = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 239.52px,
+            fill: palette.semantic.foreground,
+            contents: "Mendoza / print exchange",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 448px,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [0px, 0px, 0px, 127.42px],
+        children: layerButtonGroup,
+
+        layerButtonGroup = frame {
+          title: "button-group",
+          width: 193.14px,
+          height: 45px,
+          layout: {stack: {}},
+          fill: palette.semantic.primary,
+          border: palette.semantic.primary,
+          corner-radius: metrics.radii.control,
+          padding: 1px,
+          children: [layerButton, layerDropdownMenuTrigger],
+
+          layerButton = frame {
+            width: 153.14px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            corner-radius: [17px, 0px, 0px, 17px],
+            padding: [9.83px, 0px, 0px, 15.56px],
+            children: [layerSpan, layerSpan2],
+
+            layerSpan = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 100%,
+                height: 23.34px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                children: [layerSpan, layerSpan2],
+
+                layerSpan = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: .auto,
+                    layout: {stack: {direction: .column}},
+                    children: layerSvg,
+
+                    layerSvg = asset {
+                      width: 16px,
+                      height: 16px,
+                      fill: palette.semantic.primary-foreground,
+                      contents: art8755b86106dd8a
+                    }
+                  }
+                }
+
+                layerSpan2 = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {item-gap: 3.4px}},
+                  children: [layerSpan, layerSpan3],
+
+                  layerSpan = frame {
+                    width: .auto,
+                    height: .auto,
+                    layout: {stack: {}},
+                    children: [layerSpan, layerSpan2, layerSpan3, layerSpan4],
+
+                    layerSpan = frame {
+                      width: 10.33px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 14.71px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "S",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan2 = frame {
+                      width: 8.89px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 12.93px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "a",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan3 = frame {
+                      width: 8.56px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 12.53px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "v",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan4 = frame {
+                      width: 8.97px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 13.03px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "e",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+                  }
+
+                  layerSpan3 = frame {
+                    width: .auto,
+                    height: .auto,
+                    layout: {stack: {}},
+                    children: [
+                      layerSpan,
+                      layerSpan2,
+                      layerSpan3,
+                      layerSpan4,
+                      layerSpan5,
+                      layerSpan6,
+                      layerSpan7,
+                      layerSpan8
+                    ],
+
+                    layerSpan = frame {
+                      width: 9.59px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 13.8px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "p",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan2 = frame {
+                      width: 9.23px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 13.35px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "o",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan3 = frame {
+                      width: 6.2px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 9.63px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "r",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan4 = frame {
+                      width: 5.98px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 9.36px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "t",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan5 = frame {
+                      width: 6.2px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 9.63px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "r",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan6 = frame {
+                      width: 8.89px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 12.93px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "a",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan7 = frame {
+                      width: 3.8px,
+                      height: 23.34px,
+                      children: layerText,
+
+                      layerText = text {
+                        left: 0px,
+                        top: 2px,
+                        width: 6.67px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "i",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerSpan8 = frame {
+                      width: 5.98px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 9.36px,
+                        fill: palette.semantic.primary-foreground,
+                        contents: "t",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            layerSpan2 = frame {
+              left: 76.06px,
+              top: 21px,
+              width: 1px,
+              height: 1px,
+              ignore-stack: .true,
+              overflow: .clip,
+              children: layerText,
+
+              layerText = text {
+                left: 0px,
+                top: 2px,
+                width: 120.67px,
+                fill: palette.semantic.primary-foreground,
+                contents: "Save portrait",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Bold"
+              }
+            }
+          }
+
+          layerDropdownMenuTrigger = frame {
+            title: "dropdown-menu-trigger",
+            width: 38px,
+            height: 43px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: {
+              color: specimenPaint.colors.pair-3cb11dddea04d7,
+              sides: .left
+            },
+            corner-radius: [0px, 17px, 17px, 0px],
+            padding: [13.5px, 0px, 0px, 11.5px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 16px,
+              height: 16px,
+              fill: palette.semantic.primary-foreground,
+              contents: art547ceb6dd4400f
+            }
+          }
+        }
+      }
+
+      layerPortraitPrintExchangePoster = asset {
+        width: 240px,
+        height: 144px,
+        fill: palette.semantic.foreground,
+        contents: artd15801e0b72413
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 448px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 318.25px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Download an original SVG in either proportion.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+title = text {
+  left: 48px,
+  top: 30px,
+  fill: palette.semantic.foreground,
+  contents: "Dialog · Confirmation modal",
+  font-size: 36,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+compact = frame {
+  title: "Compact · 390 px",
+  meta: {density: "compact", variant: "baseline-dialog-demo"},
+  left: 48px,
+  top: 108px,
+  width: 258px,
+  height: 108px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 46.24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 165.52px,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerButton,
+
+      layerButton = frame {
+        width: 100%,
+        height: 36px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [9.14px, 0px, 0px, 15.07px],
+        children: layerText,
+
+        layerText = text {
+          width: 167.39px,
+          fill: palette.semantic.foreground,
+          contents: "Review terrace proof",
+          font-size: layoutRoles.typeSize.compact-390-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+wide = frame {
+  title: "Wide · 1180 px",
+  meta: {density: "wide", variant: "baseline-dialog-demo"},
+  left: 386px,
+  top: 108px,
+  width: 258px,
+  height: 108px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 26.41px],
+  children: specimen,
+
+  specimen = frame {
+    width: 205.19px,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column}},
+      children: layerButton,
+
+      layerButton = frame {
+        width: 100%,
+        height: 54px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [15.55px, 0px, 0px, 17px],
+        children: layerText,
+
+        layerText = text {
+          width: 203.19px,
+          fill: palette.semantic.foreground,
+          contents: "Review terrace proof",
+          font-size: layoutRoles.typeSize.wide-1180-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}

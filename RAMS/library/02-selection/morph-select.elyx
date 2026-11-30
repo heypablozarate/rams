@@ -1,0 +1,236 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/ca36032a5ee2f7.svg" as arta68dfd88e132ab
+
+// Morph Select
+export motionMorphSelect = frame {
+  title: "Grouped searchable morphing select",
+  meta: {family: "morph-select", variant: "motion-morph-select"},
+  left: 48px,
+  top: 84px,
+  width: 728px,
+  height: 310.94px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 680px,
+    height: 262.94px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 680px,
+      height: 262.94px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerP, layerDiv, layerDiv2],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 680px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 217.28px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: "Folio 21 · paper worksheet",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 680px,
+          height: 28.91px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            width: 242.86px,
+            fill: palette.semantic.foreground,
+            contents: "A3 paper allocation",
+            font-size: layoutRoles.typeSize.default-860-xl,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "SemiBold"
+          }
+        }
+      }
+
+      layerP = frame {
+        width: 680px,
+        height: 23.34px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 592.13px,
+          fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+          contents: "Choose a sample stock to estimate the paper mass for one hundred A3 sheets.",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerDiv = frame {
+        width: 680px,
+        height: 78.34px,
+        layout: {stack: {direction: .column, item-gap: 10.01px}},
+        children: [layerSpan, layerDiv],
+
+        layerSpan = frame {
+          width: 139.66px,
+          height: 23.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.66px,
+            fill: specimenPaint.colors.pair-6c20b0da1c9ec2,
+            contents: "Edition paper stock",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerDiv = frame {
+          width: 206px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          children: layerDiv,
+
+          layerDiv = frame {
+            width: 206px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.card,
+            shadow: {
+              drop-shadow: {
+                color: specimenPaint.colors.pair-f8813e413fdc2c,
+                offset: point(0px, 1px),
+                blur-radius: 2px,
+                spread: 0px
+              }
+            },
+            corner-radius: 22.5px,
+            overflow: .clip,
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: 206px,
+              height: 45px,
+              children: [layerCombobox, layerSpan],
+
+              layerCombobox = frame {
+                title: "combobox",
+                left: 0px,
+                top: 0px,
+                width: 206px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                padding: [10px, 0px, 0px, 14px],
+                children: layerSpan,
+
+                layerSpan = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerSpan,
+
+                  layerSpan = frame {
+                    width: 100%,
+                    height: 25px,
+                    layout: {stack: {direction: .column}},
+                    padding: [0.83px, 0px, 0px],
+                    children: layerSpan,
+
+                    layerSpan = frame {
+                      width: 155.66px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 187.66px,
+                        fill: palette.semantic.muted-foreground,
+                        contents: "Choose a paper stock",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+              }
+
+              layerSpan = frame {
+                left: 178px,
+                top: 14.5px,
+                width: 16px,
+                height: 16px,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 16px,
+                  height: 16px,
+                  fill: palette.semantic.muted-foreground,
+                  contents: arta68dfd88e132ab
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 115.42px,
+          height: 45px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.muted,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 103.23px,
+            fill: palette.semantic.accent-foreground,
+            contents: "Clear stock",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}

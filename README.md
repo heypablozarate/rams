@@ -20,6 +20,10 @@ npm run preview
 
 The build generates the catalog documents and source listings, checks TypeScript, and writes the static site to `dist/`. It verifies the code listings, the source package manifest, and the fonts in the finished site. A static host can serve that directory at the domain root. For deployment at a mounted path, set `RAMS_CATALOG_BASE=/rams/ npm run build` and serve the index at `/rams` with files beneath `/rams/`. Component pages use hash routes such as `/rams#/components/signature-pad`.
 
+## Edit the design library in Elyx
+
+Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The public library uses bundled Geist fonts and includes 151 component families, 268 variants, and 1,871 registered states. See the [Elyx project guide](RAMS/README.md) for the canvas, documentation search and state boards.
+
 ## Use RAMS skills
 
 Install all seven RAMS skills into your project with Node.js 22 or newer. From this checkout, run:

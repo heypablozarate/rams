@@ -1,0 +1,196 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/search-layout.elyx" as searchLayout
+import "library/02-selection/combobox.elyx" as library
+
+title = text {
+  left: 48px,
+  top: 30px,
+  fill: palette.semantic.foreground,
+  contents: "Combobox · Popover or mobile drawer",
+  font-size: 36,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+compact = frame {
+  title: "Compact · 390 px",
+  meta: {density: "compact", variant: "baseline-combobox-responsive"},
+  left: 48px,
+  top: 108px,
+  width: 398px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          item-gap: searchLayout.geometry.preview-field-gap
+        }
+      },
+      children: [layerLabel, layerButton],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.11px],
+        children: layerText,
+
+        layerText = text {
+          width: 57.87px,
+          fill: palette.semantic.foreground,
+          contents: "Edition",
+          font-size: layoutRoles.typeSize.compact-390-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.compact-md,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Choose an edition",
+          font-size: layoutRoles.typeSize.compact-390-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+wide = frame {
+  title: "Wide · 1180 px",
+  meta: {density: "wide", variant: "baseline-combobox-responsive"},
+  left: 526px,
+  top: 108px,
+  width: 496px,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: 24px,
+  children: specimen,
+
+  specimen = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerDiv,
+
+    layerDiv = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          item-gap: searchLayout.geometry.preview-field-gap
+        }
+      },
+      children: [layerLabel, layerButton],
+
+      layerLabel = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 2.69px],
+        children: layerText,
+
+        layerText = text {
+          width: 72.63px,
+          fill: palette.semantic.foreground,
+          contents: "Edition",
+          font-size: layoutRoles.typeSize.wide-1180-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerButton = frame {
+        width: 100%,
+        height: layoutRoles.nativeControlHeight.wide-md,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: layerText,
+
+        layerText = text {
+          fill: palette.semantic.foreground,
+          contents: "Choose an edition",
+          font-size: layoutRoles.typeSize.wide-1180-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+compactDrawerOpen = frame : library.baselineComboboxResponsiveDrawer {
+  title: "Cajón móvil abierto · 390 px",
+  left: 48px,
+  top: 322px
+}
+
+compactDrawerFocused = frame : library.baselineComboboxResponsiveDrawer {
+  title: "Cajón móvil con foco en búsqueda · 390 px",
+  meta: {
+    source: "recipe",
+    state: "mobile-drawer-search-focus",
+    variant: "baseline-combobox-responsive",
+    viewport: "390"
+  },
+  left: 558px,
+  top: 322px,
+
+  visual {
+    layerDrawerContent {
+      layerDiv {
+        layerCommand {
+          layerDiv {
+            layerInput {
+              border[0].color: palette.semantic.ring,
+              border[0].width: searchLayout.geometry.focus-width
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+desktopPopoverOpen = frame : library.baselineComboboxResponsiveOpen {
+  title: "Popover de escritorio abierto · 860 px",
+  left: 1084px,
+  top: 322px
+}

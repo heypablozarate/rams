@@ -1,0 +1,237 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+// Mention Input
+export motionMentionInput = frame {
+  title: "@ and # suggestions",
+  meta: {family: "mention-input", variant: "motion-mention-input"},
+  left: 48px,
+  top: 84px,
+  width: 668px,
+  height: 308.86px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 620px,
+    height: 260.86px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerBuenosAiresEdition18ProofNote,
+
+    layerBuenosAiresEdition18ProofNote = frame {
+      title: "Buenos Aires: Edition 18 · proof note",
+      width: 620px,
+      height: 260.86px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerHeader, layerDiv, layerDiv2, layerStatus],
+
+      layerHeader = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [layerP, layerH2],
+
+        layerP = frame {
+          width: 620px,
+          height: 18.98px,
+          layout: {stack: {item-gap: -21.03px}},
+          padding: [1px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            width: 102.82px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Buenos Aires",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            width: 94.14px,
+            fill: palette.semantic.muted-foreground,
+            contents: "· print room",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerH2 = frame {
+          width: 620px,
+          height: 24.86px,
+          layout: {stack: {direction: .column}},
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 222.95px,
+            fill: palette.semantic.foreground,
+            contents: "Edition 18 · proof note",
+            font-size: layoutRoles.typeSize.default-860-lg,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium",
+            letter-spacing: -0.5%
+          }
+        }
+      }
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: 94.03px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 18px,
+          overflow: .clip,
+          padding: [1px, 0px, 0px, 1px],
+          children: layerWriteALocalProofNote,
+
+          layerWriteALocalProofNote = frame {
+            title: "Write a local proof note",
+            width: 618px,
+            height: 92.03px,
+            layout: {stack: {direction: .column}},
+            overflow: .clip,
+            padding: [14.89px, 0px, 0px, 14px],
+            children: layerPlaceholder,
+
+            layerPlaceholder = text {
+              title: "Placeholder",
+              width: 622px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Use @ or # in a proof note…",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: 620px,
+        height: 40px,
+        layout: {stack: {item-gap: 8px}},
+        children: [layerButton, layerButton2],
+
+        layerButton = frame {
+          width: 102.13px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [9.1px, 0px, 0px, 16.56px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 69px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 0.05px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 68.91px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 68.91px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 86.76px,
+                  fill: palette.semantic.foreground,
+                  contents: "Post note",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+
+        layerButton2 = frame {
+          width: 108.13px,
+          height: 40px,
+          opacity: 0.5,
+          layout: {stack: {direction: .column}},
+          corner-radius: metrics.radii.control,
+          padding: [9.1px, 0px, 0px, 16.56px],
+          children: layerSpan,
+
+          layerSpan = frame {
+            width: 75px,
+            height: 21.78px,
+            layout: {stack: {direction: .column}},
+            padding: [0px, 0px, 0px, 0.22px],
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 74.55px,
+              height: 21.78px,
+              layout: {stack: {direction: .column}},
+              children: layerSpan,
+
+              layerSpan = frame {
+                width: 74.55px,
+                height: 21.78px,
+                layout: {stack: {direction: .column}},
+                padding: [1px, 0px, 0px],
+                children: layerText,
+
+                layerText = text {
+                  width: 93.7px,
+                  fill: palette.semantic.foreground,
+                  contents: "Clear note",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 620px,
+        height: 18.98px,
+        layout: {stack: {direction: .column}},
+        padding: [1px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 244.38px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Notes remain local to this preview.",
+          font-size: layoutRoles.typeSize.default-860-xs,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

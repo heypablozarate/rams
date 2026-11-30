@@ -1,0 +1,1043 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/navigation-menu.elyx" as library
+import "resources/assets/catalog/vectors/f5e4e5d7f3a73c.svg" as artf5e4e5d7f3a73c
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column}},
+  padding: [34px, 0px, 0px],
+  children: specimenBaselineNavigationMenuDemo
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Navigation Menu",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineNavigationMenuDemo = frame {
+  title: "Dropdown navigation",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 77px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state2]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state4]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Dropdown navigation",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineNavigationMenuDemo {}
+
+  stateCaption2 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Panel de lecturas abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Panel de lecturas abierto",
+    meta: {
+      source: "recipe",
+      state: "reading-panel",
+      variant: "baseline-navigation-menu-demo",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerNavigationMenu,
+
+      layerNavigationMenu = frame {
+        width: 812px,
+        height: 45px,
+        children: [layerDiv, layerNavigationMenuViewport],
+
+        layerDiv = frame {
+          left: 0px,
+          top: 0px,
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          children: layerNavigationMenuList,
+
+          layerNavigationMenuList = frame {
+            width: 812px,
+            height: 45px,
+            layout: {stack: {item-gap: 4px}},
+            children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+            layerNavigationMenuItem = frame {
+              width: 187.19px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 187.19px,
+                height: 45px,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 151.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Explore the studio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 155.06px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+
+            layerNavigationMenuItem2 = frame {
+              width: 115.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 115.45px,
+                height: 45px,
+                fill: palette.semantic.secondary,
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 69.24px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reading",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 83.33px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerNavigationMenuViewport = frame {
+          left: 0px,
+          top: 53px,
+          width: 512px,
+          height: 163px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          shadow: {
+            inner-shadow: {
+              color: palette.semantic.border,
+              offset: point(0px, 0px),
+              blur-radius: 0px,
+              spread: 1px
+            }
+          },
+          corner-radius: 26px,
+          overflow: .clip,
+          children: layerNavigationMenuContent,
+
+          layerNavigationMenuContent = frame {
+            width: 512px,
+            height: 163.38px,
+            layout: {stack: {direction: .column}},
+            padding: [30px, 0px, 0px, 30px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 10px}},
+              children: [layerNavigationMenuLink, layerNavigationMenuLink2],
+
+              layerNavigationMenuLink = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 142.32px,
+                  fill: palette.semantic.foreground,
+                  contents: "Design principles",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerNavigationMenuLink2 = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 168.28px,
+                  fill: palette.semantic.foreground,
+                  contents: "Typography practice",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption3 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Panel de estudio abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Panel de estudio abierto",
+    meta: {
+      source: "recipe",
+      state: "studio-panel",
+      variant: "baseline-navigation-menu-demo",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerNavigationMenu,
+
+      layerNavigationMenu = frame {
+        width: 812px,
+        height: 45px,
+        children: [layerDiv, layerNavigationMenuViewport],
+
+        layerDiv = frame {
+          left: 0px,
+          top: 0px,
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          children: layerNavigationMenuList,
+
+          layerNavigationMenuList = frame {
+            width: 812px,
+            height: 45px,
+            layout: {stack: {item-gap: 4px}},
+            children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+            layerNavigationMenuItem = frame {
+              width: 187.19px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 187.19px,
+                height: 45px,
+                fill: palette.semantic.secondary,
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 151.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Explore the studio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 155.06px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+
+            layerNavigationMenuItem2 = frame {
+              width: 115.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 115.45px,
+                height: 45px,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 69.24px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reading",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 83.33px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerNavigationMenuViewport = frame {
+          left: 0px,
+          top: 53px,
+          width: 512px,
+          height: 163px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          shadow: {
+            inner-shadow: {
+              color: palette.semantic.border,
+              offset: point(0px, 0px),
+              blur-radius: 0px,
+              spread: 1px
+            }
+          },
+          corner-radius: 26px,
+          overflow: .clip,
+          children: layerNavigationMenuContent,
+
+          layerNavigationMenuContent = frame {
+            width: 512px,
+            height: 163.38px,
+            layout: {stack: {direction: .column}},
+            padding: [30px, 0px, 0px, 30px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 10px}},
+              children: [layerNavigationMenuLink, layerNavigationMenuLink2],
+
+              layerNavigationMenuLink = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 70.56px,
+                  fill: palette.semantic.foreground,
+                  contents: "Portfolio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerNavigationMenuLink2 = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 32.43px,
+                  fill: palette.semantic.foreground,
+                  contents: "Lab",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Explore the studio",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Explore the studio",
+    meta: {
+      source: "browser-click",
+      state: "click-explore-the-studio-0",
+      variant: "baseline-navigation-menu-demo",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerNavigationMenu,
+
+      layerNavigationMenu = frame {
+        width: 812px,
+        height: 45px,
+        children: [layerDiv, layerNavigationMenuViewport],
+
+        layerDiv = frame {
+          left: 0px,
+          top: 0px,
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          children: layerNavigationMenuList,
+
+          layerNavigationMenuList = frame {
+            width: 812px,
+            height: 45px,
+            layout: {stack: {item-gap: 4px}},
+            children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+            layerNavigationMenuItem = frame {
+              width: 187.19px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 187.19px,
+                height: 45px,
+                fill: palette.semantic.secondary,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 151.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Explore the studio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 155.06px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+
+            layerNavigationMenuItem2 = frame {
+              width: 115.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 115.45px,
+                height: 45px,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 69.24px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reading",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 83.33px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        layerNavigationMenuViewport = frame {
+          left: 0px,
+          top: 53px,
+          width: 512px,
+          height: 163px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          shadow: {
+            inner-shadow: {
+              color: palette.semantic.border,
+              offset: point(0px, 0px),
+              blur-radius: 0px,
+              spread: 1px
+            }
+          },
+          corner-radius: 26px,
+          overflow: .clip,
+          children: layerNavigationMenuContent,
+
+          layerNavigationMenuContent = frame {
+            width: 512px,
+            height: 163.38px,
+            layout: {stack: {direction: .column}},
+            padding: [30px, 0px, 0px, 30px],
+            children: layerDiv,
+
+            layerDiv = frame {
+              width: .auto,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 10px}},
+              children: [layerNavigationMenuLink, layerNavigationMenuLink2],
+
+              layerNavigationMenuLink = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 70.56px,
+                  fill: palette.semantic.foreground,
+                  contents: "Portfolio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+
+              layerNavigationMenuLink2 = frame {
+                width: 452px,
+                height: 46.69px,
+                layout: {stack: {direction: .column}},
+                padding: [13.67px, 0px, 0px, 11.67px],
+                children: layerText,
+
+                layerText = text {
+                  meta: {sourceWeight: 400},
+                  width: 32.43px,
+                  fill: palette.semantic.foreground,
+                  contents: "Lab",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Explore the studio",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Explore the studio",
+    meta: {
+      source: "browser-focus",
+      state: "focus-explore-the-studio-0",
+      variant: "baseline-navigation-menu-demo",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerNavigationMenu,
+
+      layerNavigationMenu = frame {
+        width: 812px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerNavigationMenuList,
+
+          layerNavigationMenuList = frame {
+            width: 812px,
+            height: 45px,
+            layout: {stack: {item-gap: 4px}},
+            children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+            layerNavigationMenuItem = frame {
+              width: 187.19px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 187.19px,
+                height: 45px,
+                border: {
+                  color: palette.semantic.ring,
+                  width: layoutRoles.focus.outline-width,
+                  position: .outside
+                },
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 151.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Explore the studio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 155.06px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+
+            layerNavigationMenuItem2 = frame {
+              width: 115.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 115.45px,
+                height: 45px,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 69.24px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reading",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 83.33px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Explore the studio",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Explore the studio",
+    meta: {
+      source: "browser-hover",
+      state: "hover-explore-the-studio-0",
+      variant: "baseline-navigation-menu-demo",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerNavigationMenu,
+
+      layerNavigationMenu = frame {
+        width: 812px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: layerNavigationMenuList,
+
+          layerNavigationMenuList = frame {
+            width: 812px,
+            height: 45px,
+            layout: {stack: {item-gap: 4px}},
+            children: [layerNavigationMenuItem, layerNavigationMenuItem2],
+
+            layerNavigationMenuItem = frame {
+              width: 187.19px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 187.19px,
+                height: 45px,
+                fill: palette.semantic.secondary,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 151.02px,
+                  fill: palette.semantic.foreground,
+                  contents: "Explore the studio",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 155.06px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+
+            layerNavigationMenuItem2 = frame {
+              width: 115.45px,
+              height: 45px,
+              layout: {stack: {direction: .column}},
+              children: layerNavigationMenuTrigger,
+
+              layerNavigationMenuTrigger = frame {
+                width: 115.45px,
+                height: 45px,
+                corner-radius: metrics.radii.control,
+                children: [layerText, layerSpan],
+
+                layerText = text {
+                  left: 16.56px,
+                  top: 12.61px,
+                  width: 69.24px,
+                  fill: palette.semantic.foreground,
+                  contents: "Reading",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+
+                layerSpan = frame {
+                  left: 83.33px,
+                  top: 14.72px,
+                  width: 15.56px,
+                  height: 15.56px,
+                  layout: {stack: {direction: .column}},
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 15.56px,
+                    height: 15.56px,
+                    fill: palette.semantic.foreground,
+                    contents: artf5e4e5d7f3a73c
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

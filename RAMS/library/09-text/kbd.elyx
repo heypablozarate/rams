@@ -1,0 +1,143 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+// Kbd
+export baselineKbdDemo = frame {
+  title: "Single key",
+  meta: {family: "kbd", variant: "baseline-kbd-demo"},
+  left: 48px,
+  top: 84px,
+  width: 280px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [47.36px, 0px, 0px, 121.78px],
+  children: specimen,
+
+  specimen = frame {
+    width: 36.44px,
+    height: 23.28px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerKbd,
+
+    layerKbd = frame {
+      width: 36.44px,
+      height: layoutRoles.kbd.default-860-min-size,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.muted,
+      border: palette.semantic.border,
+      corner-radius: layoutRoles.kbd.default-860-radius,
+      padding: [1.91px, 0px, 0px, 6.1px],
+      children: layerText,
+
+      layerText = text {
+        width: 31.83px,
+        fill: palette.semantic.muted-foreground,
+        contents: "Tab",
+        font-size: layoutRoles.kbd.default-860-type-size,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Medium"
+      }
+    }
+  }
+}
+
+export baselineKbdGroup = frame {
+  title: "Key combination",
+  meta: {family: "kbd", variant: "baseline-kbd-group"},
+  left: 392px,
+  top: 84px,
+  width: 280px,
+  height: 118px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [46.16px, 0px, 0px, 91.09px],
+  children: specimen,
+
+  specimen = frame {
+    width: 97.83px,
+    height: 25.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerKbdGroup,
+
+    layerKbdGroup = frame {
+      title: "kbd-group",
+      width: 97.83px,
+      height: 25.69px,
+      layout: {
+        stack: {
+          align-items: .center,
+          item-gap: layoutRoles.kbd.default-860-group-gap
+        }
+      },
+      padding: [0px, 0px, 0.01px],
+      children: [layerKbd, layerSpan, layerKbd2],
+
+      layerKbd = frame {
+        width: 43.66px,
+        height: layoutRoles.kbd.default-860-min-size,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: layoutRoles.kbd.default-860-radius,
+        padding: [1.91px, 0px, 0px, 6.09px],
+        children: layerText,
+
+        layerText = text {
+          width: 40.71px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Shift",
+          font-size: layoutRoles.kbd.default-860-type-size,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerSpan = frame {
+        width: 9.17px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 13.28px,
+          fill: palette.semantic.foreground,
+          contents: "+",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerKbd2 = frame {
+        width: 36.44px,
+        height: layoutRoles.kbd.default-860-min-size,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: layoutRoles.kbd.default-860-radius,
+        padding: [1.91px, 0px, 0px, 6.09px],
+        children: layerText,
+
+        layerText = text {
+          width: 31.83px,
+          fill: palette.semantic.muted-foreground,
+          contents: "Tab",
+          font-size: layoutRoles.kbd.default-860-type-size,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}

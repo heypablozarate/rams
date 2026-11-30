@@ -1,0 +1,574 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/accordion.elyx" as family1
+import "library/04-navigation/collapsible.elyx" as family2
+import "library/04-navigation/tabs.elyx" as family3
+import "library/04-navigation/dropdown-menu.elyx" as family4
+import "library/04-navigation/context-menu.elyx" as family5
+import "library/04-navigation/menubar.elyx" as family6
+import "library/04-navigation/command.elyx" as family7
+
+stateBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [title, familyRows]
+}
+
+familyRow1 = frame {
+  layout: {stack: {item-gap: 96px}},
+  children: [accordion, collapsible]
+}
+
+familyRow2 = frame {
+  layout: {stack: {item-gap: 96px}},
+  children: [tabs, dropdownMenu]
+}
+
+familyRow3 = frame {
+  layout: {stack: {item-gap: 96px}},
+  children: [contextMenu, menubar]
+}
+
+familyRows = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [50px, 0px, 0px],
+  children: [familyRow1, familyRow2, familyRow3, command]
+}
+
+title = text {
+  fill: palette.semantic.foreground,
+  contents: "Estados · Navegación",
+  font-size: 39,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+accordion = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Accordion",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Single open panel",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family1.baselineAccordionDemo {}
+
+  label2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Single open panel — Expandido",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family1.baselineAccordionDemoExpanded {}
+}
+
+collapsible = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Collapsible",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Disclosure with rotating indicator",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family2.baselineCollapsibleDemo {}
+
+  label2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Disclosure with rotating indicator — Expandido",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family2.baselineCollapsibleDemoExpanded {}
+}
+
+tabs = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Tabs",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Immediate panel change",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family3.baselineTabsDemo {}
+
+  label2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Immediate panel change — Pestaña Press",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family3.baselineTabsDemoPress {}
+}
+
+dropdownMenu = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label3, example3]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2, specimen3]
+  }
+
+  specimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label4, example4]
+  }
+
+  specimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label5, example5]
+  }
+
+  specimenRow2 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen4, specimen5]
+  }
+
+  specimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label6, example6]
+  }
+
+  specimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label7, example7]
+  }
+
+  specimenRow3 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen6, specimen7]
+  }
+
+  specimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label8, example8]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column, item-gap: 52px}},
+    padding: [11px, 0px, 0px],
+    children: [specimenRow1, specimenRow2, specimenRow3, specimen8]
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Dropdown Menu",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Menu commands",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family4.baselineDropdownMenuDemo {}
+
+  label2 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Multiple options",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family4.baselineDropdownMenuCheckboxes {}
+
+  label3 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Single selection",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example3 = frame : family4.baselineDropdownMenuRadioGroup {}
+
+  label4 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Moving highlight and changing commands",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example4 = frame : family4.motionDropdownMenu {}
+
+  label5 = text {
+    width: 368.19px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Menu commands — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example5 = frame : family4.baselineDropdownMenuDemoOpen {}
+
+  label6 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Multiple options — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example6 = frame : family4.baselineDropdownMenuCheckboxesOpen {}
+
+  label7 = text {
+    width: 368.23px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Single selection — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example7 = frame : family4.baselineDropdownMenuRadioGroupOpen {}
+
+  label8 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Moving highlight and changing commands — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example8 = frame : family4.motionDropdownMenuOpen {}
+}
+
+contextMenu = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Context Menu",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands and checkbox item",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family5.baselineContextMenuDemo {}
+
+  label2 = text {
+    width: 594px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands and checkbox item — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family5.baselineContextMenuDemoOpen {}
+}
+
+menubar = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Menubar",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands, checkbox and submenu",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family6.baselineMenubarDemo {}
+
+  label2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands, checkbox and submenu — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family6.baselineMenubarDemoOpen {}
+}
+
+command = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Command Palette",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands in a dialog",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family7.baselineCommandDialog {}
+
+  label2 = text {
+    width: 908px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Commands in a dialog — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family7.baselineCommandDialogOpen {}
+}

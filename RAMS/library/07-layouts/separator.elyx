@@ -1,0 +1,163 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+// Separator
+export baselineSeparatorDemo = frame {
+  title: "Horizontal and vertical",
+  meta: {family: "separator", variant: "baseline-separator-demo"},
+  left: 48px,
+  top: 84px,
+  width: 496px,
+  height: 166.06px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 448px,
+    height: 118.06px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerSection,
+
+    layerSection = frame {
+      width: 100%,
+      height: 118.06px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerDiv, layerSeparator, layerDiv2],
+
+      layerDiv = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: [layerH3, layerP],
+
+        layerH3 = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: "550"},
+            width: 96.57px,
+            fill: palette.semantic.foreground,
+            contents: "Patio / 07",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerP = frame {
+          width: 448px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 276.48px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Letterpress on uncoated paper.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerSeparator = frame {
+        title: "separator",
+        width: 448px,
+        height: 1px,
+        fill: palette.semantic.border
+      }
+
+      layerDiv2 = frame {
+        width: 100%,
+        height: 25.69px,
+        layout: {stack: {item-gap: 20px}},
+        children: [
+          layerSpan,
+          layerSeparator,
+          layerSpan2,
+          layerSeparator2,
+          layerSpan3
+        ],
+
+        layerSpan = frame {
+          width: 77.5px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 97.33px,
+            fill: palette.semantic.foreground,
+            contents: "60 copies",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSeparator = frame {
+          title: "separator",
+          width: 1px,
+          height: 25.69px,
+          fill: palette.semantic.border
+        }
+
+        layerSpan2 = frame {
+          width: 89.95px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 112.64px,
+            fill: palette.semantic.foreground,
+            contents: "24 × 32 cm",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerSeparator2 = frame {
+          title: "separator",
+          width: 1px,
+          height: 25.69px,
+          fill: palette.semantic.border
+        }
+
+        layerSpan3 = frame {
+          width: 67.33px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            width: 84.82px,
+            fill: palette.semantic.foreground,
+            contents: "Two inks",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+}

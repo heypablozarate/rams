@@ -1,0 +1,904 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/10-blocks/signup-form.elyx" as family1
+import "library/10-blocks/logo-marquee.elyx" as family2
+import "library/10-blocks/notification-center.elyx" as family3
+import "library/10-blocks/file-upload.elyx" as family4
+import "library/10-blocks/changelog-feed.elyx" as family5
+import "library/10-blocks/sign-in.elyx" as family6
+import "library/10-blocks/page-header.elyx" as family7
+import "library/10-blocks/empty-states.elyx" as family8
+import "library/10-blocks/login-centered.elyx" as family9
+import "library/10-blocks/site-header.elyx" as family10
+import "library/10-blocks/site-footer.elyx" as family11
+import "library/10-blocks/hero-section.elyx" as family12
+import "library/10-blocks/faq-section.elyx" as family13
+import "library/10-blocks/contact-section.elyx" as family14
+import "library/10-blocks/blog-grid.elyx" as family15
+import "library/10-blocks/stats-band.elyx" as family16
+import "library/10-blocks/cta-section.elyx" as family17
+import "library/10-blocks/newsletter-signup.elyx" as family18
+import "library/10-blocks/comparison.elyx" as family19
+
+export catalogBoard = frame {
+  title: "Bloques",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [signupForm, logoMarquee]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [notificationCenter, fileUpload, changelogFeed]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [signIn, pageHeader]
+  }
+
+  familyRow4 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [emptyStates, loginCentered]
+  }
+
+  familyRow5 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [siteHeader, siteFooter]
+  }
+
+  familyRow6 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [heroSection, faqSection]
+  }
+
+  familyRow7 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [contactSection, blogGrid]
+  }
+
+  familyRow8 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [statsBand, ctaSection]
+  }
+
+  familyRow9 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [newsletterSignup, comparison]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [
+      familyRow1,
+      familyRow2,
+      familyRow3,
+      familyRow4,
+      familyRow5,
+      familyRow6,
+      familyRow7,
+      familyRow8,
+      familyRow9
+    ]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Bloques",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  signupForm = frame {
+    meta: {family: "signup-form", states: 1, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Signup Form",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Validated signup form",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.motionSignupForm {}
+  }
+
+  logoMarquee = frame {
+    meta: {family: "logo-marquee", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Logo Marquee",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Pausable marquee with tone selection",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.motionLogoMarquee {}
+  }
+
+  notificationCenter = frame {
+    meta: {family: "notification-center", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Notification Center",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Unread filtering and dismiss actions",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.motionNotificationCenter {}
+  }
+
+  fileUpload = frame {
+    meta: {family: "file-upload", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "File Upload",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Multiple files with local validation",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.motionFileUpload {}
+  }
+
+  changelogFeed = frame {
+    meta: {family: "changelog-feed", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Changelog Feed",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Filtered timeline with expandable entries",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.motionChangelogFeed {}
+  }
+
+  signIn = frame {
+    meta: {family: "sign-in", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Sign In",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Email code and provider methods",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.motionSignIn {}
+  }
+
+  pageHeader = frame {
+    meta: {family: "page-header", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Page Header",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Collapsing header with section navigation",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.motionPageHeader {}
+  }
+
+  emptyStates = frame {
+    meta: {family: "empty-states", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Empty States",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 668px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Recoverable empty states",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.motionEmptyStates {}
+  }
+
+  loginCentered = frame {
+    meta: {family: "login-centered", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Login Centered",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Centered multi-method form",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.motionLoginCentered {}
+  }
+
+  siteHeader = frame {
+    meta: {family: "site-header", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Site Header",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Switchable navigation layouts",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family10.motionSiteHeader {}
+
+    label2 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Fixed glass header with scroll response",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family10.motionPublicHeader {}
+  }
+
+  siteFooter = frame {
+    meta: {family: "site-footer", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Site Footer",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Switchable footer layouts",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family11.motionSiteFooter {}
+  }
+
+  heroSection = frame {
+    meta: {family: "hero-section", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Hero Section",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Minimal editorial layout",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family12.motionHeroSection {}
+  }
+
+  faqSection = frame {
+    meta: {family: "faq-section", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "FAQ Section",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Accordion, categories and search",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family13.motionFaqSection {}
+  }
+
+  contactSection = frame {
+    meta: {family: "contact-section", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Contact Section",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Form, channels and office layouts",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family14.motionContactSection {}
+  }
+
+  blogGrid = frame {
+    meta: {family: "blog-grid", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Blog Grid",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Filtering, pagination and article view",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family15.motionBlogGrid {}
+  }
+
+  statsBand = frame {
+    meta: {family: "stats-band", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Stats Band",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Plain and divided metrics",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family16.motionStatsBand {}
+  }
+
+  ctaSection = frame {
+    meta: {family: "cta-section", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "CTA Section",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Centered call to action",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family17.motionCtaSection {}
+  }
+
+  newsletterSignup = frame {
+    meta: {family: "newsletter-signup", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Newsletter Signup",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Inline and card layouts",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family18.motionNewsletterSignup {}
+  }
+
+  comparison = frame {
+    meta: {family: "comparison", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Comparison",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Feature comparison",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family19.motionComparisonTable {}
+
+    label2 = text {
+      width: 908px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Selectable plans",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family19.motionPlanComparison {}
+  }
+}

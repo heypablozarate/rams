@@ -1,0 +1,538 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/03-forms/form.elyx" as family1
+import "library/03-forms/date-picker.elyx" as family2
+import "library/03-forms/time-picker.elyx" as family3
+import "library/03-forms/inline-edit.elyx" as family4
+import "library/03-forms/password-strength.elyx" as family5
+import "library/03-forms/date-range-picker.elyx" as family6
+
+stateBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [title, familyRows]
+}
+
+familyRow1 = frame {
+  layout: {stack: {item-gap: 96px}},
+  children: [form, datePicker]
+}
+
+familyRow2 = frame {
+  layout: {stack: {item-gap: 96px}},
+  children: [timePicker, inlineEdit]
+}
+
+familyRows = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [50px, 0px, 0px],
+  children: [familyRow1, familyRow2, passwordStrength, dateRangePicker]
+}
+
+title = text {
+  fill: palette.semantic.foreground,
+  contents: "Estados · Formularios",
+  font-size: 39,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+form = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label3, example3]
+  }
+
+  specimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label4, example4]
+  }
+
+  specimenRow2 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen3, specimen4]
+  }
+
+  specimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label5, example5]
+  }
+
+  specimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label6, example6]
+  }
+
+  specimenRow3 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen5, specimen6]
+  }
+
+  specimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label7, example7]
+  }
+
+  specimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label8, example8]
+  }
+
+  specimenRow4 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen7, specimen8]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column, item-gap: 52px}},
+    padding: [11px, 0px, 0px],
+    children: [specimenRow1, specimenRow2, specimenRow3, specimenRow4]
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Form",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Text field and textarea validation",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family1.baselineFormRhfDemo {}
+
+  label2 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Select validation",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family1.baselineFormRhfSelect {}
+
+  label3 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Checkbox group validation",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example3 = frame : family1.baselineFormRhfCheckbox {}
+
+  label4 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Bounded text validation",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example4 = frame : family1.integrationForm {}
+
+  label5 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Text field and textarea validation — Error de validación",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example5 = frame : family1.baselineFormRhfDemoValidation {}
+
+  label6 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Select validation — Error de validación",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example6 = frame : family1.baselineFormRhfSelectValidation {}
+
+  label7 = text {
+    width: 560px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Checkbox group validation — Error de validación",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example7 = frame : family1.baselineFormRhfCheckboxValidation {}
+
+  label8 = text {
+    width: 496px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Bounded text validation — Error de validación",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example8 = frame : family1.integrationFormValidation {}
+}
+
+datePicker = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Date Picker",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Bounded dates with exclusions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family2.motionDatePicker {}
+
+  label2 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Bounded dates with exclusions — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family2.motionDatePickerOpen {}
+}
+
+timePicker = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Time Picker",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "24-hour time in 30-minute steps",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family3.motionTimePicker {}
+
+  label2 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "24-hour time in 30-minute steps — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family3.motionTimePickerOpen {}
+}
+
+inlineEdit = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [
+    familyName,
+    layoutGap1,
+    label1,
+    layoutGap2,
+    example1,
+    layoutGap3,
+    label2,
+    layoutGap4,
+    example2
+  ],
+
+  layoutGap1 = frame {
+    width: 0px,
+    height: 11px
+  }
+
+  layoutGap2 = frame {
+    width: 0px,
+    height: 4px
+  }
+
+  layoutGap3 = frame {
+    width: 0px,
+    height: 52px
+  }
+
+  layoutGap4 = frame {
+    width: 0px,
+    height: 4px
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Inline Edit",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Title and multiline body editing",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family4.motionInlineEdit {}
+
+  label2 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Title and multiline body editing — En edición",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family4.motionInlineEditEditing {}
+}
+
+passwordStrength = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label3, example3]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column, item-gap: 52px}},
+    padding: [11px, 0px, 0px],
+    children: [specimenRow1, specimen3]
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Password Strength",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Password field with strength rules",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family5.motionPasswordStrength {}
+
+  label2 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Password field with strength rules — Contraseña fuerte",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family5.motionPasswordStrengthStrong {}
+
+  label3 = text {
+    width: 688px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Password field with strength rules — Contraseña débil",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example3 = frame : family5.motionPasswordStrengthWeak {}
+}
+
+dateRangePicker = frame {
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [22px, 28px, 28px],
+  children: [familyName, specimens],
+
+  specimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label1, example1]
+  }
+
+  specimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [label2, example2]
+  }
+
+  specimenRow1 = frame {
+    layout: {stack: {item-gap: 64px}},
+    children: [specimen1, specimen2]
+  }
+
+  specimens = frame {
+    layout: {stack: {direction: .column}},
+    padding: [11px, 0px, 0px],
+    children: specimenRow1
+  }
+
+  familyName = text {
+    fill: palette.semantic.foreground,
+    contents: "Date Range Picker",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  label1 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presets and custom range",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example1 = frame : family6.motionDateRangePicker {}
+
+  label2 = text {
+    width: 608px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presets and custom range — Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Regular"
+  }
+
+  example2 = frame : family6.motionDateRangePickerOpen {}
+}

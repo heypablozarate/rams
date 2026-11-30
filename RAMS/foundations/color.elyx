@@ -1,0 +1,1805 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+
+export Color = frame {
+  width: 1000px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 36px}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: 56px,
+  children: [intro, base, navigation, identity, pairs],
+
+  intro = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [name, description],
+
+    name = text {
+      fill: palette.semantic.foreground,
+      contents: "Color",
+      font-size: 48,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Bold",
+      letter-spacing: -3.5%
+    }
+
+    description = text {
+      width: 100%,
+      fill: palette.semantic.muted-foreground,
+      contents: "Roles semánticos del sistema. Cambiá el contexto de tema para comparar claro y oscuro.",
+      font-size: 18,
+      font-family: layoutRoles.typeFamily.interface,
+      line-height: 1.35
+    }
+  }
+
+  base = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2, row-3, row-4, row-5],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Superficies y acciones",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [background, foreground, card, card-foreground],
+
+      background = frame {
+        doc: "Primary page surface. Pair: foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Background",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "background",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      foreground = frame {
+        doc: "Text and icons on Background. Pair: background.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      card = frame {
+        doc: "Surface for cards and panels. Pair: card-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Card",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "card",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      card-foreground = frame {
+        doc: "Text and icons on Card. Pair: card.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.card-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Card Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "card-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [popover, popover-foreground, primary, primary-foreground],
+
+      popover = frame {
+        doc: "Surface for menus and floating content. Pair: popover-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.popover,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Popover",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "popover",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      popover-foreground = frame {
+        doc: "Text and icons on Popover. Pair: popover.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.popover-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Popover Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "popover-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      primary = frame {
+        doc: "Primary action fills; pair with Primary Foreground for text and icons. Pair: primary-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.primary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Primary",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "primary",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      primary-foreground = frame {
+        doc: "Text and icons on Primary. Pair: primary.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.primary-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Primary Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "primary-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-3 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [secondary, secondary-foreground, muted, muted-foreground],
+
+      secondary = frame {
+        doc: "Lower-emphasis actions and surfaces. Pair: secondary-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Secondary",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "secondary",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      secondary-foreground = frame {
+        doc: "Text and icons on Secondary. Pair: secondary.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.secondary-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Secondary Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "secondary-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      muted = frame {
+        doc: "Subtle surface for supporting content. Pair: muted-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.muted,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Muted",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "muted",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      muted-foreground = frame {
+        doc: "Supporting text, such as help and metadata. Pair: muted.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.muted-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Muted Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "muted-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-4 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [accent, accent-foreground, destructive, border],
+
+      accent = frame {
+        doc: "Highlights controls on hover or selection. Pair: accent-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.accent,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Accent Color",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "accent",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      accent-foreground = frame {
+        doc: "Text and icons on Accent. Pair: accent.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.accent-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Accent Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "accent-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      destructive = frame {
+        doc: "Destructive actions and error messages.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.destructive,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Destructive",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "destructive",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      border = frame {
+        doc: "Borders and separators.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.border,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Border",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "border",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-5 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [input, ring, selection, selection-foreground],
+
+      input = frame {
+        doc: "Borders for form fields and controls.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.input,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Input",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "input",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      ring = frame {
+        doc: "Keyboard focus; keep it visible against the surface.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.ring,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Focus Ring",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "ring",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      selection = frame {
+        doc: "Selected text background. Pair: selection-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.selection,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Selection",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "selection",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      selection-foreground = frame {
+        doc: "Selected text on Selection. Pair: selection.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.selection-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Selection Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "selection-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+  }
+
+  navigation = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Navegación lateral",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [
+        sidebar,
+        sidebar-foreground,
+        sidebar-primary,
+        sidebar-primary-foreground
+      ],
+
+      sidebar = frame {
+        doc: "Side navigation surface. Pair: sidebar-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-foreground = frame {
+        doc: "Text and icons on Sidebar. Pair: sidebar.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-primary = frame {
+        doc: "Primary side navigation action. Pair: sidebar-primary-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-primary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Primary",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-primary",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-primary-foreground = frame {
+        doc: "Text and icons on Sidebar Primary. Pair: sidebar-primary.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-primary-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Primary Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-primary-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [
+        sidebar-accent,
+        sidebar-accent-foreground,
+        sidebar-border,
+        sidebar-ring
+      ],
+
+      sidebar-accent = frame {
+        doc: "Side navigation hover and selection. Pair: sidebar-accent-foreground.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-accent,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Accent",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-accent",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-accent-foreground = frame {
+        doc: "Text and icons on Sidebar Accent. Pair: sidebar-accent.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-accent-foreground,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Accent Foreground",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-accent-foreground",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-border = frame {
+        doc: "Side navigation borders and separators.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-border,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Border",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-border",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      sidebar-ring = frame {
+        doc: "Side navigation focus indicator.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.sidebar-ring,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Sidebar Focus Ring",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "sidebar-ring",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+  }
+
+  identity = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: name,
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Identidad y series de datos",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [brand, chart-1, chart-2, chart-3],
+
+      brand = frame {
+        doc: "Brand identity. Choose Primary to emphasize interface actions.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.brand,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Brand Color",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "brand",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      chart-1 = frame {
+        doc: "Data series 1. Pair color with labels or a legend.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.chart-1,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Chart 1",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "chart-1",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      chart-2 = frame {
+        doc: "Data series 2. Pair color with labels or a legend.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.chart-2,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Chart 2",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "chart-2",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      chart-3 = frame {
+        doc: "Data series 3. Pair color with labels or a legend.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.chart-3,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Chart 3",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "chart-3",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [chart-4, chart-5],
+
+      chart-4 = frame {
+        doc: "Data series 4. Pair color with labels or a legend.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.chart-4,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Chart 4",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "chart-4",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+
+      chart-5 = frame {
+        doc: "Data series 5. Pair color with labels or a legend.",
+        width: 210px,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [sample, label],
+
+        sample = frame {
+          width: 100%,
+          height: 68px,
+          fill: palette.semantic.chart-5,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.inset
+        }
+
+        label = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, item-gap: 3px}},
+          children: [name, token],
+
+          name = text {
+            width: 100%,
+            fill: palette.semantic.foreground,
+            contents: "Chart 5",
+            font-size: 17,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Bold"
+          }
+
+          token = text {
+            width: 100%,
+            fill: palette.semantic.muted-foreground,
+            contents: "chart-5",
+            font-size: 12,
+            font-family: "Menlo"
+          }
+        }
+      }
+    }
+  }
+
+  pairs = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [section-heading, row-1, row-2, row-3],
+
+    section-heading = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [name, description],
+
+      name = text {
+        fill: palette.semantic.foreground,
+        contents: "Pares en uso",
+        font-size: 26,
+        font-family: layoutRoles.typeFamily.interface,
+        font-style: "Bold",
+        letter-spacing: -1%
+      }
+
+      description = text {
+        width: 100%,
+        fill: palette.semantic.muted-foreground,
+        contents: "Cada rótulo usa el token de texto correspondiente a su superficie.",
+        font-size: 15,
+        font-family: layoutRoles.typeFamily.interface,
+        line-height: 1.35
+      }
+    }
+
+    row-1 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [background, card, popover, primary],
+
+      background = frame {
+        doc: "foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.foreground,
+          contents: "Background",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      card = frame {
+        doc: "card-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.card,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.card-foreground,
+          contents: "Card",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      popover = frame {
+        doc: "popover-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.popover,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.popover-foreground,
+          contents: "Popover",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      primary = frame {
+        doc: "primary-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.primary,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.primary-foreground,
+          contents: "Primary",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+
+    row-2 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [secondary, muted, accent, selection],
+
+      secondary = frame {
+        doc: "secondary-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.secondary,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.secondary-foreground,
+          contents: "Secondary",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      muted = frame {
+        doc: "muted-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.muted,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.muted-foreground,
+          contents: "Muted",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      accent = frame {
+        doc: "accent-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.accent,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.accent-foreground,
+          contents: "Accent Color",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      selection = frame {
+        doc: "selection-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.selection,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.selection-foreground,
+          contents: "Selection",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+
+    row-3 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 16px}},
+      children: [sidebar, sidebar-primary, sidebar-accent],
+
+      sidebar = frame {
+        doc: "sidebar-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.sidebar,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.sidebar-foreground,
+          contents: "Sidebar",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      sidebar-primary = frame {
+        doc: "sidebar-primary-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.sidebar-primary,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.sidebar-primary-foreground,
+          contents: "Sidebar Primary",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      sidebar-accent = frame {
+        doc: "sidebar-accent-foreground",
+        width: 210px,
+        height: 54px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: palette.semantic.sidebar-accent,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        children: name,
+
+        name = text {
+          fill: palette.semantic.sidebar-accent-foreground,
+          contents: "Sidebar Accent",
+          font-size: 16,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+    }
+  }
+}

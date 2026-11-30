@@ -1,0 +1,3409 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/04-navigation/dropdown-menu.elyx" as library
+import "resources/assets/catalog/vectors/ff23ece8e4db8c.svg" as artff23ece8e4db8c
+import "resources/assets/catalog/vectors/626988657d6a41.svg" as art626988657d6a41
+import "resources/assets/catalog/vectors/79067d54ce99a5.svg" as art79067d54ce99a5
+import "resources/assets/catalog/vectors/ab89f87668ed99.svg" as artab89f87668ed99
+import "resources/assets/catalog/vectors/3c0eb258c9f33b.svg" as art3c0eb258c9f33b
+import "resources/assets/catalog/vectors/518dc6dc48f5dd.svg" as art518dc6dc48f5dd
+import "resources/assets/catalog/vectors/19c8fadf836a1b.svg" as art19c8fadf836a1b
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/states/06ee7d5fec2e43.svg" as art06ee7d5fec2e43
+import "resources/assets/states/138dadba0b21d6.svg" as art138dadba0b21d6
+import "resources/assets/states/69db3a19fe5b77.svg" as art69db3a19fe5b77
+import "resources/assets/states/6f98a34305de4a.svg" as art6f98a34305de4a
+import "resources/assets/states/b2ba896d3bf1de.svg" as artb2ba896d3bf1de
+import "resources/assets/states/c57299d62ef2d8.svg" as artc57299d62ef2d8
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineDropdownMenuDemo,
+    specimenBaselineDropdownMenuCheckboxes,
+    specimenBaselineDropdownMenuRadioGroup,
+    specimenMotionDropdownMenu
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Dropdown Menu",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineDropdownMenuDemo = frame {
+  title: "Menu commands",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Menu commands",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineDropdownMenuDemo {}
+
+  stateCaption2 = text {
+    width: 368.19px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineDropdownMenuDemoOpen {}
+
+  stateCaption3 = text {
+    width: 374.12px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Nueva edición y retorno habilitado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Nueva edición y retorno habilitado",
+    meta: {
+      source: "recipe",
+      state: "next-edition",
+      variant: "baseline-dropdown-menu-demo",
+      viewport: "860"
+    },
+    width: 374.12px,
+    height: 297.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.12px,
+      height: 257.66px,
+      layout: {stack: {direction: .column, item-gap: 8.31px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7.06px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 198.25px,
+          height: 25.69px,
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 202.44px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace study / Edition",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 180.43px,
+            top: 2px,
+            width: 17.81px,
+            height: 20px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 22.3px,
+              fill: palette.semantic.foreground,
+              contents: "13",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 198.25px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 45.75px],
+          children: layerText,
+
+          layerText = text {
+            width: 123.7px,
+            fill: palette.semantic.foreground,
+            contents: "Edition actions",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 148.66px,
+          layout: {stack: {direction: .column, align-items: .center}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px],
+          children: [
+            layerDropdownMenuItem,
+            layerDropdownMenuItem2,
+            layoutGap2,
+            layerDropdownMenuSeparator,
+            layoutGap3,
+            layerDropdownMenuItem3
+          ],
+
+          layoutGap2 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layoutGap3 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layerDropdownMenuItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 197.38px,
+              fill: palette.semantic.foreground,
+              contents: "Duplicate as next edition",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 168.28px,
+              fill: palette.semantic.foreground,
+              contents: "Export edition JSON",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuSeparator = frame {
+            width: 296px,
+            height: 1px,
+            fill: palette.semantic.border
+          }
+
+          layerDropdownMenuItem3 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 159.91px,
+              fill: palette.semantic.foreground,
+              contents: "Return to edition 12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 252.36px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Edition actions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Edition actions",
+    meta: {
+      source: "browser-focus",
+      state: "focus-edition-actions-0",
+      variant: "baseline-dropdown-menu-demo",
+      viewport: "860"
+    },
+    width: 252.36px,
+    height: 140.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 212.36px,
+      height: 100.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 198.36px,
+          height: 25.69px,
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 202.44px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace study / Edition",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 180.44px,
+            top: 2px,
+            width: 17.92px,
+            height: 20px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 22.43px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 198.36px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 45.8px],
+          children: layerText,
+
+          layerText = text {
+            width: 123.7px,
+            fill: palette.semantic.foreground,
+            contents: "Edition actions",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 252.36px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Edition actions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Puntero encima · Edition actions",
+    meta: {
+      source: "browser-hover",
+      state: "hover-edition-actions-0",
+      variant: "baseline-dropdown-menu-demo",
+      viewport: "860"
+    },
+    width: 252.36px,
+    height: 140.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 212.36px,
+      height: 100.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 198.36px,
+          height: 25.69px,
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 202.44px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace study / Edition",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 180.44px,
+            top: 2px,
+            width: 17.92px,
+            height: 20px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 22.43px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 198.36px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 45.8px],
+          children: layerText,
+
+          layerText = text {
+            width: 123.7px,
+            fill: palette.semantic.foreground,
+            contents: "Edition actions",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 374.19px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Edition actions",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Presionado · Edition actions",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-edition-actions-0",
+      variant: "baseline-dropdown-menu-demo",
+      viewport: "860"
+    },
+    width: 374.19px,
+    height: 297.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.19px,
+      height: 257.66px,
+      layout: {stack: {direction: .column, item-gap: 8.31px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7.1px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 198.36px,
+          height: 25.69px,
+          children: [layerText, layerSpan],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 202.44px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace study / Edition",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerSpan = frame {
+            left: 180.44px,
+            top: 2px,
+            width: 17.92px,
+            height: 20px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 22.43px,
+              fill: palette.semantic.foreground,
+              contents: "12",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerButton = frame {
+          width: 198.36px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 45.8px],
+          children: layerText,
+
+          layerText = text {
+            width: 123.7px,
+            fill: palette.semantic.foreground,
+            contents: "Edition actions",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 148.66px,
+          layout: {stack: {direction: .column, align-items: .center}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px],
+          children: [
+            layerDropdownMenuItem,
+            layerDropdownMenuItem2,
+            layoutGap2,
+            layerDropdownMenuSeparator,
+            layoutGap3,
+            layerDropdownMenuItem3
+          ],
+
+          layoutGap2 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layoutGap3 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layerDropdownMenuItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 197.38px,
+              fill: palette.semantic.foreground,
+              contents: "Duplicate as next edition",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 168.28px,
+              fill: palette.semantic.foreground,
+              contents: "Export edition JSON",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuSeparator = frame {
+            width: 296px,
+            height: 1px,
+            fill: palette.semantic.border
+          }
+
+          layerDropdownMenuItem3 = frame {
+            width: 308px,
+            height: 41.22px,
+            opacity: 0.5,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.menu-item,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 159.91px,
+              fill: palette.semantic.foreground,
+              contents: "Return to edition 12",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineDropdownMenuCheckboxes = frame {
+  title: "Multiple options",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state5]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen5, stateSpecimen6, stateSpecimen7]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Multiple options",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineDropdownMenuCheckboxes {}
+
+  stateCaption2 = text {
+    width: 432px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineDropdownMenuCheckboxesOpen {}
+
+  stateCaption3 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Dos marcas de producción seleccionadas",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Dos marcas de producción seleccionadas",
+    meta: {
+      source: "recipe",
+      state: "both-marks-selected",
+      variant: "baseline-dropdown-menu-checkboxes",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 377.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 337.44px,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerImg, layerButton],
+
+        layerImg = frame {
+          width: 384px,
+          height: 160px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.light,
+            contents: art6f98a34305de4a
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.dark,
+            contents: art138dadba0b21d6
+          }
+        }
+
+        layerButton = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 128.22px],
+          children: layerText,
+
+          layerText = text {
+            width: 147.41px,
+            fill: palette.semantic.foreground,
+            contents: "Production marks",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: [
+            layerDropdownMenuCheckboxItem,
+            layerDropdownMenuCheckboxItem2
+          ],
+
+          layerDropdownMenuCheckboxItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {}},
+            corner-radius: 20px,
+            padding: [
+              10.72px,
+              0px,
+              0px,
+              layoutRoles.menu.default-860-indicator-clearance
+            ],
+            children: [layerText, layerMenuItemIndicator],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 103.87px,
+              fill: palette.semantic.foreground,
+              contents: "Trim corners",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerMenuItemIndicator = frame {
+              left: layoutRoles.menu.default-860-indicator-inset,
+              top: 12.83px,
+              width: layoutRoles.menu.default-860-indicator-size,
+              height: layoutRoles.menu.default-860-indicator-size,
+              ignore-stack: .true,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art19c8fadf836a1b
+              }
+            }
+          }
+
+          layerDropdownMenuCheckboxItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {}},
+            corner-radius: 20px,
+            padding: [
+              10.72px,
+              0px,
+              0px,
+              layoutRoles.menu.default-860-indicator-clearance
+            ],
+            children: [layerText, layerMenuItemIndicator],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 96.03px,
+              fill: palette.semantic.foreground,
+              contents: "Grain arrow",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerMenuItemIndicator = frame {
+              left: layoutRoles.menu.default-860-indicator-inset,
+              top: 12.83px,
+              width: layoutRoles.menu.default-860-indicator-size,
+              height: layoutRoles.menu.default-860-indicator-size,
+              ignore-stack: .true,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art19c8fadf836a1b
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Marcas de producción desmarcadas",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Marcas de producción desmarcadas",
+    meta: {
+      source: "recipe",
+      state: "no-marks-selected",
+      variant: "baseline-dropdown-menu-checkboxes",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 377.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 337.44px,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerImg, layerButton],
+
+        layerImg = frame {
+          width: 384px,
+          height: 160px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.light,
+            contents: artb2ba896d3bf1de
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.dark,
+            contents: art69db3a19fe5b77
+          }
+        }
+
+        layerButton = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 128.22px],
+          children: layerText,
+
+          layerText = text {
+            width: 147.41px,
+            fill: palette.semantic.foreground,
+            contents: "Production marks",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: [
+            layerDropdownMenuCheckboxItem,
+            layerDropdownMenuCheckboxItem2
+          ],
+
+          layerDropdownMenuCheckboxItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 33.06px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 103.87px,
+              fill: palette.semantic.foreground,
+              contents: "Trim corners",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerDropdownMenuCheckboxItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 33.06px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 96.03px,
+              fill: palette.semantic.foreground,
+              contents: "Grain arrow",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Production marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Production marks",
+    meta: {
+      source: "browser-focus",
+      state: "focus-production-marks-0",
+      variant: "baseline-dropdown-menu-checkboxes",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 275px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 235px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerImg, layerButton],
+
+        layerImg = frame {
+          width: 384px,
+          height: 160px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.light,
+            contents: art79067d54ce99a5
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.dark,
+            contents: artab89f87668ed99
+          }
+        }
+
+        layerButton = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 128.22px],
+          children: layerText,
+
+          layerText = text {
+            width: 147.41px,
+            fill: palette.semantic.foreground,
+            contents: "Production marks",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Production marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Puntero encima · Production marks",
+    meta: {
+      source: "browser-hover",
+      state: "hover-production-marks-0",
+      variant: "baseline-dropdown-menu-checkboxes",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 275px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 235px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerImg, layerButton],
+
+        layerImg = frame {
+          width: 384px,
+          height: 160px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.light,
+            contents: art79067d54ce99a5
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.dark,
+            contents: artab89f87668ed99
+          }
+        }
+
+        layerButton = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 128.22px],
+          children: layerText,
+
+          layerText = text {
+            width: 147.41px,
+            fill: palette.semantic.foreground,
+            contents: "Production marks",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 438px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Production marks",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Presionado · Production marks",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-production-marks-0",
+      variant: "baseline-dropdown-menu-checkboxes",
+      viewport: "860"
+    },
+    width: 438px,
+    height: 377.44px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 398px,
+      height: 337.44px,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerImg, layerButton],
+
+        layerImg = frame {
+          width: 384px,
+          height: 160px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.light,
+            contents: art79067d54ce99a5
+          }
+
+          darkArtwork = asset {
+            width: 384px,
+            height: 160px,
+            opacity: statePaint.artwork.dark,
+            contents: artab89f87668ed99
+          }
+        }
+
+        layerButton = frame {
+          width: 384px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 128.22px],
+          children: layerText,
+
+          layerText = text {
+            width: 147.41px,
+            fill: palette.semantic.foreground,
+            contents: "Production marks",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 94.44px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: [
+            layerDropdownMenuCheckboxItem,
+            layerDropdownMenuCheckboxItem2
+          ],
+
+          layerDropdownMenuCheckboxItem = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {}},
+            corner-radius: 20px,
+            padding: [
+              10.72px,
+              0px,
+              0px,
+              layoutRoles.menu.default-860-indicator-clearance
+            ],
+            children: [layerText, layerMenuItemIndicator],
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 103.87px,
+              fill: palette.semantic.foreground,
+              contents: "Trim corners",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+
+            layerMenuItemIndicator = frame {
+              left: layoutRoles.menu.default-860-indicator-inset,
+              top: 12.83px,
+              width: layoutRoles.menu.default-860-indicator-size,
+              height: layoutRoles.menu.default-860-indicator-size,
+              ignore-stack: .true,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.56px,
+                height: 15.56px,
+                fill: palette.semantic.foreground,
+                contents: art19c8fadf836a1b
+              }
+            }
+          }
+
+          layerDropdownMenuCheckboxItem2 = frame {
+            width: 308px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 33.06px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 96.03px,
+              fill: palette.semantic.foreground,
+              contents: "Grain arrow",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineDropdownMenuRadioGroup = frame {
+  title: "Single selection",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Single selection",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineDropdownMenuRadioGroup {}
+
+  stateCaption2 = text {
+    width: 368.23px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineDropdownMenuRadioGroupOpen {}
+
+  stateCaption3 = text {
+    width: 374.5px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Colofón como única opción elegida",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Colofón como única opción elegida",
+    meta: {
+      source: "recipe",
+      state: "colophon-selected",
+      variant: "baseline-dropdown-menu-radio-group",
+      viewport: "860"
+    },
+    width: 374.5px,
+    height: 284.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.5px,
+      height: 244.66px,
+      layout: {stack: {direction: .column, item-gap: 8.31px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px],
+      children: [alignLayerDiv, alignLayerDiv2],
+
+      alignLayerDiv = frame {
+        width: 334.5px,
+        height: 86.69px,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 7px],
+        children: layerDiv
+      }
+
+      alignLayerDiv2 = frame {
+        width: 334.5px,
+        height: 135.66px,
+        layout: {stack: {}},
+        padding: [0px, 0px, 0px, 7.5px],
+        children: layerDiv2
+      }
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 210.98px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -16.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 150.99px,
+            fill: palette.semantic.foreground,
+            contents: "Next press pass:",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 88.71px,
+            fill: palette.semantic.foreground,
+            contents: "Colophon",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 210.98px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 36.83px],
+          children: layerText,
+
+          layerText = text {
+            width: 158.56px,
+            fill: palette.semantic.foreground,
+            contents: "Choose press pass",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 135.66px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [
+              layerDropdownMenuRadioItem,
+              layerDropdownMenuRadioItem2,
+              layerDropdownMenuRadioItem3
+            ],
+
+            layerDropdownMenuRadioItem = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 20px,
+              padding: [10.72px, 0px, 0px, 33.06px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 36.83px,
+                fill: palette.semantic.foreground,
+                contents: "Grid",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDropdownMenuRadioItem2 = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 20px,
+              padding: [10.72px, 0px, 0px, 33.06px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 147.45px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace silhouette",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDropdownMenuRadioItem3 = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {}},
+              corner-radius: 20px,
+              padding: [
+                10.72px,
+                0px,
+                0px,
+                layoutRoles.menu.default-860-indicator-clearance
+              ],
+              children: [layerText, layerMenuItemIndicator],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 80.81px,
+                fill: palette.semantic.foreground,
+                contents: "Colophon",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerMenuItemIndicator = frame {
+                left: layoutRoles.menu.default-860-indicator-inset,
+                top: 12.83px,
+                width: layoutRoles.menu.default-860-indicator-size,
+                height: layoutRoles.menu.default-860-indicator-size,
+                ignore-stack: .true,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artff23ece8e4db8c
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 224.45px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Choose press pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Choose press pass",
+    meta: {
+      source: "browser-focus",
+      state: "focus-choose-press-pass-0",
+      variant: "baseline-dropdown-menu-radio-group",
+      viewport: "860"
+    },
+    width: 224.45px,
+    height: 140.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 184.45px,
+      height: 100.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 170.45px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -16.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 150.99px,
+            fill: palette.semantic.foreground,
+            contents: "Next press pass:",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 40.32px,
+            fill: palette.semantic.foreground,
+            contents: "Grid",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 170.45px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 158.56px,
+            fill: palette.semantic.foreground,
+            contents: "Choose press pass",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 224.45px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Choose press pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Puntero encima · Choose press pass",
+    meta: {
+      source: "browser-hover",
+      state: "hover-choose-press-pass-0",
+      variant: "baseline-dropdown-menu-radio-group",
+      viewport: "860"
+    },
+    width: 224.45px,
+    height: 140.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 184.45px,
+      height: 100.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 170.45px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -16.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 150.99px,
+            fill: palette.semantic.foreground,
+            contents: "Next press pass:",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 40.32px,
+            fill: palette.semantic.foreground,
+            contents: "Grid",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 170.45px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 158.56px,
+            fill: palette.semantic.foreground,
+            contents: "Choose press pass",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 374.23px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Choose press pass",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Presionado · Choose press pass",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-choose-press-pass-0",
+      variant: "baseline-dropdown-menu-radio-group",
+      viewport: "860"
+    },
+    width: 374.23px,
+    height: 284.66px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 334.23px,
+      height: 244.66px,
+      layout: {stack: {direction: .column, item-gap: 8.31px}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7.12px],
+      children: [layerDiv, layerDiv2],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerP, layerButton],
+
+        layerP = frame {
+          width: 170.45px,
+          height: 25.69px,
+          layout: {stack: {item-gap: -16.08px}},
+          padding: [2px, 0px, 0px],
+          children: [layerText, layerText2],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 150.99px,
+            fill: palette.semantic.foreground,
+            contents: "Next press pass:",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            width: 40.32px,
+            fill: palette.semantic.foreground,
+            contents: "Grid",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 170.45px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 158.56px,
+            fill: palette.semantic.foreground,
+            contents: "Choose press pass",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv2 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerDropdownMenuContent,
+
+        layerDropdownMenuContent = frame {
+          width: 320px,
+          height: 135.66px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px, 6px],
+          children: layerGroup,
+
+          layerGroup = frame {
+            width: .auto,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [
+              layerDropdownMenuRadioItem,
+              layerDropdownMenuRadioItem2,
+              layerDropdownMenuRadioItem3
+            ],
+
+            layerDropdownMenuRadioItem = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {}},
+              corner-radius: 20px,
+              padding: [
+                10.72px,
+                0px,
+                0px,
+                layoutRoles.menu.default-860-indicator-clearance
+              ],
+              children: [layerText, layerMenuItemIndicator],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 36.83px,
+                fill: palette.semantic.foreground,
+                contents: "Grid",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerMenuItemIndicator = frame {
+                left: layoutRoles.menu.default-860-indicator-inset,
+                top: 12.83px,
+                width: layoutRoles.menu.default-860-indicator-size,
+                height: layoutRoles.menu.default-860-indicator-size,
+                ignore-stack: .true,
+                layout: {stack: {direction: .column}},
+                children: layerSvg,
+
+                layerSvg = asset {
+                  width: 15.56px,
+                  height: 15.56px,
+                  fill: palette.semantic.foreground,
+                  contents: artff23ece8e4db8c
+                }
+              }
+            }
+
+            layerDropdownMenuRadioItem2 = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 20px,
+              padding: [10.72px, 0px, 0px, 33.06px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 147.45px,
+                fill: palette.semantic.foreground,
+                contents: "Terrace silhouette",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDropdownMenuRadioItem3 = frame {
+              width: 308px,
+              height: 41.22px,
+              layout: {stack: {direction: .column}},
+              corner-radius: 20px,
+              padding: [10.72px, 0px, 0px, 33.06px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 80.81px,
+                fill: palette.semantic.foreground,
+                contents: "Colophon",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenMotionDropdownMenu = frame {
+  title: "Moving highlight and changing commands",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 77px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateSpecimen7]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Moving highlight and changing commands",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionDropdownMenu {}
+
+  stateCaption2 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.motionDropdownMenuOpen {}
+
+  stateCaption3 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Prueba invertida con acciones actualizadas",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Prueba invertida con acciones actualizadas",
+    meta: {
+      source: "recipe",
+      state: "reversed-commands",
+      variant: "motion-dropdown-menu",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 279.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 239.03px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerPrintProofCommands, layerDiv],
+
+      layerPrintProofCommands = frame {
+        left: 7px,
+        top: 7px,
+        width: 812px,
+        height: 225.03px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerButton, layerImg, layerStatus],
+
+        layerButton = frame {
+          width: 812px,
+          height: 45.34px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.secondary,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 342.72px],
+          children: [layerSpan, layerSvg],
+
+          layerSpan = frame {
+            width: 101px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 101px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 117.14px,
+                fill: palette.semantic.foreground,
+                contents: "Proof settings",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: art518dc6dc48f5dd
+          }
+        }
+
+        layerImg = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.light,
+            contents: art06ee7d5fec2e43
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.dark,
+            contents: artc57299d62ef2d8
+          }
+        }
+
+        layerStatus = frame {
+          width: 812px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 174.67px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Crop guides hidden",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 152.67px,
+            top: 2px,
+            width: 16.69px,
+            fill: palette.semantic.muted-foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 165.56px,
+            top: 2px,
+            width: 201.39px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Light ink on dark paper",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 627px,
+        top: 58px,
+        width: 192px,
+        height: 148.66px,
+        layout: {stack: {direction: .column}},
+        children: layerMenu,
+
+        layerMenu = frame {
+          width: 192px,
+          height: 148.66px,
+          layout: {stack: {direction: .column, align-items: .center}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          shadow: [
+            {
+              drop-shadow: {
+                color: rgb(0%, 0%, 0%, 4.5%),
+                offset: point(0px, 3px),
+                blur-radius: 10px,
+                spread: 0px
+              }
+            },
+            {
+              drop-shadow: {
+                color: statePaint.colors.tone-f5fc0cc835b6fc,
+                offset: point(0px, 20px),
+                blur-radius: 48px,
+                spread: 0px
+              }
+            }
+          ],
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px],
+          children: [
+            layerMenuitem,
+            layerMenuitem2,
+            layoutGap2,
+            layerSeparator,
+            layoutGap3,
+            layerMenuitem3
+          ],
+
+          layoutGap2 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layoutGap3 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layerMenuitem = frame {
+            width: 180px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 146.68px,
+              fill: palette.semantic.foreground,
+              contents: "Show crop guides",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerMenuitem2 = frame {
+            width: 180px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 168.53px,
+              fill: palette.semantic.foreground,
+              contents: "Restore ink on paper",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerSeparator = frame {
+            width: 168px,
+            height: 1px,
+            fill: palette.semantic.border
+          }
+
+          layerMenuitem3 = frame {
+            width: 180px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.91px,
+              fill: palette.semantic.foreground,
+              contents: "Reset proof",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Proof settings",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Activado · Proof settings",
+    meta: {
+      source: "browser-click",
+      state: "click-proof-settings-0",
+      variant: "motion-dropdown-menu",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 279.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 239.03px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerPrintProofCommands, layerDiv],
+
+      layerPrintProofCommands = frame {
+        left: 7px,
+        top: 7px,
+        width: 812px,
+        height: 225.03px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerButton, layerImg, layerStatus],
+
+        layerButton = frame {
+          width: 812px,
+          height: 45.34px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.secondary,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 342.72px],
+          children: [layerSpan, layerSvg],
+
+          layerSpan = frame {
+            width: 101px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 101px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 117.14px,
+                fill: palette.semantic.foreground,
+                contents: "Proof settings",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: art518dc6dc48f5dd
+          }
+        }
+
+        layerImg = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.light,
+            contents: art3c0eb258c9f33b
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.dark,
+            contents: art626988657d6a41
+          }
+        }
+
+        layerStatus = frame {
+          width: 812px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 172.97px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Crop guides shown",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 150.97px,
+            top: 2px,
+            width: 16.69px,
+            fill: palette.semantic.muted-foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 163.86px,
+            top: 2px,
+            width: 197.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Dark ink on light paper",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 626px,
+        top: 58px,
+        width: 192.7px,
+        height: 148.66px,
+        layout: {stack: {direction: .column}},
+        children: layerMenu,
+
+        layerMenu = frame {
+          width: 192.7px,
+          height: 148.66px,
+          layout: {stack: {direction: .column, align-items: .center}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          shadow: [
+            {
+              drop-shadow: {
+                color: rgb(0%, 0%, 0%, 4.5%),
+                offset: point(0px, 3px),
+                blur-radius: 10px,
+                spread: 0px
+              }
+            },
+            {
+              drop-shadow: {
+                color: statePaint.colors.tone-f5fc0cc835b6fc,
+                offset: point(0px, 20px),
+                blur-radius: 48px,
+                spread: 0px
+              }
+            }
+          ],
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px],
+          children: [
+            layerMenuitem,
+            layerMenuitem2,
+            layoutGap2,
+            layerSeparator,
+            layoutGap3,
+            layerMenuitem3
+          ],
+
+          layoutGap2 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layoutGap3 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layerMenuitem = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 139.55px,
+              fill: palette.semantic.foreground,
+              contents: "Hide crop guides",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerMenuitem2 = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 179.36px,
+              fill: palette.semantic.foreground,
+              contents: "Reverse ink and paper",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerSeparator = frame {
+            width: 168.7px,
+            height: 1px,
+            fill: palette.semantic.border
+          }
+
+          layerMenuitem3 = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.91px,
+              fill: palette.semantic.foreground,
+              contents: "Reset proof",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Proof settings",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Foco · Proof settings",
+    meta: {
+      source: "browser-focus",
+      state: "focus-proof-settings-0",
+      variant: "motion-dropdown-menu",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 279.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 239.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintProofCommands,
+
+      layerPrintProofCommands = frame {
+        width: 812px,
+        height: 225.03px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerButton, layerImg, layerStatus],
+
+        layerButton = frame {
+          width: 812px,
+          height: 45.34px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.card,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 342.72px],
+          children: [layerSpan, layerSvg],
+
+          layerSpan = frame {
+            width: 101px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 101px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 117.14px,
+                fill: palette.semantic.foreground,
+                contents: "Proof settings",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: art518dc6dc48f5dd
+          }
+        }
+
+        layerImg = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.light,
+            contents: art3c0eb258c9f33b
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.dark,
+            contents: art626988657d6a41
+          }
+        }
+
+        layerStatus = frame {
+          width: 812px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 172.97px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Crop guides shown",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 150.97px,
+            top: 2px,
+            width: 16.69px,
+            fill: palette.semantic.muted-foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 163.86px,
+            top: 2px,
+            width: 197.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Dark ink on light paper",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Proof settings",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Puntero encima · Proof settings",
+    meta: {
+      source: "browser-hover",
+      state: "hover-proof-settings-0",
+      variant: "motion-dropdown-menu",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 279.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 239.03px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerPrintProofCommands,
+
+      layerPrintProofCommands = frame {
+        width: 812px,
+        height: 225.03px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerButton, layerImg, layerStatus],
+
+        layerButton = frame {
+          width: 812px,
+          height: 45.34px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: palette.semantic.secondary,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          shadow: {
+            drop-shadow: {
+              color: statePaint.colors.tone-f8813e413fdc2c,
+              offset: point(0px, 1px),
+              blur-radius: 2px,
+              spread: 0px
+            }
+          },
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 342.72px],
+          children: [layerSpan, layerSvg],
+
+          layerSpan = frame {
+            width: 101px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 101px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 117.14px,
+                fill: palette.semantic.foreground,
+                contents: "Proof settings",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: art518dc6dc48f5dd
+          }
+        }
+
+        layerImg = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.light,
+            contents: art3c0eb258c9f33b
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.dark,
+            contents: art626988657d6a41
+          }
+        }
+
+        layerStatus = frame {
+          width: 812px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 172.97px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Crop guides shown",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 150.97px,
+            top: 2px,
+            width: 16.69px,
+            fill: palette.semantic.muted-foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 163.86px,
+            top: 2px,
+            width: 197.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Dark ink on light paper",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Presionado · Proof settings",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Presionado · Proof settings",
+    meta: {
+      source: "browser-pressed",
+      state: "pressed-proof-settings-0",
+      variant: "motion-dropdown-menu",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 279.03px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 239.03px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerPrintProofCommands, layerDiv],
+
+      layerPrintProofCommands = frame {
+        left: 7px,
+        top: 7px,
+        width: 812px,
+        height: 225.03px,
+        layout: {stack: {direction: .column, item-gap: 5px}},
+        children: [layerButton, layerImg, layerStatus],
+
+        layerButton = frame {
+          width: 812px,
+          height: 45.34px,
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          fill: statePaint.colors.tone-a786429ea42f73,
+          border: statePaint.colors.tone-ded0cf43bfb231,
+          corner-radius: metrics.radii.control,
+          padding: [0px, 0px, 0px, 342.72px],
+          children: [layerSpan, layerSvg],
+
+          layerSpan = frame {
+            width: 101px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 101px,
+              height: 23.34px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                width: 117.14px,
+                fill: palette.semantic.foreground,
+                contents: "Proof settings",
+                font-size: layoutRoles.typeSize.default-860-sm,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium"
+              }
+            }
+          }
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.muted-foreground,
+            contents: art518dc6dc48f5dd
+          }
+        }
+
+        layerImg = frame {
+          width: 240px,
+          height: 144px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.light,
+            contents: art3c0eb258c9f33b
+          }
+
+          darkArtwork = asset {
+            width: 240px,
+            height: 144px,
+            opacity: statePaint.artwork.dark,
+            contents: art626988657d6a41
+          }
+        }
+
+        layerStatus = frame {
+          width: 812px,
+          height: 25.69px,
+          children: [layerText, layerText2, layerText3],
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            left: 0px,
+            top: 2px,
+            width: 172.97px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Crop guides shown",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText2 = text {
+            meta: {sourceWeight: 400},
+            left: 150.97px,
+            top: 2px,
+            width: 16.69px,
+            fill: palette.semantic.muted-foreground,
+            contents: "·",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+
+          layerText3 = text {
+            meta: {sourceWeight: 400},
+            left: 163.86px,
+            top: 2px,
+            width: 197.98px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Dark ink on light paper",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 626px,
+        top: 58px,
+        width: 192.7px,
+        height: 148.66px,
+        layout: {stack: {direction: .column}},
+        children: layerMenu,
+
+        layerMenu = frame {
+          width: 192.7px,
+          height: 148.66px,
+          layout: {stack: {direction: .column, align-items: .center}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          shadow: [
+            {
+              drop-shadow: {
+                color: rgb(0%, 0%, 0%, 4.5%),
+                offset: point(0px, 3px),
+                blur-radius: 10px,
+                spread: 0px
+              }
+            },
+            {
+              drop-shadow: {
+                color: statePaint.colors.tone-f5fc0cc835b6fc,
+                offset: point(0px, 20px),
+                blur-radius: 48px,
+                spread: 0px
+              }
+            }
+          ],
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [6px, 0px, 0px],
+          children: [
+            layerMenuitem,
+            layerMenuitem2,
+            layoutGap2,
+            layerSeparator,
+            layoutGap3,
+            layerMenuitem3
+          ],
+
+          layoutGap2 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layoutGap3 = frame {
+            width: 0px,
+            height: 6px
+          }
+
+          layerMenuitem = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 139.55px,
+              fill: palette.semantic.foreground,
+              contents: "Hide crop guides",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerMenuitem2 = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 179.36px,
+              fill: palette.semantic.foreground,
+              contents: "Reverse ink and paper",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerSeparator = frame {
+            width: 168.7px,
+            height: 1px,
+            fill: palette.semantic.border
+          }
+
+          layerMenuitem3 = frame {
+            width: 180.7px,
+            height: 41.22px,
+            layout: {stack: {direction: .column}},
+            corner-radius: 20px,
+            padding: [10.72px, 0px, 0px, 11.67px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 95.91px,
+              fill: palette.semantic.foreground,
+              contents: "Reset proof",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+      }
+    }
+  }
+}

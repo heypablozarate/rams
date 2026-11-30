@@ -1,0 +1,2614 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/05-overlays/dialog.elyx" as library
+import "resources/assets/catalog/vectors/79aa280fa0af71.svg" as art79aa280fa0af71
+import "resources/assets/catalog/vectors/2bec0b16f962e1.svg" as art2bec0b16f962e1
+import "resources/assets/catalog/vectors/189b35ab434d53.svg" as art189b35ab434d53
+import "resources/assets/catalog/vectors/9999652380c3e6.svg" as art9999652380c3e6
+import "tokens/state-colors.elyx" as statePaint
+import "resources/assets/catalog/vectors/503cbbbb8382e7.svg" as art503cbbbb8382e7
+
+familyBoard = frame {
+  left: 48px,
+  top: 28px,
+  layout: {stack: {direction: .column}},
+  children: [familyTitle, variantGalleries]
+}
+
+variantGalleries = frame {
+  layout: {stack: {direction: .column, item-gap: 96px}},
+  padding: [34px, 0px, 0px],
+  children: [
+    specimenBaselineDialogDemo,
+    specimenBaselineDialogCloseButton,
+    specimenMotionDialog
+  ]
+}
+
+familyTitle = text {
+  fill: palette.semantic.foreground,
+  contents: "Dialog",
+  font-size: 42,
+  font-family: layoutRoles.typeFamily.interface,
+  font-style: "Bold"
+}
+
+specimenBaselineDialogDemo = frame {
+  title: "Confirmation modal",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    min-width: 942px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2, stateSpecimen3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 81px}},
+    children: [stateSpecimen4, stateSpecimen5]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state4]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state5]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen6, stateSpecimen7]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Confirmation modal",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineDialogDemo {}
+
+  stateCaption2 = text {
+    width: 908px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineDialogDemoOpen {}
+
+  stateCaption3 = text {
+    width: 353.94px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Revisión de impresión confirmada",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Revisión de impresión confirmada",
+    meta: {
+      source: "recipe",
+      state: "review-confirmed",
+      variant: "baseline-dialog-demo",
+      viewport: "860"
+    },
+    width: 353.94px,
+    height: 140.69px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 313.94px,
+      height: 100.69px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [layerButton, layerStatus],
+
+        layerButton = frame {
+          width: 299.94px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 75.11px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.72px,
+            fill: palette.semantic.foreground,
+            contents: "Review terrace proof",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+
+        layerStatus = frame {
+          width: 299.94px,
+          height: 25.69px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 321.94px,
+            fill: palette.semantic.foreground,
+            contents: "Terrace / 12: plate alignment reviewed.",
+            font-size: layoutRoles.typeSize.default-860-base,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 900px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Alineación confirmada con guardado habilitado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Alineación confirmada con guardado habilitado",
+    meta: {
+      source: "recipe",
+      state: "review-ready",
+      variant: "baseline-dialog-demo",
+      viewport: "860"
+    },
+    width: 900px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 860px,
+      height: 900px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [24px, 0px, 0px, 338.58px],
+      children: [layerDiv, layerDialogOverlay, layerDialogContent],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 182.84px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.72px,
+            fill: palette.semantic.foreground,
+            contents: "Review terrace proof",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDialogOverlay = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 900px,
+        ignore-stack: .true,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDialogContent = frame {
+        left: 174px,
+        top: 189.48px,
+        width: 512px,
+        height: 521.03px,
+        ignore-stack: .true,
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.surface,
+        overflow: .clip,
+        children: [
+          layerDialogHeader,
+          layerImg,
+          layerDiv,
+          layerDialogFooter,
+          layerButton
+        ],
+
+        layerDialogHeader = frame {
+          left: 31px,
+          top: 31px,
+          width: 450px,
+          height: 75.69px,
+          layout: {
+            stack: {
+              direction: .column,
+              item-gap: layoutRoles.surfaceGap.default-header
+            }
+          },
+          children: [layerDialogTitle, layerDialogDescription],
+
+          layerDialogTitle = frame {
+            width: 450px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 238.56px,
+              fill: palette.semantic.foreground,
+              contents: "Review the terrace proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerDialogDescription = frame {
+            width: 450px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 400.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Check the two plates before keeping this review.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerImg = frame {
+          left: 31px,
+          top: 136.69px,
+          width: 450px,
+          height: 225px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 450px,
+            height: 225px,
+            opacity: statePaint.artwork.light,
+            contents: art9999652380c3e6
+          }
+
+          darkArtwork = asset {
+            width: 450px,
+            height: 225px,
+            opacity: statePaint.artwork.dark,
+            contents: art2bec0b16f962e1
+          }
+        }
+
+        layerDiv = frame {
+          left: 31px,
+          top: 391.69px,
+          width: 450px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 12.84px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            border: palette.semantic.primary,
+            corner-radius: 4.67px,
+            padding: [1px, 0px, 0px, 1px],
+            children: layerCheckboxIndicator,
+
+            layerCheckboxIndicator = frame {
+              width: 15.5px,
+              height: 15.5px,
+              layout: {stack: {direction: .column}},
+              children: layerSvg,
+
+              layerSvg = asset {
+                width: 15.5px,
+                height: 15.5px,
+                fill: palette.semantic.primary-foreground,
+                contents: art503cbbbb8382e7
+              }
+            }
+          }
+
+          layerLabel = frame {
+            width: 158.16px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 180.16px,
+              fill: palette.semantic.foreground,
+              contents: "The plates are aligned",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDialogFooter = frame {
+          left: 31px,
+          top: 445.04px,
+          width: 450px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 0px, 326.13px],
+          children: layerButton,
+
+          layerButton = frame {
+            width: 123.88px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 16.56px],
+            children: layerText,
+
+            layerText = text {
+              width: 105.46px,
+              fill: palette.semantic.primary-foreground,
+              contents: "Keep review",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Bold"
+            }
+          }
+        }
+
+        layerButton = frame {
+          left: 456px,
+          top: 16px,
+          width: 40px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          corner-radius: metrics.radii.control,
+          padding: [12.22px, 0px, 0px, 12.22px],
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: art189b35ab434d53
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 900px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Review terrace proof",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Review terrace proof",
+    meta: {
+      source: "browser-click",
+      state: "click-review-terrace-proof-0",
+      variant: "baseline-dialog-demo",
+      viewport: "860"
+    },
+    width: 900px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 860px,
+      height: 900px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [24px, 0px, 0px, 338.58px],
+      children: [layerDiv, layerDialogOverlay, layerDialogContent],
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 182.84px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.72px,
+            fill: palette.semantic.foreground,
+            contents: "Review terrace proof",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDialogOverlay = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 900px,
+        ignore-stack: .true,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDialogContent = frame {
+        left: 174px,
+        top: 189.48px,
+        width: 512px,
+        height: 521.03px,
+        ignore-stack: .true,
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.surface,
+        overflow: .clip,
+        children: [
+          layerDialogHeader,
+          layerImg,
+          layerDiv,
+          layerDialogFooter,
+          layerButton
+        ],
+
+        layerDialogHeader = frame {
+          left: 31px,
+          top: 31px,
+          width: 450px,
+          height: 75.69px,
+          layout: {
+            stack: {
+              direction: .column,
+              item-gap: layoutRoles.surfaceGap.default-header
+            }
+          },
+          children: [layerDialogTitle, layerDialogDescription],
+
+          layerDialogTitle = frame {
+            width: 450px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 238.56px,
+              fill: palette.semantic.foreground,
+              contents: "Review the terrace proof",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerDialogDescription = frame {
+            width: 450px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 400.56px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Check the two plates before keeping this review.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerImg = frame {
+          left: 31px,
+          top: 136.69px,
+          width: 450px,
+          height: 225px,
+          children: [lightArtwork, darkArtwork],
+
+          lightArtwork = asset {
+            width: 450px,
+            height: 225px,
+            opacity: statePaint.artwork.light,
+            contents: art9999652380c3e6
+          }
+
+          darkArtwork = asset {
+            width: 450px,
+            height: 225px,
+            opacity: statePaint.artwork.dark,
+            contents: art2bec0b16f962e1
+          }
+        }
+
+        layerDiv = frame {
+          left: 31px,
+          top: 391.69px,
+          width: 450px,
+          height: 23.34px,
+          layout: {stack: {align-items: .center, item-gap: 12.84px}},
+          children: [layerCheckbox, layerLabel],
+
+          layerCheckbox = frame {
+            width: 17.5px,
+            height: 17.5px,
+            fill: palette.semantic.background,
+            border: statePaint.colors.tone-6c20b0da1c9ec2,
+            corner-radius: 4.67px
+          }
+
+          layerLabel = frame {
+            width: 158.16px,
+            height: 23.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 180.16px,
+              fill: palette.semantic.foreground,
+              contents: "The plates are aligned",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerDialogFooter = frame {
+          left: 31px,
+          top: 445.04px,
+          width: 450px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 0px, 326.13px],
+          children: layerButton,
+
+          layerButton = frame {
+            width: 123.88px,
+            height: 45px,
+            opacity: 0.5,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.primary,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 16.56px],
+            children: layerText,
+
+            layerText = text {
+              width: 105.46px,
+              fill: palette.semantic.primary-foreground,
+              contents: "Keep review",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Bold"
+            }
+          }
+        }
+
+        layerButton = frame {
+          left: 456px,
+          top: 16px,
+          width: 40px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          corner-radius: metrics.radii.control,
+          padding: [12.22px, 0px, 0px, 12.22px],
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: art189b35ab434d53
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 236.84px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Review terrace proof",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Review terrace proof",
+    meta: {
+      source: "browser-focus",
+      state: "focus-review-terrace-proof-0",
+      variant: "baseline-dialog-demo",
+      viewport: "860"
+    },
+    width: 236.84px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 196.84px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 182.84px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.72px,
+            fill: palette.semantic.foreground,
+            contents: "Review terrace proof",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 236.84px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Review terrace proof",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Review terrace proof",
+    meta: {
+      source: "browser-hover",
+      state: "hover-review-terrace-proof-0",
+      variant: "baseline-dialog-demo",
+      viewport: "860"
+    },
+    width: 236.84px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 196.84px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerDiv,
+
+      layerDiv = frame {
+        width: .auto,
+        height: .auto,
+        layout: {stack: {direction: .column}},
+        children: layerButton,
+
+        layerButton = frame {
+          width: 182.84px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.61px, 0px, 0px, 16.56px],
+          children: layerText,
+
+          layerText = text {
+            width: 171.72px,
+            fill: palette.semantic.foreground,
+            contents: "Review terrace proof",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}
+
+specimenBaselineDialogCloseButton = frame {
+  title: "Explicit footer dismissal",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    min-width: 933px,
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, state1]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state2]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state3]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 48px}},
+    children: [stateSpecimen3, stateSpecimen4, stateSpecimen5]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Explicit footer dismissal",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 280px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.baselineDialogCloseButton {}
+
+  stateCaption2 = text {
+    width: 908px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.baselineDialogCloseButtonOpen {}
+
+  stateCaption3 = text {
+    width: 900px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Read edition brief",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Activado · Read edition brief",
+    meta: {
+      source: "browser-click",
+      state: "click-read-edition-brief-0",
+      variant: "baseline-dialog-close-button",
+      viewport: "860"
+    },
+    width: 900px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 860px,
+      height: 900px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [24px, 0px, 0px, 349.94px],
+      children: [layerButton, layerDialogOverlay, layerDialogContent],
+
+      layerButton = frame {
+        width: 160.13px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 146.78px,
+          fill: palette.semantic.foreground,
+          contents: "Read edition brief",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+
+      layerDialogOverlay = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 900px,
+        ignore-stack: .true,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDialogContent = frame {
+        left: 174px,
+        top: 235.59px,
+        width: 512px,
+        height: 428.81px,
+        ignore-stack: .true,
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.surface,
+        overflow: .clip,
+        children: [layerDialogHeader, layerDl, layerDialogFooter, layerButton],
+
+        layerDialogHeader = frame {
+          left: 31px,
+          top: 31px,
+          width: 450px,
+          height: 75.69px,
+          layout: {
+            stack: {
+              direction: .column,
+              item-gap: layoutRoles.surfaceGap.default-header
+            }
+          },
+          children: [layerDialogTitle, layerDialogDescription],
+
+          layerDialogTitle = frame {
+            width: 450px,
+            height: 40px,
+            layout: {stack: {direction: .column}},
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 550},
+              width: 98.81px,
+              fill: palette.semantic.foreground,
+              contents: "Patio / 07",
+              font-size: layoutRoles.typeSize.default-860-lg,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium",
+              letter-spacing: -0.5%
+            }
+          }
+
+          layerDialogDescription = frame {
+            width: 450px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 325.72px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Edition brief for the Rosario print room.",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+        }
+
+        layerDl = frame {
+          left: 31px,
+          top: 136.69px,
+          width: 450px,
+          height: 186.13px,
+          layout: {stack: {direction: .column, item-gap: 16px}},
+          children: [layerDiv, layerDiv2, layerDiv3],
+
+          layerDiv = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 65.81px,
+                fill: palette.semantic.foreground,
+                contents: "Format",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 135.48px,
+                fill: palette.semantic.foreground,
+                contents: "240 × 320 mm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv2 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 54.31px,
+                fill: palette.semantic.foreground,
+                contents: "Paper",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 173.59px,
+                fill: palette.semantic.foreground,
+                contents: "Uncoated, 180 gsm",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+
+          layerDiv3 = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column}},
+            children: [layerDt, layerDd],
+
+            layerDt = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 110.14px,
+                fill: palette.semantic.foreground,
+                contents: "Impressions",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+
+            layerDd = frame {
+              width: 450px,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 26.61px,
+                fill: palette.semantic.foreground,
+                contents: "60",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerDialogFooter = frame {
+          left: 31px,
+          top: 352.82px,
+          width: 450px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          padding: [0px, 0px, 0px, 338.44px],
+          children: layerButton,
+
+          layerButton = frame {
+            width: 111.56px,
+            height: 45px,
+            layout: {stack: {direction: .column}},
+            fill: palette.semantic.background,
+            border: palette.semantic.border,
+            corner-radius: metrics.radii.control,
+            padding: [12.61px, 0px, 0px, 16.56px],
+            children: layerText,
+
+            layerText = text {
+              width: 91.42px,
+              fill: palette.semantic.foreground,
+              contents: "Close brief",
+              font-size: layoutRoles.typeSize.default-860-sm,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerButton = frame {
+          left: 456px,
+          top: 16px,
+          width: 40px,
+          height: 40px,
+          layout: {stack: {direction: .column}},
+          corner-radius: metrics.radii.control,
+          padding: [12.22px, 0px, 0px, 12.22px],
+          children: layerSvg,
+
+          layerSvg = asset {
+            width: 15.56px,
+            height: 15.56px,
+            fill: palette.semantic.foreground,
+            contents: art189b35ab434d53
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption4 = text {
+    width: 214.13px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Read edition brief",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Foco · Read edition brief",
+    meta: {
+      source: "browser-focus",
+      state: "focus-read-edition-brief-0",
+      variant: "baseline-dialog-close-button",
+      viewport: "860"
+    },
+    width: 214.13px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 174.13px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerButton,
+
+      layerButton = frame {
+        width: 160.13px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: [
+          palette.semantic.border,
+          {
+            color: palette.semantic.ring,
+            width: layoutRoles.focus.outline-width,
+            position: .outside
+          }
+        ],
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 146.78px,
+          fill: palette.semantic.foreground,
+          contents: "Read edition brief",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 214.13px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Read edition brief",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Puntero encima · Read edition brief",
+    meta: {
+      source: "browser-hover",
+      state: "hover-read-edition-brief-0",
+      variant: "baseline-dialog-close-button",
+      viewport: "860"
+    },
+    width: 214.13px,
+    height: 99px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 174.13px,
+      height: 59px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerButton,
+
+      layerButton = frame {
+        width: 160.13px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.secondary,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 16.56px],
+        children: layerText,
+
+        layerText = text {
+          width: 146.78px,
+          fill: palette.semantic.foreground,
+          contents: "Read edition brief",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
+
+specimenMotionDialog = frame {
+  title: "Draft editing modal",
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.muted,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.surface,
+  padding: [20px, 28px, 28px],
+  children: [variantHeading, stateRows],
+
+  stateSpecimen1 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption1, original1]
+  }
+
+  stateSpecimen2 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption2, original2]
+  }
+
+  stateRow1 = frame {
+    layout: {stack: {item-gap: 77px}},
+    children: [stateSpecimen1, stateSpecimen2]
+  }
+
+  stateSpecimen3 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption3, original3]
+  }
+
+  stateSpecimen4 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption4, state1]
+  }
+
+  stateRow2 = frame {
+    layout: {stack: {item-gap: 82px}},
+    children: [stateSpecimen3, stateSpecimen4]
+  }
+
+  stateSpecimen5 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption5, state2]
+  }
+
+  stateSpecimen6 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption6, state3]
+  }
+
+  stateRow3 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen5, stateSpecimen6]
+  }
+
+  stateSpecimen7 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption7, state4]
+  }
+
+  stateSpecimen8 = frame {
+    layout: {stack: {direction: .column, item-gap: 9px}},
+    children: [stateCaption8, state5]
+  }
+
+  stateRow4 = frame {
+    layout: {stack: {item-gap: 78px}},
+    children: [stateSpecimen7, stateSpecimen8]
+  }
+
+  stateRows = frame {
+    layout: {stack: {direction: .column, item-gap: 43px}},
+    padding: [26px, 0px, 0px],
+    children: [stateRow1, stateRow2, stateRow3, stateRow4]
+  }
+
+  variantHeading = text {
+    fill: palette.semantic.foreground,
+    contents: "Draft editing modal",
+    font-size: 24,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "SemiBold"
+  }
+
+  stateCaption1 = text {
+    width: 860px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Inicial",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original1 = frame : library.motionDialog {}
+
+  stateCaption2 = text {
+    width: 908px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Abierto",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original2 = frame : library.motionDialogOpen {}
+
+  stateCaption3 = text {
+    width: 908px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Error de validación",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  original3 = frame : library.motionDialogValidation {}
+
+  stateCaption4 = text {
+    width: 900px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Borrador editado antes de guardar",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state1 = frame {
+    title: "Borrador editado antes de guardar",
+    meta: {
+      source: "recipe",
+      state: "edited-draft",
+      variant: "motion-dialog",
+      viewport: "860"
+    },
+    width: 900px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 860px,
+      height: 900px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerRosarioPrintTitle, layerDiv, layerDialogContent],
+
+      layerRosarioPrintTitle = frame {
+        left: 24px,
+        top: 24px,
+        width: 812px,
+        height: 151.38px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: [layerP, layerH3],
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 140.32px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario / edition 08",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 115.5px,
+              fill: palette.semantic.foreground,
+              contents: "River margin",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 197.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Relief proof · 140 × 200 mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 357.27px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.12px,
+            fill: palette.semantic.foreground,
+            contents: "Edit print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 900px,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDialogContent = frame {
+        left: 174px,
+        top: 267.25px,
+        width: 512px,
+        height: 365.5px,
+        layout: {stack: {direction: .column, item-gap: 30px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.surface,
+        overflow: .clip,
+        padding: [31px, 0px, 0px, 31px],
+        children: [layerDialogHeader, layerDialogBody],
+
+        layerDialogHeader = frame {
+          width: 450px,
+          height: 75.69px,
+          layout: {stack: {direction: .column, item-gap: 25.14px}},
+          children: [layerDialogTitle, layerButton, layerDialogDescription],
+
+          layerDialogTitle = frame {
+            width: 400px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 24.86px,
+              layout: {stack: {direction: .column}},
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 550},
+                width: 137.72px,
+                fill: palette.semantic.foreground,
+                contents: "Edit print title",
+                font-size: layoutRoles.typeSize.default-860-lg,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -0.5%
+              }
+            }
+          }
+
+          layerButton = frame {
+            left: 410px,
+            top: 0px,
+            width: 40px,
+            height: 40px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: [12px, 0px, 0px, 12px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 16px,
+              height: 16px,
+              fill: palette.semantic.muted-foreground,
+              contents: art79aa280fa0af71
+            }
+          }
+
+          layerDialogDescription = frame {
+            width: 450px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 307.31px,
+                fill: palette.semantic.muted-foreground,
+                contents: "The saved title appears on the proof.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerDialogBody = frame {
+          width: 450px,
+          height: 197.81px,
+          layout: {stack: {direction: .column}},
+          children: layerForm,
+
+          layerForm = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 20px}},
+            children: [layerLabel, layerDiv],
+
+            layerLabel = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 11.25px}},
+              padding: [2px, 0px, 0px],
+              children: [layerText, layerInput],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 83.29px,
+                fill: palette.semantic.foreground,
+                contents: "Print title",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerInput = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.background,
+                border: [
+                  palette.semantic.border,
+                  {
+                    color: palette.semantic.ring,
+                    width: layoutRoles.focus.outline-width,
+                    position: .outside
+                  }
+                ],
+                corner-radius: metrics.radii.control,
+                overflow: .clip,
+                padding: [13.24px, 0px, 0px, 15.01px],
+                children: layerValue,
+
+                layerValue = text {
+                  meta: {sourceWeight: 400},
+                  width: 442.99px,
+                  fill: palette.semantic.foreground,
+                  contents: "River margin · revised",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerDiv = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 8.56px}},
+              children: [layerButton, layerButton2],
+
+              layerButton = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.background,
+                border: palette.semantic.border,
+                corner-radius: metrics.radii.control,
+                padding: [12.61px, 0px, 0px, 199.61px],
+                children: layerText,
+
+                layerText = text {
+                  width: 59.89px,
+                  fill: palette.semantic.foreground,
+                  contents: "Cancel",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+
+              layerButton2 = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.primary,
+                corner-radius: metrics.radii.control,
+                padding: [12.61px, 0px, 0px, 190.5px],
+                children: layerText,
+
+                layerText = text {
+                  width: 80.64px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Save title",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption5 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Título corregido y guardado",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state2 = frame {
+    title: "Título corregido y guardado",
+    meta: {
+      source: "recipe",
+      state: "title-saved",
+      variant: "motion-dialog",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 205.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 165.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintTitle,
+
+      layerRosarioPrintTitle = frame {
+        width: 812px,
+        height: 151.38px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: [layerP, layerH3],
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 140.32px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario / edition 08",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 192.09px,
+              fill: palette.semantic.foreground,
+              contents: "River margin · revised",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 197.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Relief proof · 140 × 200 mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 357.27px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.12px,
+            fill: palette.semantic.foreground,
+            contents: "Edit print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption6 = text {
+    width: 900px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Activado · Edit print title",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state3 = frame {
+    title: "Activado · Edit print title",
+    meta: {
+      source: "browser-click",
+      state: "click-edit-print-title-0",
+      variant: "motion-dialog",
+      viewport: "860"
+    },
+    width: 900px,
+    height: 940px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 860px,
+      height: 900px,
+      fill: palette.semantic.background,
+      overflow: .clip,
+      children: [layerRosarioPrintTitle, layerDiv, layerDialogContent],
+
+      layerRosarioPrintTitle = frame {
+        left: 24px,
+        top: 24px,
+        width: 812px,
+        height: 151.38px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: [layerP, layerH3],
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 140.32px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario / edition 08",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 115.5px,
+              fill: palette.semantic.foreground,
+              contents: "River margin",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 197.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Relief proof · 140 × 200 mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 357.27px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.12px,
+            fill: palette.semantic.foreground,
+            contents: "Edit print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+
+      layerDiv = frame {
+        left: 0px,
+        top: 0px,
+        width: 860px,
+        height: 900px,
+        fill: rgb(0%, 0%, 0%, 45%)
+      }
+
+      layerDialogContent = frame {
+        left: 174px,
+        top: 267.25px,
+        width: 512px,
+        height: 365.5px,
+        layout: {stack: {direction: .column, item-gap: 30px}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        shadow: [
+          {
+            drop-shadow: {
+              color: rgb(0%, 0%, 0%, 4.5%),
+              offset: point(0px, 3px),
+              blur-radius: 10px,
+              spread: 0px
+            }
+          },
+          {
+            drop-shadow: {
+              color: statePaint.colors.tone-f5fc0cc835b6fc,
+              offset: point(0px, 20px),
+              blur-radius: 48px,
+              spread: 0px
+            }
+          }
+        ],
+        corner-radius: metrics.radii.surface,
+        overflow: .clip,
+        padding: [31px, 0px, 0px, 31px],
+        children: [layerDialogHeader, layerDialogBody],
+
+        layerDialogHeader = frame {
+          width: 450px,
+          height: 75.69px,
+          layout: {stack: {direction: .column, item-gap: 25.14px}},
+          children: [layerDialogTitle, layerButton, layerDialogDescription],
+
+          layerDialogTitle = frame {
+            width: 400px,
+            height: 24.86px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 24.86px,
+              layout: {stack: {direction: .column}},
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 550},
+                width: 137.72px,
+                fill: palette.semantic.foreground,
+                contents: "Edit print title",
+                font-size: layoutRoles.typeSize.default-860-lg,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Medium",
+                letter-spacing: -0.5%
+              }
+            }
+          }
+
+          layerButton = frame {
+            left: 410px,
+            top: 0px,
+            width: 40px,
+            height: 40px,
+            ignore-stack: .true,
+            layout: {stack: {direction: .column}},
+            corner-radius: metrics.radii.control,
+            padding: [12px, 0px, 0px, 12px],
+            children: layerSvg,
+
+            layerSvg = asset {
+              width: 16px,
+              height: 16px,
+              fill: palette.semantic.muted-foreground,
+              contents: art79aa280fa0af71
+            }
+          }
+
+          layerDialogDescription = frame {
+            width: 450px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            children: layerSpan,
+
+            layerSpan = frame {
+              width: 100%,
+              height: 25.69px,
+              layout: {stack: {direction: .column}},
+              padding: [2px, 0px, 0px],
+              children: layerText,
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 307.31px,
+                fill: palette.semantic.muted-foreground,
+                contents: "The saved title appears on the proof.",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+            }
+          }
+        }
+
+        layerDialogBody = frame {
+          width: 450px,
+          height: 197.81px,
+          layout: {stack: {direction: .column}},
+          children: layerForm,
+
+          layerForm = frame {
+            width: 100%,
+            height: .auto,
+            layout: {stack: {direction: .column, item-gap: 20px}},
+            children: [layerLabel, layerDiv],
+
+            layerLabel = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 11.25px}},
+              padding: [2px, 0px, 0px],
+              children: [layerText, layerInput],
+
+              layerText = text {
+                meta: {sourceWeight: 400},
+                width: 83.29px,
+                fill: palette.semantic.foreground,
+                contents: "Print title",
+                font-size: layoutRoles.typeSize.default-860-base,
+                font-family: layoutRoles.typeFamily.interface,
+                font-style: "Regular"
+              }
+
+              layerInput = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.background,
+                border: palette.semantic.border,
+                corner-radius: metrics.radii.control,
+                overflow: .clip,
+                padding: [13.24px, 0px, 0px, 15.01px],
+                children: layerValue,
+
+                layerValue = text {
+                  meta: {sourceWeight: 400},
+                  width: 442.99px,
+                  fill: palette.semantic.foreground,
+                  contents: "River margin",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Regular"
+                }
+              }
+            }
+
+            layerDiv = frame {
+              width: 100%,
+              height: .auto,
+              layout: {stack: {direction: .column, item-gap: 8.56px}},
+              children: [layerButton, layerButton2],
+
+              layerButton = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.background,
+                border: palette.semantic.border,
+                corner-radius: metrics.radii.control,
+                padding: [12.61px, 0px, 0px, 199.61px],
+                children: layerText,
+
+                layerText = text {
+                  width: 59.89px,
+                  fill: palette.semantic.foreground,
+                  contents: "Cancel",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Medium"
+                }
+              }
+
+              layerButton2 = frame {
+                width: 450px,
+                height: 45px,
+                layout: {stack: {direction: .column}},
+                fill: palette.semantic.primary,
+                corner-radius: metrics.radii.control,
+                padding: [12.61px, 0px, 0px, 190.5px],
+                children: layerText,
+
+                layerText = text {
+                  width: 80.64px,
+                  fill: palette.semantic.primary-foreground,
+                  contents: "Save title",
+                  font-size: layoutRoles.typeSize.default-860-sm,
+                  font-family: layoutRoles.typeFamily.interface,
+                  font-style: "Bold"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption7 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Foco · Edit print title",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state4 = frame {
+    title: "Foco · Edit print title",
+    meta: {
+      source: "browser-focus",
+      state: "focus-edit-print-title-0",
+      variant: "motion-dialog",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 205.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 165.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintTitle,
+
+      layerRosarioPrintTitle = frame {
+        width: 812px,
+        height: 151.38px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: [layerP, layerH3],
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 140.32px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario / edition 08",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 115.5px,
+              fill: palette.semantic.foreground,
+              contents: "River margin",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 197.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Relief proof · 140 × 200 mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.background,
+          border: [
+            palette.semantic.border,
+            {
+              color: palette.semantic.ring,
+              width: layoutRoles.focus.outline-width,
+              position: .outside
+            }
+          ],
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 357.27px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.12px,
+            fill: palette.semantic.foreground,
+            contents: "Edit print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+
+  stateCaption8 = text {
+    width: 866px,
+    fill: palette.semantic.muted-foreground,
+    contents: "Puntero encima · Edit print title",
+    font-size: 13,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Medium"
+  }
+
+  state5 = frame {
+    title: "Puntero encima · Edit print title",
+    meta: {
+      source: "browser-hover",
+      state: "hover-edit-print-title-0",
+      variant: "motion-dialog",
+      viewport: "860"
+    },
+    width: 866px,
+    height: 205.38px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.panel,
+    padding: [20px, 0px, 0px, 20px],
+    children: visual,
+
+    visual = frame {
+      width: 826px,
+      height: 165.38px,
+      layout: {stack: {direction: .column}},
+      fill: palette.semantic.background,
+      overflow: .clip,
+      padding: [7px, 0px, 0px, 7px],
+      children: layerRosarioPrintTitle,
+
+      layerRosarioPrintTitle = frame {
+        width: 812px,
+        height: 151.38px,
+        layout: {stack: {direction: .column, item-gap: 20.01px}},
+        children: [layerHeader, layerP, layerButton],
+
+        layerHeader = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          children: [layerP, layerH3],
+
+          layerP = frame {
+            width: 812px,
+            height: 20.34px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              meta: {sourceWeight: 400},
+              width: 140.32px,
+              fill: palette.semantic.muted-foreground,
+              contents: "Rosario / edition 08",
+              font-size: layoutRoles.typeSize.default-860-xs,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Regular"
+            }
+          }
+
+          layerH3 = frame {
+            width: 812px,
+            height: 25.69px,
+            layout: {stack: {direction: .column}},
+            padding: [2px, 0px, 0px],
+            children: layerText,
+
+            layerText = text {
+              width: 115.5px,
+              fill: palette.semantic.foreground,
+              contents: "River margin",
+              font-size: layoutRoles.typeSize.default-860-base,
+              font-family: layoutRoles.typeFamily.interface,
+              font-style: "Medium"
+            }
+          }
+        }
+
+        layerP = frame {
+          width: 812px,
+          height: 20.34px,
+          layout: {stack: {direction: .column}},
+          padding: [2px, 0px, 0px],
+          children: layerText,
+
+          layerText = text {
+            meta: {sourceWeight: 400},
+            width: 197.45px,
+            fill: palette.semantic.muted-foreground,
+            contents: "Relief proof · 140 × 200 mm.",
+            font-size: layoutRoles.typeSize.default-860-xs,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Regular"
+          }
+        }
+
+        layerButton = frame {
+          width: 812px,
+          height: 45px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.secondary,
+          border: palette.semantic.border,
+          corner-radius: metrics.radii.control,
+          padding: [12.6px, 0px, 0px, 357.27px],
+          children: layerText,
+
+          layerText = text {
+            width: 113.12px,
+            fill: palette.semantic.foreground,
+            contents: "Edit print title",
+            font-size: layoutRoles.typeSize.default-860-sm,
+            font-family: layoutRoles.typeFamily.interface,
+            font-style: "Medium"
+          }
+        }
+      }
+    }
+  }
+}

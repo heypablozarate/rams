@@ -1,0 +1,679 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "library/07-layouts/card.elyx" as family1
+import "library/07-layouts/item.elyx" as family2
+import "library/07-layouts/aspect-ratio.elyx" as family3
+import "library/07-layouts/separator.elyx" as family4
+import "library/07-layouts/scroll-area.elyx" as family5
+import "library/07-layouts/resizable.elyx" as family6
+import "library/07-layouts/carousel.elyx" as family7
+import "library/07-layouts/expandable-card.elyx" as family8
+import "library/07-layouts/card-stack.elyx" as family9
+
+export catalogBoard = frame {
+  title: "Composición",
+  layout: {stack: {direction: .column}},
+  fill: palette.primary.canvas,
+  padding: [26px, 48px, 48px],
+  children: [title, familyRows],
+
+  familyRow1 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [card, item]
+  }
+
+  familyRow2 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [aspectRatio, separator, scrollArea]
+  }
+
+  familyRow3 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [resizable, carousel]
+  }
+
+  familyRow4 = frame {
+    layout: {stack: {item-gap: 96px}},
+    children: [expandableCard, cardStack]
+  }
+
+  familyRows = frame {
+    layout: {stack: {direction: .column, item-gap: 96px}},
+    padding: [52px, 0px, 0px],
+    children: [familyRow1, familyRow2, familyRow3, familyRow4]
+  }
+
+  title = text {
+    fill: palette.semantic.foreground,
+    contents: "Composición",
+    font-size: 46,
+    font-family: layoutRoles.typeFamily.interface,
+    font-style: "Bold"
+  }
+
+  card = frame {
+    meta: {family: "card", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimen3]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Card",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Content and action",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family1.baselineCardDemo {}
+
+    label2 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Embedded form",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family1.baselineCardWithForm {}
+
+    label3 = text {
+      width: 464px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Quick-look details",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family1.motionCard {}
+  }
+
+  item = frame {
+    meta: {family: "item", states: 0, variants: 2},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column}},
+      padding: [13px, 0px, 0px],
+      children: specimenRow1
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Item",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Action and link items",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family2.baselineItemDemo {}
+
+    label2 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Borderless, outlined and muted",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family2.baselineItemVariant {}
+  }
+
+  aspectRatio = frame {
+    meta: {family: "aspect-ratio", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Aspect Ratio",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 624px,
+      fill: palette.semantic.muted-foreground,
+      contents: "16:9 media frame",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family3.baselineAspectRatioDemo {}
+  }
+
+  separator = frame {
+    meta: {family: "separator", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Separator",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 496px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Horizontal and vertical",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family4.baselineSeparatorDemo {}
+  }
+
+  scrollArea = frame {
+    meta: {family: "scroll-area", states: 0, variants: 3},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2,
+      layoutGap5,
+      label3,
+      layoutGap6,
+      example3
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap5 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap6 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Scroll Area",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Vertical scrolling",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family5.baselineScrollAreaDemo {}
+
+    label2 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Horizontal scrolling",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family5.baselineScrollAreaHorizontalDemo {}
+
+    label3 = text {
+      width: 860px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Vertical scrolling with edge feedback",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family5.motionScrollArea {}
+  }
+
+  resizable = frame {
+    meta: {family: "resizable", states: 0, variants: 4},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [
+      familyName,
+      layoutGap1,
+      label1,
+      layoutGap2,
+      example1,
+      layoutGap3,
+      label2,
+      layoutGap4,
+      example2,
+      layoutGap5,
+      label3,
+      layoutGap6,
+      example3,
+      layoutGap7,
+      label4,
+      layoutGap8,
+      example4
+    ],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap3 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap4 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap5 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap6 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    layoutGap7 = frame {
+      width: 0px,
+      height: 52px
+    }
+
+    layoutGap8 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Resizable Panels",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Nested panels",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family6.baselineResizableDemo {}
+
+    label2 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Nested panels with grips",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family6.baselineResizableDemoWithHandle {}
+
+    label3 = text {
+      width: 816px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Vertical panels",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family6.baselineResizableVertical {}
+
+    label4 = text {
+      width: 808px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Collapsible two-pane layout",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family6.motionResizablePanels {}
+  }
+
+  carousel = frame {
+    meta: {family: "carousel", states: 0, variants: 5},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, specimens],
+
+    specimen1 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label1, example1]
+    }
+
+    specimen2 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label2, example2]
+    }
+
+    specimenRow1 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen1, specimen2]
+    }
+
+    specimen3 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label3, example3]
+    }
+
+    specimen4 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label4, example4]
+    }
+
+    specimenRow2 = frame {
+      layout: {stack: {item-gap: 64px}},
+      children: [specimen3, specimen4]
+    }
+
+    specimen5 = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: [label5, example5]
+    }
+
+    specimens = frame {
+      layout: {stack: {direction: .column, item-gap: 52px}},
+      padding: [13px, 0px, 0px],
+      children: [specimenRow1, specimenRow2, specimen5]
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Carousel",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Full-width slides",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family7.baselineCarouselDemo {}
+
+    label2 = text {
+      width: 688px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Partial adjacent slides",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example2 = frame : family7.baselineCarouselSize {}
+
+    label3 = text {
+      width: 432px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Vertical slides",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example3 = frame : family7.baselineCarouselOrientation {}
+
+    label4 = text {
+      width: 560px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Selection and snap counter",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example4 = frame : family7.baselineCarouselApi {}
+
+    label5 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Centered slides with moving indicator",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example5 = frame : family7.motionCarousel {}
+  }
+
+  expandableCard = frame {
+    meta: {family: "expandable-card", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Expandable Card",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 728px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Expanding width and details",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family8.motionExpandableCard {}
+  }
+
+  cardStack = frame {
+    meta: {family: "card-stack", states: 0, variants: 1},
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.muted,
+    border: palette.semantic.border,
+    corner-radius: metrics.radii.surface,
+    padding: [20px, 28px, 28px],
+    children: [familyName, layoutGap1, label1, layoutGap2, example1],
+
+    layoutGap1 = frame {
+      width: 0px,
+      height: 13px
+    }
+
+    layoutGap2 = frame {
+      width: 0px,
+      height: 4px
+    }
+
+    familyName = text {
+      fill: palette.semantic.foreground,
+      contents: "Card Stack",
+      font-size: 24,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "SemiBold"
+    }
+
+    label1 = text {
+      width: 656px,
+      fill: palette.semantic.muted-foreground,
+      contents: "Card decisions with undo",
+      font-size: 13,
+      font-family: layoutRoles.typeFamily.interface,
+      font-style: "Regular"
+    }
+
+    example1 = frame : family9.motionCardStack {}
+  }
+}

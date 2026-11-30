@@ -1,0 +1,540 @@
+use "resources/fonts/GeistSans-VF.ttf"
+
+import "tokens/layout-roles.elyx" as layoutRoles
+import "tokens/colors.elyx" as palette
+import "tokens/metrics.elyx" as metrics
+import "tokens/catalog-colors.elyx" as specimenPaint
+import "resources/assets/catalog/vectors/6b6279da68b156.svg" as art94b09041685a16
+
+// Swipe Actions
+export motionSwipeActions = frame {
+  title: "Swipe to reveal row actions",
+  meta: {family: "swipe-actions", variant: "motion-swipe-actions"},
+  left: 48px,
+  top: 84px,
+  width: 656px,
+  height: 540.64px,
+  layout: {stack: {direction: .column}},
+  fill: palette.semantic.background,
+  border: palette.semantic.border,
+  corner-radius: metrics.radii.panel,
+  padding: [24px, 0px, 0px, 24px],
+  children: specimen,
+
+  specimen = frame {
+    width: 608px,
+    height: 492.64px,
+    layout: {stack: {direction: .column}},
+    fill: palette.semantic.background,
+    children: layerPrintProofTriage,
+
+    layerPrintProofTriage = frame {
+      title: "Print proof triage",
+      width: 608px,
+      height: 492.64px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [layerH2, layerProofSheets, layerStatus, layerButton],
+
+      layerH2 = frame {
+        width: 608px,
+        height: 24.86px,
+        layout: {stack: {direction: .column}},
+        children: layerText,
+
+        layerText = text {
+          meta: {sourceWeight: "550"},
+          width: 295.19px,
+          fill: palette.semantic.foreground,
+          contents: "Review the three proof sheets",
+          font-size: layoutRoles.typeSize.default-860-lg,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium",
+          letter-spacing: -0.5%
+        }
+      }
+
+      layerProofSheets = frame {
+        title: "Proof sheets",
+        width: 608px,
+        height: 337.09px,
+        layout: {stack: {direction: .column}},
+        children: layerDiv,
+
+        layerDiv = frame {
+          width: 100%,
+          height: 337.09px,
+          layout: {stack: {direction: .column}},
+          fill: palette.semantic.card,
+          border: palette.semantic.border,
+          corner-radius: 26px,
+          overflow: .clip,
+          padding: [1px, 0px, 0px, 1px],
+          children: layerProofSheets,
+
+          layerProofSheets = frame {
+            title: "Proof sheets",
+            width: 606px,
+            height: 336.09px,
+            layout: {stack: {direction: .column}},
+            children: [layerLi, layerLi2, layerLi3],
+
+            layerLi = frame {
+              width: 100%,
+              height: 112.03px,
+              overflow: .clip,
+              children: [layerButton, layerButton2, layerDiv],
+
+              layerButton = frame {
+                left: -606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: palette.semantic.brand
+              }
+
+              layerButton2 = frame {
+                left: 606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: specimenPaint.colors.pair-4fbdd9d526e7b4
+              }
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                fill: palette.semantic.card,
+                padding: [15px, 10px, 15px, 20px],
+                children: [layerDiv, layerMoreActionsForRosarioFoldProof],
+
+                layerDiv = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerDiv,
+
+                  layerDiv = frame {
+                    width: 100%,
+                    height: 82.03px,
+                    layout: {stack: {direction: .column, item-gap: 5px}},
+                    padding: [4px, 0px, 0px],
+                    children: [layerStrong, layerP, layerSpan],
+
+                    layerStrong = frame {
+                      width: 534px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 163.2px,
+                        fill: palette.semantic.foreground,
+                        contents: "Rosario fold proof",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 534px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 345.31px,
+                        fill: palette.semantic.foreground,
+                        contents: "Check the two ink plates against the corner marks.",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerSpan = frame {
+                      width: 100%,
+                      height: 20.34px,
+                      children: [layerText, layerText2, layerText3],
+
+                      layerText = text {
+                        left: 0px,
+                        top: 2px,
+                        width: 23.76px,
+                        fill: palette.semantic.foreground,
+                        contents: "A3",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText2 = text {
+                        left: 17.69px,
+                        top: 2px,
+                        width: 14.41px,
+                        fill: palette.semantic.foreground,
+                        contents: "·",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText3 = text {
+                        left: 27.78px,
+                        top: 2px,
+                        width: 88.96px,
+                        fill: palette.semantic.foreground,
+                        contents: "Unchecked",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerMoreActionsForRosarioFoldProof = frame {
+                  title: "More actions for Rosario fold proof",
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 12px,
+                  padding: [7px, 0px, 0px, 7px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art94b09041685a16
+                  }
+                }
+              }
+            }
+
+            layerLi2 = frame {
+              width: 100%,
+              height: 112.03px,
+              overflow: .clip,
+              children: [layerButton, layerButton2, layerDiv],
+
+              layerButton = frame {
+                left: -606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: palette.semantic.brand
+              }
+
+              layerButton2 = frame {
+                left: 606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: specimenPaint.colors.pair-4fbdd9d526e7b4
+              }
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                fill: palette.semantic.card,
+                padding: [15px, 10px, 15px, 20px],
+                children: [layerDiv, layerMoreActionsForMendozaPosterProof],
+
+                layerDiv = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerDiv,
+
+                  layerDiv = frame {
+                    width: 100%,
+                    height: 82.03px,
+                    layout: {stack: {direction: .column, item-gap: 5px}},
+                    padding: [4px, 0px, 0px],
+                    children: [layerStrong, layerP, layerSpan],
+
+                    layerStrong = frame {
+                      width: 534px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 195.31px,
+                        fill: palette.semantic.foreground,
+                        contents: "Mendoza poster proof",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 534px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 323.09px,
+                        fill: palette.semantic.foreground,
+                        contents: "Check the title spacing before the square crop.",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerSpan = frame {
+                      width: 100%,
+                      height: 20.34px,
+                      children: [layerText, layerText2, layerText3],
+
+                      layerText = text {
+                        left: 0px,
+                        top: 2px,
+                        width: 23.87px,
+                        fill: palette.semantic.foreground,
+                        contents: "A2",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText2 = text {
+                        left: 17.78px,
+                        top: 2px,
+                        width: 14.41px,
+                        fill: palette.semantic.foreground,
+                        contents: "·",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText3 = text {
+                        left: 27.88px,
+                        top: 2px,
+                        width: 88.96px,
+                        fill: palette.semantic.foreground,
+                        contents: "Unchecked",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerMoreActionsForMendozaPosterProof = frame {
+                  title: "More actions for Mendoza poster proof",
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 12px,
+                  padding: [7px, 0px, 0px, 7px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art94b09041685a16
+                  }
+                }
+              }
+            }
+
+            layerLi3 = frame {
+              width: 100%,
+              height: 112.03px,
+              overflow: .clip,
+              children: [layerButton, layerButton2, layerDiv],
+
+              layerButton = frame {
+                left: -606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: palette.semantic.brand
+              }
+
+              layerButton2 = frame {
+                left: 606px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                fill: specimenPaint.colors.pair-4fbdd9d526e7b4
+              }
+
+              layerDiv = frame {
+                left: 0px,
+                top: 0px,
+                width: 606px,
+                height: 112.03px,
+                layout: {stack: {align-items: .center, item-gap: 10px}},
+                fill: palette.semantic.card,
+                padding: [15px, 10px, 15px, 20px],
+                children: [layerDiv, layerMoreActionsForLaPlataBookletProof],
+
+                layerDiv = frame {
+                  width: .auto,
+                  height: .auto,
+                  layout: {stack: {direction: .column}},
+                  children: layerDiv,
+
+                  layerDiv = frame {
+                    width: 100%,
+                    height: 82.03px,
+                    layout: {stack: {direction: .column, item-gap: 5px}},
+                    padding: [4px, 0px, 0px],
+                    children: [layerStrong, layerP, layerSpan],
+
+                    layerStrong = frame {
+                      width: 534px,
+                      height: 23.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 195.25px,
+                        fill: palette.semantic.foreground,
+                        contents: "La Plata booklet proof",
+                        font-size: layoutRoles.typeSize.default-860-sm,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Bold"
+                      }
+                    }
+
+                    layerP = frame {
+                      width: 534px,
+                      height: 20.34px,
+                      layout: {stack: {direction: .column}},
+                      padding: [2px, 0px, 0px],
+                      children: layerText,
+
+                      layerText = text {
+                        width: 330.44px,
+                        fill: palette.semantic.foreground,
+                        contents: "Check the page order on the four-sheet dummy.",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+
+                    layerSpan = frame {
+                      width: 100%,
+                      height: 20.34px,
+                      children: [layerText, layerText2, layerText3],
+
+                      layerText = text {
+                        left: 0px,
+                        top: 2px,
+                        width: 24.58px,
+                        fill: palette.semantic.foreground,
+                        contents: "A4",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText2 = text {
+                        left: 18.36px,
+                        top: 2px,
+                        width: 14.41px,
+                        fill: palette.semantic.foreground,
+                        contents: "·",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+
+                      layerText3 = text {
+                        left: 28.45px,
+                        top: 2px,
+                        width: 88.96px,
+                        fill: palette.semantic.foreground,
+                        contents: "Unchecked",
+                        font-size: layoutRoles.typeSize.default-860-xs,
+                        font-family: layoutRoles.typeFamily.interface,
+                        font-style: "Regular"
+                      }
+                    }
+                  }
+                }
+
+                layerMoreActionsForLaPlataBookletProof = frame {
+                  title: "More actions for La Plata booklet proof",
+                  width: 32px,
+                  height: 32px,
+                  layout: {stack: {direction: .column}},
+                  corner-radius: 12px,
+                  padding: [7px, 0px, 0px, 7px],
+                  children: layerSvg,
+
+                  layerSvg = asset {
+                    width: 18px,
+                    height: 18px,
+                    fill: palette.semantic.muted-foreground,
+                    contents: art94b09041685a16
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      layerStatus = frame {
+        title: "status",
+        width: 608px,
+        height: 25.69px,
+        layout: {stack: {direction: .column}},
+        padding: [2px, 0px, 0px],
+        children: layerText,
+
+        layerText = text {
+          width: 184.69px,
+          fill: palette.semantic.foreground,
+          contents: "No proofs archived.",
+          font-size: layoutRoles.typeSize.default-860-base,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Regular"
+        }
+      }
+
+      layerButton = frame {
+        width: 608px,
+        height: 45px,
+        layout: {stack: {direction: .column}},
+        fill: palette.semantic.background,
+        border: palette.semantic.border,
+        corner-radius: metrics.radii.control,
+        padding: [12.61px, 0px, 0px, 251.06px],
+        children: layerText,
+
+        layerText = text {
+          width: 132.23px,
+          fill: palette.semantic.foreground,
+          contents: "Restore proofs",
+          font-size: layoutRoles.typeSize.default-860-sm,
+          font-family: layoutRoles.typeFamily.interface,
+          font-style: "Medium"
+        }
+      }
+    }
+  }
+}
