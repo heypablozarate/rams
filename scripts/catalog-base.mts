@@ -21,7 +21,7 @@ export function rebaseCatalogDocuments(dist: string) {
     return url;
   };
 
-  for (const file of ["catalog.json", "components.json", "legal/index.json"]) {
+  for (const file of ["catalog.json", "components.json", "design-system.json", "motion.json", "legal/index.json"]) {
     const filename = join(dist, file);
     const data = JSON.parse(readFileSync(filename, "utf8"), (_key, value) =>
       typeof value === "string" ? rebase(value) : value,
