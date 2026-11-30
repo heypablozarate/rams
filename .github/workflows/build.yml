@@ -18,6 +18,9 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
+      - name: Verify catalog at a mounted path
+        if: github.event_name == 'pull_request'
+        run: RAMS_CATALOG_BASE=/rams/ npm run build
       - name: Stamp and verify candidate
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |

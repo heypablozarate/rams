@@ -1,3 +1,4 @@
+import { catalogAsset } from "@/catalog/catalog-asset";
 import { RamsName, RamsText } from "../brand/RamsName";
 import guidelines from "./motion-guidelines.json";
 
@@ -18,7 +19,7 @@ export function MotionGuidelines() {
     <section className="space-y-4" aria-labelledby="motion-spec-title">
       <h2 id="motion-spec-title" className="text-xl font-semibold">Specify the microinteraction</h2>
       <p className="text-muted-foreground">Before implementation, describe the trigger, the functional change, and its visual response. Each specification must address these fields. When something does not apply, write <code>none</code> and explain why.</p>
-      <p><a className="underline" href="/motion-spec-badge.json">View a complete specification: Badge state change</a></p>
+      <p><a className="underline" href={catalogAsset("/motion-spec-badge.json")}>View a complete specification: Badge state change</a></p>
       <dl className="motion-spec-fields">{guidelines.specification.requiredFields.map(field => <div key={field.name}><dt><code>{field.name}</code></dt><dd><RamsText>{field.description}</RamsText></dd></div>)}</dl>
     </section>
     <section className="space-y-4" aria-labelledby="motion-role-use-title">

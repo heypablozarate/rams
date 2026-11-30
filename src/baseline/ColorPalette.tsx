@@ -1,3 +1,4 @@
+import { catalogAsset } from "@/catalog/catalog-asset";
 import { useId, useMemo } from 'react';
 import { foundationRoles } from './foundation-roles';
 
@@ -17,8 +18,8 @@ export function ColorPalette({ colors, brandColor }: { colors: Record<string, st
       Choose a role by its function and use it with its text or surface pairing. Roles that share a color can be customized independently.
     </p>
     <div className="mt-3 flex flex-wrap gap-4 text-sm">
-      <a className="underline" href="/foundations-guide.md">Customize colors</a>
-      <a className="underline" href="/design-system.json">Role reference · JSON</a>
+      <a className="underline" href={catalogAsset("/foundations-guide.md")}>Customize colors</a>
+      <a className="underline" href={catalogAsset("/design-system.json")}>Role reference · JSON</a>
     </div>
     <p className="mt-3 text-sm font-medium">{foundationRoles.length} semantic roles</p>
     <div data-color-grid className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2">

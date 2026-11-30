@@ -1,3 +1,4 @@
+import { catalogAsset } from "@/catalog/catalog-asset";
 import {
   Component,
   lazy,
@@ -110,7 +111,7 @@ export const componentSources: Record<string, () => Promise<string>> = Object.fr
   [...new Set(catalogData.flatMap(f => f.variants.flatMap(v => v.codeFiles)))].map(file => [
     file.replace("src/", "../"),
     async () => {
-      const response = await fetch("/code/" + file + ".txt");
+      const response = await fetch(catalogAsset("/code/" + file + ".txt"));
       if (!response.ok) throw new Error("Selected source file is unavailable.");
       return response.text();
     },
