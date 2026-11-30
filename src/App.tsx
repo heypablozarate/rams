@@ -26,6 +26,12 @@ import * as Command from "./primitives/command";
 
 const loadingPreview = <p role="status">Loading preview…</p>;
 
+const installationPage = {href: "/installation", label: "Installation"};
+const getStartedPages = [
+  installationPage,
+  {href: "/", label: "Browse components"},
+];
+
 const readPath = () => {
   const componentRoute = canonicalComponentRoute(location.hash);
   if (componentRoute) {
@@ -38,7 +44,8 @@ const readPath = () => {
       history.replaceState(null, "", `#${foundationRoute}`);
     return foundationRoute;
   }
-  const path = (location.hash.slice(1) || "/").split("?")[0];
+  const path = location.hash.slice(1).split("?")[0];
+  if (!path) return getStartedPages[0].href;
   const legacy = path.match(/^\/components\/arc-(.+)$/);
   if (legacy)
     for (const family of componentCatalog) {
@@ -55,7 +62,7 @@ const readPath = () => {
 };
 const groups = [...new Set(componentCatalog.map((c) => c.group))];
 const documentationPages = [
-  {href: "/installation", label: "Installation", type: "Get started"},
+  {...installationPage, type: "Get started"},
   ...foundationNavigation.map(({href, label}) => ({href, label, type: "Foundation"})),
   {href: "/legal", label: "Licenses and provenance", type: "Project"},
 ];
@@ -64,7 +71,7 @@ function Nav({ path, close }: { path: string; close: () => void }) {
     <nav aria-label="Documentation" className="space-y-6 text-sm">
       <DensityControl />
       {[
-        {label: "Get started", links: [["/installation", "Installation"], ["/", "Browse components"]]},
+        {label: "Get started", links: getStartedPages.map(({href, label}) => [href, label])},
         {label: "Foundations", links: foundationNavigation.map(({href, label}) => [href, label])},
       ].map(section => <div className="space-y-1" key={section.label}>
         <p className="px-3 pb-2 font-medium">{section.label}</p>
@@ -268,7 +275,7 @@ export default function App() {
         <GlassHeaderLayer active={shellScrolled || menu} hairline={false} />
         <div className="relative docs-header-row mx-auto flex min-h-16 max-w-screen-2xl items-center gap-3 px-[var(--rams-detail-docs-header-padding-inline)] lg:px-6">
           <a
-            href="#/"
+            href={`#${getStartedPages[0].href}`}
             className="docs-brand-link text-lg font-semibold tracking-tight"
           >
             <RamsIdentity />
