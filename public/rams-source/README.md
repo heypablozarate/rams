@@ -71,9 +71,9 @@ The server uses stdio and runs directly from source, before any `npm install`.
 
 Ask the agent to read `get_guidelines` with the `composition` topic, then find
 candidates with `search_components` and resolve each chosen ID with `get_component`.
-For example, search for `rango de fechas` and compare the conditions for each date
-control. The tools read the package. Inspect installed files and verify behavior in
-the target application, using the [source installer](#install) to add missing items.
+Start from the interaction the application needs. Inspect installed files and
+verify behavior in the target app, using the [source installer](#install) to
+add missing items. Use the application's own content and data when adapting examples.
 
 For other clients that support MCP 2025-11-25 over stdio, use `node` as the
 command and the absolute path to `tools/mcp.mjs` as its argument.
@@ -83,17 +83,18 @@ command and the absolute path to `tools/mcp.mjs` as its argument.
 Start at [llms.txt](llms.txt). Query the generated index instead of loading every guide:
 
 ```sh
-node tools/discover.mjs --query "rango de fechas"
-node tools/discover.mjs --item motion-date-range-picker
+node tools/discover.mjs --query "<component or behavior>"
+node tools/discover.mjs --item "<exact-id>"
 ```
 
 Each exact item links its guide, source exports/local declarations and dependency versions.
 The source remains authoritative for inherited or inferred props. All 207 items have an attached
 guide; shared guides describe common rules rather than claiming identical variant behavior.
 The manifest hashes the index, and discovery checks the selected source before returning it.
-Queries match names, exports, guide headings and task keywords. Curated phrases in
-English and Spanish return `decisions` with exact alternatives and their conditions.
-Review those conditions before choosing. An unknown request can return zero matches.
+Queries rank candidates by names, IDs, exports, guide headings and keywords.
+When `decisions` is present, compare the conditions for the listed alternatives.
+If a result is too broad or returns no match, restate the interaction or browse
+the full index with `--list`.
 
 The installed `src/rams/installation.json` records selected IDs, guide paths, version and expected
 source hashes. Shared rules and the selected guides travel with the runtime, so a subsequent agent

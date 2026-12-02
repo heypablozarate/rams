@@ -1,6 +1,8 @@
 # Working with RAMS
 
 Apply these rules when a task asks to use RAMS or changes a RAMS consumer.
+RAMS supplies foundations, components and interaction contracts. Use the
+application's purpose, language, data and content to compose the experience.
 
 ## Read the target application first
 
@@ -18,11 +20,13 @@ Apply these rules when a task asks to use RAMS or changes a RAMS consumer.
 1. Identify the task, the data it changes and the signal that confirms the result.
    Resolve the role before choosing a control. A list of commands, a field that
    stores a value and navigation to another route call for different controls.
-2. Use `search_components` or `node tools/discover.mjs --query "<task>"` from the
-   source checkout. Treat results as candidates. Compare the decision options when
-   available. Read `get_component` or `--item <exact-id>`, its attached guide and
-   its actual source. Confirm the exact item ID, import, props, callbacks and states.
-   An example can require items beyond the one whose guide links to it.
+2. Search by component name, ID or behavior with `search_components` or
+   `node tools/discover.mjs --query "<behavior>"` from the source checkout.
+   Compare candidate usage conditions. If the results are inconclusive, restate
+   the interaction or browse the index with `--list`. Resolve the selected item
+   with `get_component` or `--item <exact-id>`. Read the guide and actual source
+   to confirm the import, props, callbacks and states. Adapt example copy, data
+   and media to the application, and check which items the example uses.
 3. Reuse installed RAMS components and compose their documented parts. If an item
    is missing, inspect `node tools/install.mjs --target <app> --items <ids> --dry-run`
    and its dependencies before installing from the matching source. Preserve local
@@ -54,6 +58,9 @@ Apply these rules when a task asks to use RAMS or changes a RAMS consumer.
 - Exercise the task in the app. Include keyboard and focus return where applicable,
   genuine state changes, pending/failure/retry when supported, narrow/wide layout,
   text enlargement, supported themes and reduced motion for animated behavior.
-  Inspect visual primary hierarchy across the applicable states and widths.
+  At enlarged text sizes, check short viewports as well as narrow ones.
+  Scroll through sticky and fixed regions to confirm that focused controls stay
+  visible. Inspect which styles apply to the components and count primary actions
+  across the applicable states and widths.
 - Report the RAMS IDs and variants used, any local fallback, the checks that ran and
   any relevant checks still pending. A partial check supports only the scope observed.
