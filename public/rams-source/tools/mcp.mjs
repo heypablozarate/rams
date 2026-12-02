@@ -44,7 +44,7 @@ function readGuide(path) {
 const tools = [
   {
     name: "search_components",
-    description: "Find RAMS source candidates by keyword or component ID, with curated English and Spanish task phrases. Compare any returned decision options and their usage conditions before calling get_component.",
+    description: "Find RAMS component candidates by name, ID or behavior keywords. Compare any decision options and their usage conditions. If the results are inconclusive, restate the interaction or inspect the catalog before resolving an exact ID with get_component.",
     key: "query",
     schema: { type: "string", minLength: 1, maxLength: 200 },
     run: (query) => discover("--query", query),
@@ -131,7 +131,7 @@ function receive(message) {
       protocolVersion: protocols.includes(params.protocolVersion) ? params.protocolVersion : protocols[0],
       capabilities: { tools: {} },
       serverInfo: { name: "rams", version: manifest.version },
-      instructions: "For RAMS interface work, read get_guidelines with topic composition. Inspect the target app's rules, src/rams/installation.json, actual files and style entry. Compare task candidates with search_components, then resolve each chosen ID via get_component. Use installed RAMS exports and documented behavior. Verify the actual app and report the items used and checks run.",
+      instructions: "For RAMS interface work, read get_guidelines with topic composition. Inspect the target app's rules, src/rams/installation.json, actual files and style entry. Use the app's purpose, language, data and content. Compare interaction candidates with search_components, then resolve each chosen ID via get_component. Use installed RAMS exports and documented behavior. Verify the actual app and report the items used and checks run.",
     });
   }
   if (method !== "tools/list" && method !== "tools/call") return error(id, -32601, "Method not found");

@@ -1,13 +1,13 @@
 # RAMS source package
 
-Start here for source installation. This entry describes the forkable package;
-authored website examples are not additional installation rules.
+Start here to use the forkable RAMS package. Derive the interface's purpose,
+language, data and content from the application.
 
 1. Read the consuming application's instructions, existing RAMS files and style entry.
    Read [AGENTS.md](AGENTS.md) and [foundations](docs/foundations.md).
-2. Query `node tools/discover.mjs --query "rango de fechas"` or read [agent-index.json](agent-index.json).
+2. Query `node tools/discover.mjs --query "<component or behavior>"` or read [agent-index.json](agent-index.json).
    Compare any returned `decisions` before picking an item.
-3. Select an exact ID with `node tools/discover.mjs --item motion-date-range-picker`.
+3. Select an exact ID with `node tools/discover.mjs --item "<exact-id>"`.
    Read its attached guide and actual exports/declarations. Inherited props remain in the source.
 4. Inspect `node tools/install.mjs --target <app> --items <IDs> --dry-run`, then install.
 5. Trace the changed view to its RAMS imports and style entry. Compile and exercise
@@ -16,10 +16,11 @@ authored website examples are not additional installation rules.
 [rams.json](rams.json) owns item IDs, files, hashes and dependency versions.
 The generated index derives from that inventory and the actual source, not a second catalog.
 Queries return at most ten concise matches; use `--list` deliberately for the full list.
-Search uses ranked keywords and curated English/Spanish task phrases. `matchedTerms`
-and `completeMatch` describe keyword coverage. `decisions` lists alternatives and
-when each fits. `matchedOptions` lists alternatives explicitly named by a curated
-phrase, when present. Read the selected guide and source before choosing an item.
+Search ranks candidates by component names, IDs and keywords. `matchedTerms`
+and `completeMatch` describe keyword coverage. When present, `decisions` lists
+alternatives and when each fits, and `matchedOptions` identifies options matched
+by the query. Restate the interaction or browse the index if the candidates are
+inconclusive. Read the selected guide and source before choosing an item.
 
 Default typography is Geist. [Optional colors](palette.css) can be imported separately.
 [Project profiles](docs/profiles.md) require explicit local configuration outside this package.
