@@ -3,8 +3,9 @@ import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { planAgentEntry } from "../tools/agent-entry.mjs";
 
-const usage = "Usage: node public/rams-source/skills/install.mjs --target <project-directory>";
+const usage = "From the source package: node skills/install.mjs --target <project-directory> [--activate-only]";
 const source = fileURLToPath(new URL("../", import.meta.url));
 const skillPath = /^skills\/(rams-[a-z0-9-]+)\/SKILL\.md$/;
 
@@ -22,9 +23,15 @@ function existingSkill(path, bytes) {
   return true;
 }
 
-function install(target) {
+function install(target, activateOnly) {
   const project = realpathSync(resolve(target));
   if (!lstatSync(project).isDirectory()) throw new Error(`Target must be a project directory: ${project}`);
+  const agentEntry = planAgentEntry(project);
+  if (activateOnly) {
+    agentEntry.apply();
+    console.log(`RAMS automatic instructions: ${agentEntry.action} ${agentEntry.path}`);
+    return;
+  }
   const agents = join(project, ".agents");
   const destination = join(agents, "skills");
   checkDirectory(agents);
@@ -60,14 +67,16 @@ function install(target) {
       if (error.code !== "EEXIST" || !existingSkill(output, bytes)) throw error;
     }
   }
+  agentEntry.apply();
   console.log(`RAMS skills: ${installed} installed, ${plan.length - installed} already present in ${destination}`);
+  console.log(`RAMS automatic instructions: ${agentEntry.action} ${agentEntry.path}`);
 }
 
 try {
-  const { values } = parseArgs({ options: { target: { type: "string" }, help: { type: "boolean" } } });
+  const { values } = parseArgs({ options: { target: { type: "string" }, "activate-only": { type: "boolean" }, help: { type: "boolean" } } });
   if (values.help) console.log(usage);
   else if (!values.target) throw new Error(usage);
-  else install(values.target);
+  else install(values.target, values["activate-only"]);
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

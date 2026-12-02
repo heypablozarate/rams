@@ -26,13 +26,13 @@ Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The 
 
 ## Use RAMS skills
 
-Install all seven RAMS skills into your project with Node.js 22 or newer. From this checkout, run:
+Install the RAMS skills into your project with Node.js 22 or newer. From this checkout, run:
 
 ```sh
 node public/rams-source/skills/install.mjs --target "/path/to/app"
 ```
 
-Then open the project in Codex and try `$rams-interface-review`. See the [skills guide](public/rams-source/skills/README.md) for the full list and how to handle local edits.
+Open a new chat in the application project and ask to use RAMS. The installer sets up the project instructions for automatic selection and verification. For an existing app, use `--activate-only` to add the instructions without reinstalling. See the [skills guide](public/rams-source/skills/README.md).
 
 ## Use a component
 

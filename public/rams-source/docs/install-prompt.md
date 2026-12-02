@@ -1,15 +1,24 @@
 # Install RAMS in an application
 
-Paste this into a coding agent in your React project. Mention the components you want or what you are building.
+Paste this prompt into an agent with filesystem and shell tools, replacing the two paths and the goal:
 
 ```text
-Install RAMS components in the React application I'm working on. Use the component names or interface goal from this conversation. If the app or goal is unclear, ask me only for the missing detail.
-
-Find the app root by checking its package.json. Use an existing checkout of https://github.com/heypablozarate/rams, or clone that repository outside the app. Do not download a ZIP. If GitHub access fails, stop and report the error.
-
-In the checkout, read public/rams-source/llms.txt, AGENTS.md and docs/foundations.md under public/rams-source. From the repository root, use node public/rams-source/tools/discover.mjs with --query to find candidates and a separate --item call to confirm each exact ID, its guide and its exported API.
-
-Run node public/rams-source/tools/install.mjs with --target set to the app's absolute path, --items set to the confirmed comma-separated IDs and --dry-run. Inspect the file and dependency plan. If there are conflicting files, stop and report them without overwriting. Otherwise rerun without --dry-run, add the reported dependencies with the app's package manager and import src/rams/styles.css once using the appropriate app-relative import.
-
-Keep the public Geist profile, preserve existing app behavior, and do not publish or deploy anything. Build the app, verify the installed components and report what changed, what passed and what you couldn't check.
+Use the RAMS source checkout at <RAMS_SOURCE> in my React application at <APP_PATH>.
+Read its llms.txt, AGENTS.md and docs/foundations.md first. My goal is <INTERFACE_GOAL>.
+Inspect my application's instructions, current RAMS imports, style entry and any
+src/rams/installation.json. Use the installed rams-implement skill if available.
+Use node tools/discover.mjs --query "<task>" and compare any returned decisions.
+Resolve each selected --item <exact-id> and read its guide and actual source.
+Stay in the default Geist profile unless I explicitly provide a project profile; then
+use --project <APP_PATH> --profile <PROFILE_PATH> and read its local rules/styles.
+Never infer a private profile or copy its resources into the public source package.
+Reuse existing items. For missing items, dry-run the local installer, inspect its
+file and dependency plan, then install. Preserve existing files and resolve conflicts
+with local edits. Install required dependencies through my project's package manager
+and keep one shared style entry.
+Build the interface with semantic roles, fluid typography and accessible native controls.
+Use one primary action per active view. Let text wrap; preserve browser text preferences.
+Trace the changed view to actual RAMS imports and its style entry. Compile the app,
+exercise the real workflow and check keyboard, focus, relevant states and reflow.
+Report exact RAMS IDs, any local fallback, checks run and open gaps. Do not publish.
 ```

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "date-selection",
+    "options": {
+      "motion-date-range-picker": {
+        "queries": ["date range", "rango de fechas"],
+        "when": "Choose an interval with a start and an end. Confirm how draft, Apply and Cancel affect the applied range."
+      },
+      "motion-date-picker": {
+        "queries": ["date picker", "single date", "selector de fecha", "elegir una fecha"],
+        "when": "Choose one date from a compact field."
+      },
+      "calendar": {
+        "queries": ["visible calendar", "calendario visible"],
+        "when": "Keep a month grid visible as part of the task."
+      }
+    }
+  },
+  {
+    "id": "value-selection",
+    "queries": ["choose a value", "select an option", "elegir un valor", "seleccionar un valor", "seleccionar una opción", "método de envío", "lista desplegable"],
+    "options": {
+      "native-select": { "when": "Choose one value using the platform control when plain options are enough." },
+      "select": { "when": "Choose one value from a RAMS list of bounded options." },
+      "combobox": {
+        "queries": ["searchable selection", "searchable select", "selector con búsqueda"],
+        "when": "Type to find a value. Check the composition and controlled value API for single or multiple selection."
+      },
+      "motion-multi-select": {
+        "queries": ["select multiple", "multiple selections", "selección múltiple", "elegir varias opciones"],
+        "when": "Choose several values when the task needs the animated multi-select's explicit behavior. Read its own value and dismissal contract."
+      }
+    }
+  },
+  {
+    "id": "row-actions",
+    "queries": ["lista desplegable"],
+    "options": {
+      "dropdown-menu": {
+        "queries": ["row actions", "actions menu", "acciones de una fila", "acciones por fila", "menú de acciones"],
+        "when": "Expose commands from a visible, named trigger beside the object. Wire the selected command to the application."
+      },
+      "context-menu": {
+        "queries": ["context menu", "menú contextual", "clic derecho"],
+        "when": "Provide an additional contextual shortcut on the object. Ensure important actions are also reachable through a visible keyboard-accessible route."
+      },
+      "command": { "when": "Filter and invoke named commands through a search surface. Use a value-selection control when the result is a form value." }
+    }
+  },
+  {
+    "id": "form-boolean",
+    "queries": ["checkbox or switch", "interruptor o casilla"],
+    "options": {
+      "switch": {
+        "queries": ["on off setting", "toggle setting", "activar una opción"],
+        "when": "Change a named on/off setting whose state change takes effect immediately. Verify what happens if the application rejects it."
+      },
+      "checkbox": {
+        "queries": ["boolean field", "campo booleano"],
+        "when": "Record a boolean in a form or a set of independent selections. Submit it when the form commits."
+      },
+      "toggle": { "when": "Represent the pressed state of an action or tool, such as a formatting control." }
+    }
+  },
+  {
+    "id": "task-surface",
+    "options": {
+      "alert-dialog": {
+        "queries": ["confirm deletion", "confirm destructive action", "confirmar eliminación", "confirmar borrado", "confirmar acción destructiva"],
+        "when": "Require an explicit decision before a consequential operation. Identify the action and verify Cancel, commit and focus return."
+      },
+      "dialog": {
+        "queries": ["focused task", "editar en modal"],
+        "when": "Allow a focused task such as editing a record, with a clear close path."
+      },
+      "sheet": {
+        "queries": ["show details", "ver detalles"],
+        "when": "Show supporting details beside the current view, following the Sheet API and focus policy."
+      }
+    }
+  },
+  {
+    "id": "commit-action",
+    "queries": ["save changes", "primary action", "guardar cambios", "acción primaria"],
+    "options": {
+      "button": {
+        "queries": ["submit form", "enviar formulario"],
+        "when": "Use the standard action control. Set type=submit for a form submit and keep form validation and errors connected."
+      },
+      "motion-action-button": {
+        "queries": ["async action", "acción asincrónica"],
+        "when": "Use the promise-driven pending and success pattern when it fits the task. Connect the real operation and show recoverable failure."
+      }
+    }
+  }
+]

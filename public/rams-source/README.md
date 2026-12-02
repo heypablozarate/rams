@@ -62,10 +62,28 @@ Use the manifest's `documentation` field for the guide attached to a particular 
 
 ## Work with an agent
 
+### Local MCP
+
+Open the root of this source checkout as a trusted Codex project. Codex reads
+the included `.codex/config.toml` and launches the RAMS server using Node 22+
+from your PATH. You can also open the root of the RAMS GitHub checkout.
+The server uses stdio and runs directly from source, before any `npm install`.
+
+Ask the agent to read `get_guidelines` with the `composition` topic, then find
+candidates with `search_components` and resolve each chosen ID with `get_component`.
+For example, search for `rango de fechas` and compare the conditions for each date
+control. The tools read the package. Inspect installed files and verify behavior in
+the target application, using the [source installer](#install) to add missing items.
+
+For other clients that support MCP 2025-11-25 over stdio, use `node` as the
+command and the absolute path to `tools/mcp.mjs` as its argument.
+
+### Command-line discovery
+
 Start at [llms.txt](llms.txt). Query the generated index instead of loading every guide:
 
 ```sh
-node tools/discover.mjs --query "date range"
+node tools/discover.mjs --query "rango de fechas"
 node tools/discover.mjs --item motion-date-range-picker
 ```
 
@@ -73,7 +91,9 @@ Each exact item links its guide, source exports/local declarations and dependenc
 The source remains authoritative for inherited or inferred props. All 207 items have an attached
 guide; shared guides describe common rules rather than claiming identical variant behavior.
 The manifest hashes the index, and discovery checks the selected source before returning it.
-Queries match names, exports, guide headings and curated task keywords; they are not semantic search.
+Queries match names, exports, guide headings and task keywords. Curated phrases in
+English and Spanish return `decisions` with exact alternatives and their conditions.
+Review those conditions before choosing. An unknown request can return zero matches.
 
 The installed `src/rams/installation.json` records selected IDs, guide paths, version and expected
 source hashes. Shared rules and the selected guides travel with the runtime, so a subsequent agent
@@ -94,7 +114,10 @@ rules and styles without copying them into this package.
 
 Paste the [installation prompt](docs/install-prompt.md) into an agent with filesystem and shell tools. It directs the agent to read [`AGENTS.md`](AGENTS.md), inspect the manifest, resolve conflicts, install dependencies and verify the resulting interface. A chat-only model cannot install an application. Source installation needs no server or MCP.
 
-[RAMS skills](skills/README.md) cover interface review, prototypes, edge cases and motion. Add them to your application separately from components.
+After installation, open a new chat in your application and ask to use RAMS.
+The installer adds the workflow to the project's active agent instructions.
+For an older installation or an application that only needs agent guidance,
+see [RAMS skills and activation](skills/README.md).
 
 ## Foundations
 

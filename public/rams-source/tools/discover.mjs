@@ -22,19 +22,73 @@ const sharedRules=["AGENTS.md","docs/foundations.md"];
 const profile=options.profile ? projectProfile(root,options.project,options.profile) : {kind:"default",inferred:false,fontProfile:"Geist",rules:sharedRules,stylesheets:["styles.css"],optionalPalette:"palette.css"};
 const verify=file=>{if(hash(readFileSync(join(root,file)))!==manifest.files[file]?.sha256)throw Error("Selected source or guide hash differs: "+file);};
 for(const file of [...sharedRules,"docs/profiles.md"])verify(file);
+const choicesPath = "component-choices.json";
+verify(choicesPath);
+const choices = JSON.parse(readFileSync(join(root, choicesPath), "utf8"));
+const entriesById = new Map(index.items.map(item => [item.id, item]));
+for (const { options } of choices) {
+  for (const id of Object.keys(options)) {
+    if (!entriesById.has(id)) throw Error("Component choice refers to an unknown item: " + id);
+  }
+}
+
+const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const stopWords = new Set("a an the for to with and or de del la las el los un una para con y o".split(" "));
+function matchesChoices(query) {
+  const phrase = ` ${normalize(query)} `;
+  const matches = (queries = []) => queries.some(alias => phrase.includes(` ${normalize(alias)} `));
+  return choices.map(choice => ({
+    ...choice,
+    matchedOptions: Object.entries(choice.options).filter(([, option]) => matches(option.queries)).map(([id]) => id),
+  })).filter(({ queries, matchedOptions }) => matches(queries) || matchedOptions.length);
+}
+
+function decision({ id, options, matchedOptions }) {
+  return {
+    id,
+    ...(matchedOptions ? { matchedOptions } : {}),
+    options: Object.entries(options).map(([itemId, { when }]) => ({
+      id: itemId,
+      guide: entriesById.get(itemId).guide,
+      when,
+    })),
+  };
+}
+
 let result={format:"rams-discovery-result",schemaVersion:1,version:manifest.version,sharedRules,profile};
 if(options.item) {
-  const entry=index.items.find(x=>x.id===options.item);
+  const entry=entriesById.get(options.item);
   if(!entry) throw Error("Unknown item ID: "+options.item);
   for(const file of new Set([...entry.files,entry.guide]))verify(file);
   result={...result,item:entry,packages:manifest.items[entry.id].packages,requirements:manifest.requirements};
+  const decisions = choices.filter(({ options }) => Object.hasOwn(options, entry.id)).map(decision);
+  if (decisions.length) result.decisions = decisions;
 } else if(options.query || options.list) {
-  const words=[...new Set((options.query||'').toLowerCase().split(/[\s,.;:?!]+/).filter(word=>word && !['a','an','the','for','to','with','and','or'].includes(word)))];
+  const words = [...new Set(normalize(options.query ?? "").split(" ").filter(word => word && !stopWords.has(word)))];
+  const decisions = matchesChoices(options.query ?? "");
+  const choiceIds = new Set(decisions.flatMap(({ options }) => Object.keys(options)));
+  const matchedChoices = new Set(decisions.flatMap(({ matchedOptions }) => matchedOptions));
+  const priority = id => Number(matchedChoices.has(id)) + Number(choiceIds.has(id));
+  const listAll = options.list && !options.query;
   const matches=index.items.map(entry=>{
-    const direct=`${entry.id} ${entry.title} ${(entry.tags||[]).join(' ')} ${[...entry.exports.values,...entry.exports.types,...entry.exports.reexports.map(e=>e.name),entry.exports.default??''].join(' ')}`.toLowerCase();
-    const heading=entry.guideTitle.toLowerCase(),matchedTerms=words.filter(word=>direct.includes(word)||heading.includes(word));
-    return {...entry,matchedTerms,score:words.reduce((n,word)=>n+(direct.includes(word)?5:heading.includes(word)?1:0),0)};
-  }).filter(entry=>!words.length || entry.matchedTerms.length).sort((a,b)=>b.matchedTerms.length-a.matchedTerms.length || b.score-a.score || a.id.localeCompare(b.id));
+    const names = normalize([entry.id, entry.title, ...entry.exports.values, ...entry.exports.types,
+      ...entry.exports.reexports.map(item => item.name), entry.exports.default ?? ""]
+      .join(" ").replace(/([a-z0-9])([A-Z])/g, "$1 $2")).split(" ");
+    const tags = normalize((entry.tags ?? []).join(" ")).split(" ");
+    const headings = normalize(entry.guideTitle).split(" ");
+    const scoreWord = word => {
+      if (names.includes(word)) return 5;
+      if (tags.includes(word)) return 3;
+      if (word.length >= 3 && names.some(name => name.startsWith(word))) return 2;
+      return headings.includes(word) ? 1 : 0;
+    };
+    const rankedTerms = words.map(word => [word, scoreWord(word)]);
+    const matchedTerms = rankedTerms.filter(([, score]) => score > 0).map(([word]) => word);
+    return {...entry,matchedTerms,score:rankedTerms.reduce((total, [, score]) => total + score, 0)};
+  }).filter(entry => listAll || entry.matchedTerms.length || choiceIds.has(entry.id))
+    .sort((a,b)=>priority(b.id)-priority(a.id) || b.matchedTerms.length-a.matchedTerms.length || b.score-a.score || a.id.localeCompare(b.id));
   result={...result,queryMode:'ranked-keywords',total:matches.length,items:(options.list?matches:matches.slice(0,10)).map(({id,title,kind,guide,matchedTerms})=>({id,title,kind,guide,matchedTerms,completeMatch:matchedTerms.length===words.length})),truncated:!options.list && matches.length>10};
+  if (decisions.length) result.decisions = decisions.map(decision);
 } else result={...result,count:index.items.length,usage:["node tools/discover.mjs --query 'date range'","node tools/discover.mjs --item motion-date-range-picker","node tools/install.mjs --target <app> --items <IDs> --dry-run"],entry:"llms.txt",index:"agent-index.json"};
 console.log(JSON.stringify(result,null,2));

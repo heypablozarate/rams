@@ -4,6 +4,10 @@ Use DropdownMenu for actions beside a control, ContextMenu as an additional rout
 
 Use Select for a bounded choice and Combobox when typing helps find a choice. Label their input or trigger. Select supports `name` for native form submission, controlled/uncontrolled value, disabled items, and popper or item-aligned positioning. RAMS supplies its trigger, viewport and scroll controls. `asChild` accepts one root element and preserves it.
 
+On an orders table, “Archive order” invokes a command from DropdownMenu. A shipping method
+stores a value in Select or NativeSelect. Finding a customer by typing uses Combobox.
+Choose from the state change first, then use the exact item's exports and callbacks.
+
 Combobox uses Base UI filtering, selection and positioning. Its Input composes the RAMS InputGroup and registers the whole group as the popup anchor. `className` styles the input; `containerClassName` styles its frame. Use `showClear` for an explicit clear action. For multiple values, compose Chips, Chip and ChipsInput, pass `multiple` to the root and anchor Content to the chips container with `useComboboxAnchor`. Supply meaningful `removeLabel` for a chip whose children are not plain text. Empty remains mounted as a live region, including when no empty message is shown.
 
 Command filters and activates commands; it does not perform those actions itself. CommandDialog includes a named Dialog, visible title, search row and shared close control. Pass `trigger` to register its focus-return target. For a controlled opener outside the dialog, provide `contentProps.onCloseAutoFocus` when the opener should receive focus. CommandInput consumes the RAMS Input; cmdk owns filtering and keyboard selection. Set `label` on Command (or `title` on CommandDialog) for the input’s accessible name; cmdk supplies its labelled-by association. Set `label` on CommandList for the list’s accessible name.

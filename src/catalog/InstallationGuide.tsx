@@ -2,7 +2,15 @@ import { catalogAsset } from "@/catalog/catalog-asset";
 import { CodeBlock } from "./CodeBlock";
 import { RamsName } from "../brand/RamsName";
 
-const installationPrompt = "Install RAMS components in the React application I'm working on. Use the component names or interface goal from this conversation. If the app or goal is unclear, ask me only for the missing detail.\n\nFind the app root by checking its package.json. Use an existing checkout of https://github.com/heypablozarate/rams, or clone that repository outside the app. Do not download a ZIP. If GitHub access fails, stop and report the error.\n\nIn the checkout, read public/rams-source/llms.txt, AGENTS.md and docs/foundations.md under public/rams-source. From the repository root, use node public/rams-source/tools/discover.mjs with --query to find candidates and a separate --item call to confirm each exact ID, its guide and its exported API.\n\nRun node public/rams-source/tools/install.mjs with --target set to the app's absolute path, --items set to the confirmed comma-separated IDs and --dry-run. Inspect the file and dependency plan. If there are conflicting files, stop and report them without overwriting. Otherwise rerun without --dry-run, add the reported dependencies with the app's package manager and import src/rams/styles.css once using the appropriate app-relative import.\n\nKeep the public Geist profile, preserve existing app behavior, and do not publish or deploy anything. Build the app, verify the installed components and report what changed, what passed and what you couldn't check.";
+const installationPrompt = `Use RAMS for the interface goal from this conversation. Find my React application's instructions, existing RAMS imports, style entry and any src/rams/installation.json.
+
+Use the installed rams-implement skill if available. Find the RAMS source package containing rams.json and tools/discover.mjs. In the public GitHub checkout it lives in public/rams-source. If you need the source, use the RAMS checkout at https://github.com/heypablozarate/rams.
+
+Read the source package's llms.txt, AGENTS.md and docs/foundations.md. Run node tools/discover.mjs --query from the source package root and compare any returned decisions. Use --item to resolve each chosen ID. Read its guide and actual source before using its imports, props and callbacks.
+
+Reuse installed items. For missing items, run node tools/install.mjs from the source package with --target set to the app's absolute path, --items set to the confirmed comma-separated IDs and --dry-run. Inspect the plan, preserve local edits, then install the items and dependencies. Keep one shared style entry and follow the app's explicit profile when present.
+
+Verify the changed view's real imports and behavior. Build the app and check action hierarchy, relevant states, keyboard, focus and reflow. Report the exact RAMS IDs, any local fallback, checks performed and open gaps. Preserve existing app behavior and keep the changes local.`;
 
 export default function InstallationGuide() {
   return (
@@ -99,7 +107,7 @@ export default function InstallationGuide() {
         <section>
           <h2 className="docs-section-title">Add RAMS skills</h2>
           <p className="mt-3 text-muted-foreground">
-            From the RAMS checkout, install all seven skills into <code>.agents/skills/</code> in your project.
+            From the RAMS checkout, install the skills into <code>.agents/skills/</code> in your project.
             The installer keeps identical copies and reports any local edits before copying.
           </p>
           <div className="mt-4">
@@ -109,8 +117,9 @@ export default function InstallationGuide() {
             />
           </div>
           <p className="mt-3 text-muted-foreground">
-            In Codex, try <code>$rams-interface-review</code> and name the screen to review.
-            Skills and components are installed separately.
+            Open a new chat in your application and ask to use RAMS. The installer
+            adds the workflow to the project instructions. Use <code>--activate-only</code>
+            to add those instructions to an existing installation.
           </p>
         </section>
         <section>

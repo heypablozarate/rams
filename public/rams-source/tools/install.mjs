@@ -2,6 +2,7 @@ import { readFileSync, existsSync, lstatSync, realpathSync, mkdirSync, writeFile
 import { resolve, dirname, relative, sep, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { planAgentEntry } from './agent-entry.mjs';
 
 const args=process.argv.slice(2),options={};
 for(let i=0;i<args.length;i++){
@@ -46,10 +47,12 @@ for(const file of [...files].sort()){
  plan.push({file,from,to,copy:!existsSync(to),bytes});
 }
 // All paths, hashes and conflicts are checked before creating any destination.
+const agentEntry=planAgentEntry(app);
 const installedIds=[...new Set([...(previous?.items??[]),...ids])].sort();
 const receipt={format:'rams-installed-source',schemaVersion:1,profile:'default',sourceVersion:manifest.version,sourceItemsHash,items:installedIds,rules:['AGENTS.md','docs/foundations.md'],documentation:Object.fromEntries(installedIds.map(id=>[id,manifest.items[id].documentation])),files:{...(previous?.files??{}),...Object.fromEntries(plan.map(row=>[row.file,manifest.files[row.file].sha256]))}};
 if(!options.dryRun){
  for(const row of plan)if(row.copy){mkdirSync(dirname(row.to),{recursive:true});writeFileSync(row.to,row.bytes,{flag:"wx"});}
+ agentEntry.apply();
  writeFileSync(receiptPath,JSON.stringify(receipt,null,2)+'\n',{flag:previous?'w':'wx'});
 }
-console.log(JSON.stringify({status:options.dryRun?'dry-run':'installed',items:ids,root:installed,files:plan.map(({file,copy})=>({file,action:copy?'copy':'keep'})),requiredPackages:packages,requirements:manifest.requirements,styleImport:'./rams/styles.css',installationReceipt:'src/rams/installation.json'},null,2));
+console.log(JSON.stringify({status:options.dryRun?'dry-run':'installed',items:ids,root:installed,files:plan.map(({file,copy})=>({file,action:copy?'copy':'keep'})),agentInstructions:{path:agentEntry.path,action:agentEntry.action},requiredPackages:packages,requirements:manifest.requirements,styleImport:'./rams/styles.css',installationReceipt:'src/rams/installation.json'},null,2));

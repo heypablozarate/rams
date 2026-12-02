@@ -17,7 +17,10 @@ function files(path = "") {
   const entries = readdirSync(join(dist, path), { withFileTypes: true });
   return entries.flatMap((entry) => {
     const relative = posix.join(path, entry.name);
-    assert.ok(relative === "rams-source/.gitignore" || !forbidden.test(relative),
+    const packageEntry = relative === "rams-source/.gitignore" ||
+      relative === "rams-source/.codex" && entry.isDirectory() ||
+      relative === "rams-source/.codex/config.toml" && entry.isFile();
+    assert.ok(packageEntry || !forbidden.test(relative),
       "Unexpected release path: " + relative);
     if (entry.isDirectory()) return files(relative);
     assert.ok(entry.isFile(), "Expected a regular file: " + relative);
@@ -32,6 +35,9 @@ const required = [
   "rams-source/components/public-header-glass-tokens.ts",
   "rams-source/rams.json",
   "rams-source/docs/install-prompt.md",
+  "rams-source/component-choices.json",
+  "rams-source/tools/agent-entry.mjs",
+  "rams-source/tools/mcp.mjs",
 ];
 assert.ok(required.every((name) => paths.includes(name)), "Incomplete catalog artifact");
 const manifest = {

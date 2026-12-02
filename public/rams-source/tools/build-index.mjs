@@ -62,7 +62,7 @@ if(process.argv[1] && realpathSync(resolve(process.argv[1]))===fileURLToPath(imp
   const manifestPath=join(root,'rams.json'),manifest=JSON.parse(readFileSync(manifestPath,'utf8'));
   if(manifest.format!=="rams-source-manifest" || manifest.schemaVersion!==1) throw Error("Unsupported source manifest");
   for(const file of Object.keys(manifest.files)) {
-    if(file.startsWith('/') || file.includes('\\') || file.split('/').some(p=>!p || p==='.' || p==='..' || (p.startsWith('.') && file!=='.gitignore'))) throw Error("Unsafe manifest path: "+file);
+    if(file!==".gitignore" && file!==".codex/config.toml" && (file.startsWith("/") || file.includes("\\") || file.split("/").some(part=>!part || part.startsWith(".")))) throw Error("Unsafe manifest path: "+file);
     let current=root;
     for(const part of file.split('/')) {current=join(current,part);if(lstatSync(current).isSymbolicLink())throw Error("Source manifest excludes symlinks: "+file);}
     if(!lstatSync(current).isFile()) throw Error("Expected source file: "+file);
