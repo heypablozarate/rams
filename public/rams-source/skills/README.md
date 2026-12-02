@@ -1,23 +1,37 @@
 # RAMS skills for coding agents
 
-RAMS skills work with the component code and design rules already in your project. Install them separately from RAMS components.
+RAMS skills use the component code and design rules available to your project. Install them separately from RAMS components.
 
 ## Install in your application
 
-Clone or update the [RAMS GitHub repository](https://github.com/heypablozarate/rams). From its root, run this command with Node.js 22 or newer:
+From the public RAMS repository, run with Node.js 22 or newer:
 
 ```sh
 node public/rams-source/skills/install.mjs --target "/path/to/app"
 ```
 
-The command installs all seven skills in the project's `.agents/skills/`. It keeps identical copies. If a skill was edited locally, it reports the conflicting file before copying anything. Review that file before rerunning the command. To install just one skill, you can still copy its folder by hand.
+From an extracted source package, use `node skills/install.mjs --target "/path/to/app"`.
+In the authoring checkout, the source package is in `distribution/public`.
+The command installs the skills in the project's `.agents/skills/` and adds a
+RAMS block to the project's active agent instructions. It keeps identical copies
+and preserves the existing instructions outside that block. A locally edited
+skill or RAMS block stops the install before copying.
 
-Open the project in Codex and try `$rams-interface-review review the action hierarchy on my settings screen`. Codex can also select an installed skill when its description matches the task. With another coding agent, open the skill file and ask it to follow the instructions using the application's files. Browser verification requires a browser tool or a way to run the project's tests.
+Open a new Codex chat in the application project and ask in ordinary language,
+for example “Usá RAMS para mi pantalla de configuración”. The project instructions
+direct the agent to the workflow even when it has no skill loader. The component
+installer adds the same block for new installations.
+
+For an existing project with older components or local skill edits, add
+`--activate-only` to update the project instructions without reinstalling.
+In another coding agent, load the project's agent instructions if the client
+does not load them automatically.
 
 ## Choose a skill
 
 | Skill | Use it to |
 | --- | --- |
+| [rams-implement](rams-implement/SKILL.md) | Implement or fix a RAMS consumer with the exact components, rules, and checks for the task. |
 | [rams-interface-review](rams-interface-review/SKILL.md) | Compare action hierarchy, controls, and interface copy in a real view. |
 | [rams-preview-stress-test](rams-preview-stress-test/SKILL.md) | Test reachable edge cases, reflow, focus, and recovery. |
 | [rams-motion-review](rams-motion-review/SKILL.md) | Decide whether a transition helps and coordinate its parts. |

@@ -17,8 +17,9 @@ Keep layout relationships and sample data in the composition. Author shared visu
 
 ## Actions and behavior
 
-Each active view has at most one primary action and may have none. Count its header/content/sticky
-actions together; an inert background does not share the active dialog's scope.
+Use the action scope and verification procedure in [Working with RAMS](../AGENTS.md).
+For example, when the header saves the current settings, use a secondary treatment for an
+edit action inside a settings section. Check the rendered view again after opening and closing a modal.
 Primary actions use neutral `--rams-primary` and `--rams-on-primary` colors with a bold label.
 If you customize the primary fill, review `--rams-primary-hover`, `--rams-primary-pressed`, text and focus contrast together.
 Buttons perform actions; links navigate. Explicitly use `type="submit"` for form submission.
@@ -34,13 +35,14 @@ according to what the outcome means in the application.
 Use labels/values/strokes as well as color to distinguish data. Check contrast in both themes,
 including translucent selection and hover states; a color token is not a contrast certification.
 
-Preserve reduced-motion behavior and meaningful state updates. One animation owner should control
-a size transition; interruption must not commit stale state or cause transient label wrapping.
-Read the selected guide for component-specific motion and lifecycle requirements.
+Preserve reduced-motion behavior and meaningful state updates. Keep application commits tied
+to the operation's real result. Settle at the latest requested state on interruption, also when
+reduced motion is enabled while the app is open. A size transition needs one animation owner
+and must allow the label to reflow at rest. Read the selected guide for the component's lifecycle.
 
 ## Validation before delivery
 
-Build/typecheck the actual application. Use keyboard and pointer where relevant; inspect default,
-changed, invalid, disabled, pending and recovery states that the selected contract promises.
-Check narrow/wide layouts, long labels, browser text preferences and reduced motion. State coverage
-and limits explicitly. Static source checks and screenshots alone do not prove every interaction.
+Follow the [consumer checks](../AGENTS.md#verify-the-consuming-view-before-handoff) for the
+changed view. Inspect default, changed, invalid, disabled, pending and recovery states that
+the selected contract promises. Include long labels and check contrast at the rendered opacity
+where the composition changes color or overlays.

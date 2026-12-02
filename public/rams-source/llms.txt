@@ -3,26 +3,33 @@
 Start here for source installation. This entry describes the forkable package;
 authored website examples are not additional installation rules.
 
-1. Read [AGENTS.md](AGENTS.md) and [foundations](docs/foundations.md).
-2. Query `node tools/discover.mjs --query "date range"` or read [agent-index.json](agent-index.json).
+1. Read the consuming application's instructions, existing RAMS files and style entry.
+   Read [AGENTS.md](AGENTS.md) and [foundations](docs/foundations.md).
+2. Query `node tools/discover.mjs --query "rango de fechas"` or read [agent-index.json](agent-index.json).
+   Compare any returned `decisions` before picking an item.
 3. Select an exact ID with `node tools/discover.mjs --item motion-date-range-picker`.
    Read its attached guide and actual exports/declarations. Inherited props remain in the source.
 4. Inspect `node tools/install.mjs --target <app> --items <IDs> --dry-run`, then install.
-5. Compile and exercise the consuming view; report what was and was not verified.
+5. Trace the changed view to its RAMS imports and style entry. Compile and exercise
+   the actual task. Report the exact items used and checks performed.
 
 [rams.json](rams.json) owns item IDs, files, hashes and dependency versions.
 The generated index derives from that inventory and the actual source, not a second catalog.
 Queries return at most ten concise matches; use `--list` deliberately for the full list.
-Search is ranked keyword matching, not semantic understanding. `matchedTerms` and
-`completeMatch` identify partial matches; read the selected guide before choosing an item.
+Search uses ranked keywords and curated English/Spanish task phrases. `matchedTerms`
+and `completeMatch` describe keyword coverage. `decisions` lists alternatives and
+when each fits. `matchedOptions` lists alternatives explicitly named by a curated
+phrase, when present. Read the selected guide and source before choosing an item.
 
 Default typography is Geist. [Optional colors](palette.css) can be imported separately.
 [Project profiles](docs/profiles.md) require explicit local configuration outside this package.
 No profile is inferred from identity, Git configuration or environment variables.
 
-[RAMS skills](skills/README.md) cover interface review, prototypes, edge cases and motion. Add them to your application separately from components.
+The component installer activates the workflow in the consuming project's instructions.
+For earlier installations, use the [RAMS activation command](skills/README.md).
+In a new chat in that project, asking to use RAMS starts the workflow.
 
 [Installation prompt](docs/install-prompt.md) · [README](README.md) · [Licenses](NOTICE.md)
 
 An agent needs filesystem/shell tools to install, or ordinary HTTP/file tools to read these files.
-This workflow requires no MCP server and does not promise universal model autodiscovery.
+Codex can use the [bundled local MCP](README.md#local-mcp) from a trusted source checkout.
