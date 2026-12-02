@@ -23,6 +23,7 @@ import { Input } from "./primitives/input";
 import { NativeSelect, NativeSelectOption } from "./primitives/native-select";
 import * as Sheet from "./primitives/sheet";
 import * as Command from "./primitives/command";
+import * as Dialog from "./primitives/dialog";
 
 const loadingPreview = <p role="status">Loading preview…</p>;
 
@@ -137,6 +138,7 @@ export default function App() {
   useEffect(() => { const update = () => setShellScrolled(window.scrollY > publicHeaderGeometry.glassScrollThresholdPx); update(); window.addEventListener("scroll", update, {passive:true}); return () => window.removeEventListener("scroll", update); }, []);
   const main = useRef<HTMLElement>(null);
   const header = useRef<HTMLElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const searchReturn = useRef<HTMLElement | null>(null);
   const menuReturn = useRef<HTMLElement | null>(null);
   const searchPath = useRef("");
@@ -450,43 +452,57 @@ export default function App() {
           </div>
         </Sheet.SheetContent>
       </Sheet.Sheet>
-      <Command.CommandDialog
-        open={search}
-        onOpenChange={setSearch}
-        title="Search documentation"
-        description="Search by name or function."
-        className="docs-search-dialog"
-        contentProps={{
-          onCloseAutoFocus: (event) => restoreOverlayFocus(event, searchReturn.current, searchPath.current),
-        }}
-      >
-        <Command.CommandInput
-          aria-label="Search documentation"
-          placeholder="Find a component or documentation page…"
-        />
-        <Command.CommandList>
-          <Command.CommandEmpty>No results.</Command.CommandEmpty>
-          <Command.CommandGroup heading="Documentation">
-            {documentationPages.map(page => <Command.CommandItem key={page.href} value={`${page.label} ${page.type}`} onSelect={() => { location.hash = page.href; setSearch(false); }}>
-              <span>{page.label}</span><span className="ml-auto text-xs text-muted-foreground">{page.type}</span>
-            </Command.CommandItem>)}
-          </Command.CommandGroup>
-          <Command.CommandGroup heading="Components">
-            {componentCatalog.map((c) => (
-              <Command.CommandItem
-                key={c.id}
-                value={`${c.name} ${c.group} ${c.description}`}
-                onSelect={() => {
-                  location.hash = `/components/${c.id}`;
-                  setSearch(false);
-                }}
-              >
-                {c.name}
-              </Command.CommandItem>
-            ))}
-          </Command.CommandGroup>
-        </Command.CommandList>
-      </Command.CommandDialog>
+      <Dialog.Dialog open={search} onOpenChange={setSearch}>
+        <Dialog.DialogContent
+          className="docs-search-dialog"
+          onOpenAutoFocus={(event) => {
+            const input = searchInput.current;
+            if (input) {
+              event.preventDefault();
+              input.focus();
+            }
+          }}
+          onCloseAutoFocus={(event) => restoreOverlayFocus(event, searchReturn.current, searchPath.current)}
+        >
+          <Dialog.DialogHeader>
+            <Dialog.DialogTitle>Search documentation</Dialog.DialogTitle>
+            <Dialog.DialogDescription className="sr-only">
+              Search by name or function.
+            </Dialog.DialogDescription>
+          </Dialog.DialogHeader>
+          <Dialog.DialogBody>
+            <Command.Command label="Search documentation">
+              <Command.CommandInput
+                ref={searchInput}
+                aria-label="Search documentation"
+                placeholder="Find a component or page…"
+              />
+              <Command.CommandList>
+                <Command.CommandEmpty>No results.</Command.CommandEmpty>
+                <Command.CommandGroup heading="Documentation">
+                  {documentationPages.map(page => <Command.CommandItem key={page.href} value={`${page.label} ${page.type}`} onSelect={() => { location.hash = page.href; setSearch(false); }}>
+                    <span>{page.label}</span><span className="ml-auto text-xs text-muted-foreground">{page.type}</span>
+                  </Command.CommandItem>)}
+                </Command.CommandGroup>
+                <Command.CommandGroup heading="Components">
+                  {componentCatalog.map((c) => (
+                    <Command.CommandItem
+                      key={c.id}
+                      value={`${c.name} ${c.group} ${c.description}`}
+                      onSelect={() => {
+                        location.hash = `/components/${c.id}`;
+                        setSearch(false);
+                      }}
+                    >
+                      {c.name}
+                    </Command.CommandItem>
+                  ))}
+                </Command.CommandGroup>
+              </Command.CommandList>
+            </Command.Command>
+          </Dialog.DialogBody>
+        </Dialog.DialogContent>
+      </Dialog.Dialog>
     </div>
   );
 }

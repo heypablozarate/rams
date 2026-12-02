@@ -436,15 +436,19 @@ button.demo-badge-action span {
   overflow: visible;
   align-items: flex-start;
 }
-.docs-search-dialog .rams-command__header {
-  align-items: center;
-  flex-wrap: nowrap;
-  padding: min(var(--rams-detail-menu-input-wrap-padding), var(--rams-detail-surface-padding));
-  padding-block-end: var(--rams-detail-space-0);
-}
-.docs-search-dialog > [data-slot="command"] {
-  /* Let the results scroll without moving the focused field or header. */
+/* Dialog owns the surface inset and gap. The command list owns scrolling. */
+.docs-search-dialog > [data-slot="dialog-body"] {
+  display: flex;
+  flex-direction: column;
   min-block-size: 0;
+}
+.docs-search-dialog [data-slot="command"] {
+  min-block-size: 0;
+  background: transparent;
+}
+.docs-search-dialog .rams-command__input-wrap {
+  padding-inline: var(--rams-detail-space-0);
+  padding-block-start: var(--rams-detail-space-0);
 }
 /* Responsive width changes are immediate; only visual button states animate. */
 .docs-search-button {
