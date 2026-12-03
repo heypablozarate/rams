@@ -18,6 +18,22 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
+      - name: Prepare Chromium for example verification
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Verify usage contracts and installed examples
+        run: |
+          mkdir -p "$RUNNER_TEMP/rams-verification"
+          npm run docs:verify -- --negative --browser --report "$RUNNER_TEMP/rams-verification/consumer.json"
+      - name: Mount catalog demos and verify documented scenarios
+        run: node scripts/check-example-browser.mjs --catalog-build dist --report "$RUNNER_TEMP/rams-verification/catalog.json"
+      - name: Store example coverage and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rams-example-verification
+          path: ${{ runner.temp }}/rams-verification/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Verify catalog at a mounted path
         if: github.event_name == 'pull_request'
         run: RAMS_CATALOG_BASE=/rams/ npm run build

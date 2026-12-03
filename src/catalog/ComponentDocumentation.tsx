@@ -1,3 +1,4 @@
+import { catalogAsset } from "./catalog-asset";
 import { RamsText } from "../brand/RamsName";
 import { Check } from "lucide-react";
 import { Fragment, lazy, startTransition, Suspense, useEffect, useState, type MouseEvent } from "react";
@@ -244,6 +245,9 @@ export default function ComponentDocumentation({
             <PreviewScope variant={selected} familyDescription={family.description} />
           </TabsContent>
           <TabsContent value="documentation">
+            <p className="mb-4 text-sm">
+              <a className="docs-underlined-link" href={catalogAsset(`/rams-source/usage/${family.id}/usage.yml`)}>Usage contract (YAML)</a>
+            </p>
             <Suspense fallback={<p role="status">Loading documentation…</p>}>
               <VariantDocumentation
                 key={selected.id}

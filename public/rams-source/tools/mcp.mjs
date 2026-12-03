@@ -51,7 +51,7 @@ const tools = [
   },
   {
     name: "get_component",
-    description: "Resolve an exact RAMS item before composing it. Returns its attached guide, source declarations, selection tradeoffs, dependencies and dry-run installer arguments. Check the actual exports and inherited props in source.",
+    description: "Resolve an exact RAMS item before composing it. Returns its usage contract links, attached guide, source declarations, selection tradeoffs, dependencies and dry-run installer arguments. Check the actual exports and inherited props in source.",
     key: "id",
     schema: { type: "string", minLength: 1, maxLength: 120 },
     run: (id) => {

@@ -7,7 +7,8 @@
     "dev": "node scripts/release-assets.mjs && vite",
     "build": "node scripts/release-assets.mjs && tsc --noEmit && vite build && node scripts/check-build.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "docs:verify": "node --test tests/usage-contracts.test.mjs && node scripts/verify-consumer-examples.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.6.0",
@@ -51,6 +52,7 @@
     "@radix-ui/react-compose-refs": "1.1.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.61.1",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",

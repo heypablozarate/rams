@@ -12,6 +12,15 @@ print-run recipe, install `motion-plan-comparison` instead. Catalogue family
 aliases do not rename these installer identities.
 
 ```tsx
+import "./rams/styles.css";
+import { PlanComparison } from "./rams/components/motion-plan-comparison";
+
+export function PrintRunSpecimen() {
+  return <PlanComparison />;
+}
+```
+
+```tsx
 import { useState } from "react";
 import "./rams/styles.css";
 import { Comparison } from "./rams/components/motion-comparison-table";

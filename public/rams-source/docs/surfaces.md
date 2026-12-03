@@ -6,7 +6,17 @@ Pass the application's translated close button name as `closeLabel` on `DialogCo
 
 Sheet initially focuses its content panel instead of opening an input keyboard. To choose another initial focus, handle `onOpenAutoFocus`, call `preventDefault()`, and focus the intended element. Keep the close control reachable.
 
-Popover contains a small editable panel. Give its Content an accessible name. HoverCard provides supplementary reference material; do not put essential instructions behind hover. Tooltip provides a short, non-interactive explanation for a control that already has an accessible name.
+<a id="tooltip-or-popover"></a>
+
+## Tooltip or Popover
+
+Tooltip provides a short, non-interactive explanation for a control that already has an accessible name. Keep interactive controls out of Tooltip.
+
+Use Popover for a small panel with controls, such as editable settings. Avoid opening a Popover when the trigger only needs a short explanation. Give the panel an accessible name.
+
+Use persistent text for essential instructions. HoverCard provides supplementary read-only reference material.
+
+The fragment shows how to attach the Tooltip. Connect the export action to your application when adapting it. The Proof Desk example below includes a working local download.
 
 ```tsx
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './rams/components/tooltip';

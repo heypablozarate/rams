@@ -31,7 +31,8 @@ Example of one view with a local save and a secondary action:
 
 ```tsx
 import { useState } from "react";
-import { Button } from "@/primitives/button";
+import "./rams/styles.css";
+import { Button } from "./rams/components/button";
 
 export function EditActions() {
   const [message, setMessage] = useState("");

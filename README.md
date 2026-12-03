@@ -20,6 +20,27 @@ npm run preview
 
 The build generates the catalog documents and source listings, checks TypeScript, and writes the static site to `dist/`. It verifies the code listings, the source package manifest, and the fonts in the finished site. A static host can serve that directory at the domain root. For deployment at a mounted path, set `RAMS_CATALOG_BASE=/rams/ npm run build` and serve the index at `/rams` with files beneath `/rams/`. Component pages use hash routes such as `/rams#/components/signature-pad`.
 
+## Verify examples and usage contracts
+
+After building the catalog, run `npm run docs:verify -- --negative`. The verification
+uses the source installer in a temporary React/TypeScript app with the dependencies
+reported by the installer. It checks published examples and the links, cited guides
+and generated contract content. The negative checks reject a missing import, an
+invalid variant and stale or broken usage references.
+
+Install Chromium with `node node_modules/playwright-core/cli.js install chromium`.
+Pass `--browser` to verify the installed examples in Chromium. Run
+`node scripts/check-example-browser.mjs --catalog-build dist` for the catalog
+previews. The browser report distinguishes mounting from behavior assertions.
+
+Regenerate the YAML with `node scripts/usage-contracts.mjs --write` after editing
+a source decision or guide, and rerun the build to verify the result. Open a
+family’s usage contract from its Documentation tab or use `get_component` in the
+local MCP. From a terminal, try
+`node public/rams-source/tools/discover.mjs --query 'tooltip or popover'`.
+Both options cite the Surfaces guide. Use `--item tooltip` or `--item popover`
+for the exact family contract path.
+
 ## Edit the design library in Elyx
 
 Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The public library uses bundled Geist fonts and includes 151 component families, 268 variants, and 1,871 registered states. See the [Elyx project guide](RAMS/README.md) for the canvas, documentation search and state boards.

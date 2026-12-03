@@ -25,11 +25,29 @@ for(const file of [...sharedRules,"docs/profiles.md"])verify(file);
 const choicesPath = "component-choices.json";
 verify(choicesPath);
 const choices = JSON.parse(readFileSync(join(root, choicesPath), "utf8"));
+const choicePositions = new Map(choices.map(({ id }, position) => [id, position]));
 const entriesById = new Map(index.items.map(item => [item.id, item]));
 for (const { options } of choices) {
   for (const id of Object.keys(options)) {
     if (!entriesById.has(id)) throw Error("Component choice refers to an unknown item: " + id);
   }
+}
+
+function location(path, anchor) {
+  verify(path);
+  const fragment = anchor ? "#" + anchor : "";
+  return { path, ...(anchor ? { anchor } : {}),
+    file: new URL("../" + path, import.meta.url).href + fragment,
+    url: "https://lab.pablozarate.com/rams/rams-source/" + path + fragment };
+}
+
+function usageContract(id) {
+  const path = manifest.items[id].usageContract;
+  if (path === undefined) return { status: "pending-validation", reason: "No usage contract is declared for this item." };
+  if (!/^usage\/[a-z0-9]+(?:-[a-z0-9]+)*\/usage\.yml$/.test(path) || !Object.hasOwn(manifest.files, path)) {
+    throw Error("Missing or invalid usage contract for " + id);
+  }
+  return { ...location(path), sha256: manifest.files[path].sha256 };
 }
 
 const normalize = text => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
@@ -48,10 +66,13 @@ function decision({ id, options, matchedOptions }) {
   return {
     id,
     ...(matchedOptions ? { matchedOptions } : {}),
-    options: Object.entries(options).map(([itemId, { when }]) => ({
+    options: Object.entries(options).map(([itemId, { when, source }]) => ({
       id: itemId,
       guide: entriesById.get(itemId).guide,
       when,
+      source: source ? location(source.path, source.anchor) : {
+        ...location(choicesPath), pointer: `/${choicePositions.get(id)}/options/${itemId}`,
+      },
     })),
   };
 }
@@ -61,7 +82,7 @@ if(options.item) {
   const entry=entriesById.get(options.item);
   if(!entry) throw Error("Unknown item ID: "+options.item);
   for(const file of new Set([...entry.files,entry.guide]))verify(file);
-  result={...result,item:entry,packages:manifest.items[entry.id].packages,requirements:manifest.requirements};
+  result={...result,item:entry,usageContract:usageContract(entry.id),packages:manifest.items[entry.id].packages,requirements:manifest.requirements};
   const decisions = choices.filter(({ options }) => Object.hasOwn(options, entry.id)).map(decision);
   if (decisions.length) result.decisions = decisions;
 } else if(options.query || options.list) {
