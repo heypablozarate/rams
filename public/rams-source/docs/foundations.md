@@ -4,9 +4,32 @@ Use the installed semantic styles and the selected component's real exports. Kee
 service boundaries and callback ownership explicit. A preview's local model is not authentication,
 storage, delivery or a backend service.
 
+## Integrate application CSS
+
+Import RAMS `styles.css` once from the application entry. When using the optional palette, load
+`palette.css` next, then load the application stylesheet. Component modules import their own CSS.
+
+- Put grids, spacing and page layout on application-owned wrappers. Give application elements their
+  own classes. A selector such as `.workspace button` still matches a RAMS button inside that wrapper.
+  Scope resets to the elements they serve and preserve the components' focus, interaction and motion styles.
+- Start with the component's documented variants, parts and semantic roles. Apply instance styles
+  through documented props such as `className` or `style` on the part you intend to customize.
+  Check which roles the chosen variant reads before overriding them.
+- The portable package uses both layered and unlayered styles. Within the same origin and context,
+  normal unlayered declarations take precedence over normal declarations in named layers.
+  If your application uses `@layer`, inspect the effective rules and keep selectors scoped to their
+  intended elements. [CSS cascade layer ordering](https://www.w3.org/TR/css-cascade-5/#layer-order)
+- A portal uses its rendered DOM ancestry for selectors and inheritance. Pass a local class to
+  the actual content part for a single overlay. Set document-wide theme roles on a DOM ancestor
+  that contains both the application and its portals, such as the document root for default portals.
+
+In the running app, inspect the winning styles for changed controls on hover, focus, selection and
+disabled states as applicable. Open portaled views and recheck the applicable themes, text enlargement
+and reduced-motion settings.
+
 ## Typography and space
 
-Import `styles.css` once. Geist Sans supplies UI/body with real upright and italic weights 100–900.
+Geist Sans supplies UI/body with real upright and italic weights 100–900.
 The supplied Geist Serif file is Regular 400; use `rams-editorial-title` for an intentional editorial
 display role. Do not synthesize weights or assume metric equivalence with other fonts.
 Fluid role sizes preserve browser text preferences. Let labels wrap and controls grow; do not shrink
