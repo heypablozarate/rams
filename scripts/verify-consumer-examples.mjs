@@ -154,8 +154,9 @@ function verifyNegativeCases(app, entries) {
     writeFileSync(file, code + "\n", { flag: "wx" });
     try {
       const result = compile(app, entries, true);
-      if (!result.status || !expected.test(result.diagnostic)) throw new Error(`Negative ${label} check did not fail as expected:\n${result.diagnostic}`);
-      console.log(`Negative case rejected: ${label} — ${result.diagnostic.split("\n").find((line) => expected.test(line)).trim()}`);
+      const diagnostic = result.diagnostic.match(expected);
+      if (!result.status || !diagnostic) throw new Error(`Negative ${label} check did not fail as expected:\n${result.diagnostic}`);
+      console.log(`Negative ${label} rejected (${diagnostic[0].split(":")[0]}).`);
     } finally {
       rmSync(file);
     }

@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { formExampleScenarios } from "./example-browser-form-scenarios.mjs";
 
 async function shortlist({ page, document, root }) {
   const keep = root.getByRole("button", { name: "Keep proof", exact: true });
@@ -518,6 +519,7 @@ async function proofDesk({ page, document, root }) {
 // Assertions here apply to variants whose distributed example renders the same
 // scenario as the catalog. The caller runs each on both actual entry points.
 export const exampleScenarios = {
+  ...formExampleScenarios,
   "baseline-button-demo": shortlistButton,
   "baseline-button-outline": shortlistButton,
   "baseline-button-secondary": shortlistButton,
