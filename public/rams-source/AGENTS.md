@@ -33,8 +33,10 @@ application's purpose, language, data and content to compose the experience.
    edits. For a genuine catalog gap, name the missing behavior and use the closest
    existing primitives. Describe any application-owned component as local.
 4. Keep one shared style entry and use semantic roles for color, typography,
-   space, shape and motion. Apply an explicit local profile through its documented
-   entry. The default uses Geist. See [foundations](docs/foundations.md) and
+   space, shape and motion. [Scope application CSS](docs/foundations.md#integrate-application-css)
+   to the elements it owns and check the actual portal surface where relevant.
+   Apply an explicit local profile through its documented entry. The default uses Geist.
+   See [foundations](docs/foundations.md) and
    [profiles](docs/profiles.md). Preserve private resources, notices and licenses.
 5. Use the whole active view to scope the primary action. Pick the action that
    commits or advances the current task, or use zero when none qualifies. Count the

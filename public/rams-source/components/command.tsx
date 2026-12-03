@@ -36,10 +36,11 @@ export type CommandDialogProps = React.ComponentPropsWithoutRef<
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  closeLabel?: string;
   trigger?: React.ReactElement;
   contentProps?: Omit<
     DialogContentProps,
-    "children" | "className" | "showCloseButton" | "asChild"
+    "children" | "className" | "showCloseButton" | "closeLabel" | "asChild"
   >;
 };
 export function CommandDialog({
@@ -48,6 +49,7 @@ export function CommandDialog({
   description = "Search available commands.",
   className,
   showCloseButton = true,
+  closeLabel,
   trigger,
   contentProps,
   ...props
@@ -77,7 +79,7 @@ export function CommandDialog({
       >
         <DialogHeader className="rams-command__header">
           <DialogTitle className="rams-command__title">{title}</DialogTitle>
-          {showCloseButton && <DialogCloseButton />}
+          {showCloseButton && <DialogCloseButton closeLabel={closeLabel} />}
           {description && (
             <DialogDescription className="rams-menu__sr">
               {description}

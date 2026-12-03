@@ -29,6 +29,7 @@ export const DialogClose = DialogPrimitive.Close;
 export interface DialogContentProps extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
   title: string;
   description?: string;
+  closeLabel?: string;
   children: ReactNode;
   /** Actions share the surface footer gap; the surrounding shell owns inset. */
   footer?: ReactNode;
@@ -48,7 +49,7 @@ function SwapText({ text }: { text: string }) {
   </>;
 }
 
-export function DialogContent({ title, description, children, footer, className, onPointerDownOutside, ...props }: DialogContentProps) {
+export function DialogContent({ title, description, closeLabel, children, footer, className, onPointerDownOutside, ...props }: DialogContentProps) {
   const open = useContext(OpenContext);
   const reduced = useReducedMotion();
   // When the open state last changed. Radix waits for the click before treating a press as outside, and a press on the trigger
@@ -63,7 +64,7 @@ export function DialogContent({ title, description, children, footer, className,
   const inner = <>
     <RamsDialogHeader className={styles.header}>
       <RamsDialogTitle className={styles.title}><SwapText text={title}/></RamsDialogTitle>
-      <DialogPrimitive.Close asChild><RamsButton type="button" data-slot="dialog-close" variant="ghost" size="icon-sm" className={styles.close} aria-label="Close"><X aria-hidden="true"/></RamsButton></DialogPrimitive.Close>
+      <DialogPrimitive.Close asChild><RamsButton type="button" data-slot="dialog-close" variant="ghost" size="icon-sm" className={styles.close} aria-label={closeLabel?.trim() || "Close"}><X aria-hidden="true"/></RamsButton></DialogPrimitive.Close>
       {description ? <RamsDialogDescription className={styles.description}><SwapText text={description}/></RamsDialogDescription> : null}
     </RamsDialogHeader>
     <div className={["rams-surface__body", styles.body].join(" ")} data-slot="dialog-body">{children}</div>

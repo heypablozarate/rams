@@ -1,5 +1,7 @@
 # Menus and selection
 
+`CommandDialog` accepts `closeLabel` for its built-in close button. Supply the translated title and description through their own props.
+
 Use DropdownMenu for actions beside a control, ContextMenu as an additional route to actions on an object, and Menubar for related application menus. Keep an equivalent keyboard-accessible action when the context target is not focusable. Menu checkboxes toggle a setting; menu radio items choose one setting. They do not replace form fields. Supply `onSelect`, `checked`/`onCheckedChange` or `value`/`onValueChange` to update application data.
 
 Use Select for a bounded choice and Combobox when typing helps find a choice. Label their input or trigger. Select supports `name` for native form submission, controlled/uncontrolled value, disabled items, and popper or item-aligned positioning. RAMS supplies its trigger, viewport and scroll controls. `asChild` accepts one root element and preserves it.

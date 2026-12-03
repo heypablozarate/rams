@@ -4,6 +4,8 @@ Install each motion-* recipe with its manifest closure. Retained ARC engines kee
 
 Dialog edits a draft without committing on every keystroke. Its print-title example saves a trimmed, nonempty title of at most48 characters. Cancel, Close, Escape and outside dismissal discard the draft; reopening starts from the saved value. The dialog has an associated title/description and returns focus to its trigger after dismissal.
 
+Pass `closeLabel` to `DialogContent` to give the built-in close button a translated accessible name. Supply the dialog title and description independently.
+
 Drawer presents related controls in a side surface. Paper choices update the visible stock/weight/finish immediately; Done dismisses without rolling back that choice. Its own title names the surface. Keep nested Select interaction separate from drawer dismissal.
 
 Popover attaches short settings to its trigger. The ink-pass example changes the actual SVG layers and total impressions for one or two passes. It remains open while settings change; Done, outside press and Escape dismiss it. Default triggers consume Button; asChild preserves the supplied trigger.

@@ -979,6 +979,7 @@
           "DialogBody"
         ],
         "types": [
+          "DialogCloseButtonProps",
           "DialogContentProps"
         ],
         "reexports": [],
@@ -986,9 +987,14 @@
       },
       "declarations": [
         {
+          "name": "DialogCloseButtonProps",
+          "line": 11,
+          "declaration": "export type DialogCloseButtonProps={closeLabel?:string};"
+        },
+        {
           "name": "DialogContentProps",
-          "line": 12,
-          "declaration": "export type DialogContentProps=React.ComponentPropsWithoutRef<typeof R.Content>&{showCloseButton?:boolean};"
+          "line": 13,
+          "declaration": "export type DialogContentProps=React.ComponentPropsWithoutRef<typeof R.Content>&{showCloseButton?:boolean;closeLabel?:string};"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",
@@ -1072,7 +1078,7 @@
         {
           "name": "SheetContentProps",
           "line": 13,
-          "declaration": "export type SheetContentProps=React.ComponentPropsWithoutRef<typeof R.Content>&{side?:'top'|'right'|'bottom'|'left';showCloseButton?:boolean};"
+          "declaration": "export type SheetContentProps=React.ComponentPropsWithoutRef<typeof R.Content>&{side?:'top'|'right'|'bottom'|'left';showCloseButton?:boolean;closeLabel?:string};"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",
@@ -2394,7 +2400,7 @@
         {
           "name": "CommandDialogProps",
           "line": 32,
-          "declaration": "export type CommandDialogProps = React.ComponentPropsWithoutRef<\n  typeof Dialog\n> & {\n  title?: string;\n  description?: string;\n  className?: string;\n  showCloseButton?: boolean;\n  trigger?: React.ReactElement;\n  contentProps?: Omit<\n    DialogContentProps,\n    \"children\" | \"className\" | \"showCloseButton\" | \"asChild\"\n  >;\n};"
+          "declaration": "export type CommandDialogProps = React.ComponentPropsWithoutRef<\n  typeof Dialog\n> & {\n  title?: string;\n  description?: string;\n  className?: string;\n  showCloseButton?: boolean;\n  closeLabel?: string;\n  trigger?: React.ReactElement;\n  contentProps?: Omit<\n    DialogContentProps,\n    \"children\" | \"className\" | \"showCloseButton\" | \"closeLabel\" | \"asChild\"\n  >;\n};"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",
@@ -7868,7 +7874,7 @@
         {
           "name": "DialogContentProps",
           "line": 29,
-          "declaration": "export interface DialogContentProps extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {\n  title: string;\n  description?: string;\n  children: ReactNode;\n  /** Actions share the surface footer gap; the surrounding shell owns inset. */\n  footer?: ReactNode;\n}"
+          "declaration": "export interface DialogContentProps extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {\n  title: string;\n  description?: string;\n  closeLabel?: string;\n  children: ReactNode;\n  /** Actions share the surface footer gap; the surrounding shell owns inset. */\n  footer?: ReactNode;\n}"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",
