@@ -24,7 +24,8 @@ application's purpose, language, data and content to compose the experience.
    `node tools/discover.mjs --query "<behavior>"` from the source checkout.
    Compare candidate usage conditions. If the results are inconclusive, restate
    the interaction or browse the index with `--list`. Resolve the selected item
-   with `get_component` or `--item <exact-id>`. Read the guide and actual source
+   with `get_component` or `--item <exact-id>`. Open the returned `usageContract`
+   and its cited sources. Installed contracts live in `src/rams/usage`. Read the guide and actual source
    to confirm the import, props, callbacks and states. Adapt example copy, data
    and media to the application, and check which items the example uses.
 3. Reuse installed RAMS components and compose their documented parts. If an item

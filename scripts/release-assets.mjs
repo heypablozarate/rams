@@ -15,6 +15,7 @@ import { dirname, extname, join, posix, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { getUsageGuide } from "../src/catalog/usage-guides.ts";
+import { checkUsageContracts } from "./usage-contracts.mjs";
 import { getVariantApi } from "../src/catalog/variant-api.ts";
 import { portableSource } from "../src/catalog/portable-source.ts";
 import { getPreviewContract } from "../src/catalog/preview-contracts.ts";
@@ -237,6 +238,7 @@ function familyMarkdown(family) {
   const sections = [
     `# ${family.name}`,
     family.description,
+    `[Usage contract](${family.usageContract})`,
     "[Foundations](/design-system.json) · [Customization](/foundations-guide.md) · [Motion](/motion-guide.md) · [Motion contract](/motion.json)",
     `[Action hierarchy](${primaryActionRule.guideUrl}): at most one primary button per active view; zero is allowed. The limit does not reset for each card.`,
     "Motion: all variants and their compositions must follow the MUST requirements in [motion.json → guidelines](/motion.json). Before changing an interaction, complete its specification for trigger, states, object, properties, role, geometry, sequence, interruption, reduced motion, focus, repetition, and evidence. Pending checks do not constitute approval.",
@@ -369,6 +371,7 @@ function buildConsumption(
       name: prose(family.name, family.id + " name"),
       group: prose(family.group, family.id + " group"),
       description: prose(family.description, family.id + " description"),
+      usageContract: "/rams-source/" + sourceManifest.items[getSourceInstallItem(family.variants[0])].usageContract,
       variants: family.variants.map((variant) => {
         if (!identifier.test(variant.id) || variantIds.has(variant.id))
           throw new Error(
@@ -569,4 +572,5 @@ result.files.set("catalog.json", renderViewerCatalog(variants, result.catalog, v
 result.files.set("tokens.json", JSON.stringify(resolveTokens(authoredTokens), null, 2) + "\n");
 result.files.set("design-system.json", JSON.stringify(buildFoundationManifest(authoredTokens), null, 2) + "\n");
 writeAssets(result.files);
+checkUsageContracts(sourceManifest.items, sourceManifest.files, sourceManifest.version, "public/rams-source");
 console.log(`Prepared ${result.catalog.familyCount} families, ${result.catalog.variantCount} variants, ${result.sourceCount} source listings.`);

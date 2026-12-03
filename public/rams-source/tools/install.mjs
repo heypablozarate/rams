@@ -22,6 +22,7 @@ if(!ids.length)throw new Error('Choose at least one component.');
 const files=new Set(manifest.coreFiles),packages={};
 for(const id of ids){const item=manifest.items[id];if(!item)throw new Error(`Unknown component: ${id}`);for(const file of item.files)files.add(file);Object.assign(packages,item.packages);}
 for(const id of ids) if(manifest.items[id].documentation) files.add(manifest.items[id].documentation);
+for(const id of ids) if(manifest.items[id].usageContract) files.add(manifest.items[id].usageContract);
 function safe(root,path){
  if(typeof path!=='string'||!path||path.includes('\\')||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(path)||path.split('/').some(s=>!s||s==='.'||s==='..'||s.startsWith('.')))throw new Error(`Unsafe path: ${path}`);
  const full=resolve(root,path),rel=relative(root,full);

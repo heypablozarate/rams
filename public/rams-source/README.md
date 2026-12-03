@@ -47,6 +47,10 @@ import { Label } from "./rams/components/label";
 
 Read each item's TypeScript exports before using it; inherited props and caller-owned callbacks are part of its contract. Example-local records, fixed-code comparisons and illustrative totals do not provide authentication, delivery, storage or payment services.
 
+Each item declares a generated `usageContract` in `rams.json`. It identifies the family, variants, selection criteria, alternatives, shared rules, and cited RAMS sources. The installer copies it into `src/rams/usage` as documentation. CLI `--item` and MCP `get_component` both return its path and public URL. A criterion marked `pending-validation` needs evidence before an agent can apply it as a rule.
+
+Compare Tooltip with Popover using `node tools/discover.mjs --query 'tooltip or popover'`. The result cites the Surfaces guide for each choice.
+
 ## Find a pattern
 
 | Task | Guides |

@@ -69,7 +69,7 @@ if(process.argv[1] && realpathSync(resolve(process.argv[1]))===fileURLToPath(imp
   }
   manifest.version=JSON.parse(readFileSync(join(root,'package.json'),'utf8')).version;
   generateAgentIndex(root,manifest.items,manifest.version,manifest.files);
-  for(const file of Object.keys(manifest.files)) { const bytes=readFileSync(join(root,file));manifest.files[file]={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}; }
+  for(const file of Object.keys(manifest.files)) { const bytes=readFileSync(join(root,file));manifest.files[file]={sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length}; }
   writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   console.log(JSON.stringify({status:"index-and-manifest-refreshed",version:manifest.version,items:Object.keys(manifest.items).length}));
 }

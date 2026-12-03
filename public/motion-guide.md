@@ -72,17 +72,18 @@ The full normative text and each observable procedure are in `/motion.json → g
 
 The only editable source for durations, curves, springs, and sequences is `tokens.json/componentExtensions.details.motionTS`. Run `npm run tokens` to generate `src/variants/motion-tokens.ts`, CSS aliases in `src/variants/foundations.css`, and `/motion.json`. Do not edit those outputs. The contract uses the local `rams-motion` schema, version 1; it does not claim DTCG or MCP compatibility.
 
-Import `src/variants/foundations.css` and then `src/baseline/motion.css`, along with the theme and other foundations. Retain `src/variants/motion-policy.ts` and its tokens. Both core and variant-core include this integration in the registry. Original components remain intact: CSS applies roles through their data slots, including in portals. Dependencies that animate data with JavaScript need their own reduced-motion props; CSS does not control that interpolation.
+Import the installed `src/rams/styles.css` once in the consuming application. A motion item such as `motion-faq-section` supplies the portable motion policy and preference hook used below. CSS applies roles through data slots, including in portals. Dependencies that animate data with JavaScript need their own reduced-motion props.
 
 ```tsx
-import { motionTransition } from "@/variants/motion-policy";
-import { useReducedMotion } from "@/variants/use-motion-preference";
+import "./rams/styles.css";
+import { motionTransition } from "./rams/components/motion-policy";
+import { useReducedMotion } from "./rams/components/use-motion-preference";
 import { motion } from "motion/react";
 export default function MotionExample() {
   const reduced = Boolean(useReducedMotion());
   return <motion.div initial={reduced ? false : { opacity: 0 }}
   animate={{ opacity: 1 }}
-  transition={motionTransition("enter", reduced)} />;
+  transition={motionTransition("enter", reduced)}>Edition notes</motion.div>;
 }
 ```
 
