@@ -20,7 +20,7 @@ execFileSync(process.execPath, [
 
 const credits = [
   'Prints: PabloZarate™. The original artworks are served by Lab.',
-  'Portrait: cropped from Pablo Zárate’s About page (https://pablozarate.com/about).',
+  'Portrait supplied by Pablo Zárate.',
   `RAMS components: ${items.join(', ')}.`,
   ...['LICENSE', 'NOTICE.md', 'licenses/ARC-LICENSE.txt', 'fonts/OFL.txt'].map(
     file => readFileSync(new URL(`src/rams/${file}`, root), 'utf8').trim(),

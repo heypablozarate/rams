@@ -120,7 +120,7 @@ export function VhsPortrait() {
   return <figure className="elyx-portrait"
     onPointerEnter={event => { if (event.pointerType === 'mouse') play(event.currentTarget); }}
     onPointerLeave={stop}>
-    <img ref={photo} src={portrait} alt="Pablo Zárate" width="720" height="686" loading="lazy"
+    <img ref={photo} src={portrait} alt="Pablo Zárate" width="720" height="718" loading="lazy"
       onLoad={event => {
         const figure = event.currentTarget.parentElement;
         if (figure?.matches(':hover') && window.matchMedia('(hover: hover) and (pointer: fine)').matches) play(figure);
