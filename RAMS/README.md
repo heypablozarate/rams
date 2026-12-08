@@ -9,12 +9,15 @@ Abrí el proyecto en Elyx y elegí [RAMS.elyx](RAMS.elyx). El canvas reúne los 
 | [foundations/](foundations/) | Color semántico, tipografía, densidad, layout, forma, elevación, movimiento, accesibilidad y marca. |
 | [catalog/](catalog/) | Tableros con instancias de las 268 variantes. |
 | [library/](library/) | Componentes fuente editables. Elegí la familia para cambiar sus capas y actualizar sus instancias. |
+| [Introducción de RAMS](screens/rams-introduction.elyx) | Composiciones Sans y Serif editables, con los colores, el retrato y la barra de vidrio de la introducción web. |
 | [Buscador de la documentación](screens/documentation-search.elyx) | Inicio, sin resultados, Typography y lista desplazada a Components en escritorio y Compact. Incluye una muestra Wide a 320 px con texto al 200 %. |
 | [states/index.elyx](states/index.elyx) | 1.603 estados visuales adicionales al estado inicial en 151 tableros por familia. |
 | [responsive/](responsive/) | 19 comparaciones entre Compact a 390 px y Wide a 1180 px. |
 | [tokens/](tokens/) | Valores y roles compartidos. El contexto `theme=dark` cambia la paleta de los tableros. |
 
 El catálogo parte de las muestras del código local de RAMS. El navegador resolvió sus estilos y estados antes de trasladarlos a capas editables. Los iconos, gráficos vectoriales y fotografías se pueden sustituir como recursos. Los estilos dependientes de CSS, el comportamiento de los controles y las transiciones se representan mediante composiciones y estados visuales.
+
+En los tableros de la introducción se usa el perfil público de fuentes del proyecto. La variante Serif usa el peso Regular de Geist Serif incluido. La barra de vidrio se muestra como una capa editable. Su posición fija y el diseño responsivo se implementan en la versión web.
 
 ## Estados visuales
 
