@@ -43,7 +43,7 @@ for the exact family contract path.
 
 ## Edit the design library in Elyx
 
-Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The public library uses bundled Geist fonts and includes 151 component families, 268 variants, and 1,871 registered states. See the [Elyx project guide](RAMS/README.md) for the canvas, documentation search and state boards.
+Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The public library uses bundled Geist fonts and includes 151 component families, 268 variants, and 1,871 registered states. The [RAMS introduction boards](RAMS/screens/rams-introduction.elyx) contain editable sans and serif compositions. See the [Elyx project guide](RAMS/README.md) for the canvas, documentation search and state boards.
 
 ## Use RAMS skills
 
@@ -57,7 +57,7 @@ Open a new chat in the application project and ask to use RAMS. The installer se
 
 ## Use a component
 
-Browse the [component catalog](https://lab.pablozarate.com/rams) and install selected components from this GitHub checkout:
+Browse the [component catalog](https://lab.pablozarate.com/rams/catalog) and install selected components from this GitHub checkout:
 
 ```sh
 node public/rams-source/tools/install.mjs --target /path/to/app --items button,input,label --dry-run
