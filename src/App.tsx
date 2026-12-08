@@ -166,6 +166,8 @@ export default function App() {
       if (tall) document.documentElement.style.removeProperty("--docs-header-height");
       else document.documentElement.style.setProperty("--docs-header-height", `${height}px`);
     };
+    // Resolve the initial layout before WebKit starts observing the sticky header.
+    measureHeader();
     const observer = new ResizeObserver(measureHeader);
     observer.observe(element);
     window.addEventListener("resize", measureHeader);
