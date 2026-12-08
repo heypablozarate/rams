@@ -372,12 +372,18 @@ body { font-family: var(--elyx-font); }
 .elyx-notes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--elyx-column-gap);
+  column-gap: var(--elyx-column-gap);
   max-inline-size: calc(var(--elyx-artboard) * 946.25 / 1440);
   margin: 0;
   padding: 0;
   list-style: none;
   overflow-wrap: anywhere;
+}
+
+.elyx-notes > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
 }
 
 .elyx-numeral {
@@ -402,7 +408,7 @@ body { font-family: var(--elyx-font); }
 
 .elyx-notes p {
   margin-block-start: 0.245em;
-  font-weight: 420;
+  font-weight: 400;
   line-height: 1.1;
 }
 
@@ -435,6 +441,7 @@ body { font-family: var(--elyx-font); }
   .elyx-spread { row-gap: 2.5rem; }
   .elyx-detail { gap: 1.5rem; }
   .elyx-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .elyx-notes > li:nth-child(n + 3) { margin-block-start: var(--elyx-notes-row-gap, var(--elyx-column-gap)); }
 }
 
 @media (max-width: 47rem) {
@@ -502,8 +509,8 @@ body { font-family: var(--elyx-font); }
   .elyx-detail { display: contents; }
 
   .elyx-notes {
+    --elyx-notes-row-gap: 1.35rem;
     grid-area: notes;
-    row-gap: 1.35rem;
   }
 
   .elyx-portrait {
@@ -517,6 +524,8 @@ body { font-family: var(--elyx-font); }
   .elyx-notes {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .elyx-notes > li + li { margin-block-start: var(--elyx-notes-row-gap); }
 }
 
 @media (width > 57rem) {
@@ -587,19 +596,19 @@ body { font-family: var(--elyx-font); }
 
   .elyx-detail {
     align-self: start;
+    align-items: end;
     justify-content: space-between;
-    grid-template-columns: minmax(0, calc(947.4 * var(--elyx-inline-unit))) calc(231 * var(--elyx-unit));
+    grid-template-columns: minmax(0, calc(1000 * var(--elyx-inline-unit))) calc(231 * var(--elyx-unit));
     gap: 0;
   }
 
   .elyx-notes {
     max-inline-size: none;
-    gap: calc(16.28 * var(--elyx-inline-unit));
+    column-gap: calc(24 * var(--elyx-inline-unit));
   }
 
-  .elyx-notes li { max-inline-size: calc(224.64 * var(--elyx-unit)); }
-  .elyx-notes h2 { margin-block-start: calc(21 * var(--elyx-unit)); }
-  .elyx-notes p { margin-block-start: calc(5.375 * var(--elyx-unit)); }
+  .elyx-notes > li { max-inline-size: calc(232 * var(--elyx-unit)); }
+  .elyx-notes :is(h2, p) { margin-block-start: calc(13.1875 * var(--elyx-unit)); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
