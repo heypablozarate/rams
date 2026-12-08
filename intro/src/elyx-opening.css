@@ -40,6 +40,7 @@ body { font-family: var(--elyx-font); }
 }
 
 .elyx-masthead {
+  --mast-transition: translate var(--mast-enter);
   --mast-tint: var(--stock);
   --mast-ink: var(--carbon);
   --mast-mark: var(--elyx-cover);
@@ -49,6 +50,25 @@ body { font-family: var(--elyx-font); }
   margin-block-end: calc(-1 * var(--elyx-mast-height));
   color: var(--mast-ink);
   background: var(--mast-tint);
+  translate: 0 0;
+  transition: var(--mast-transition);
+}
+
+.elyx-masthead[data-scroll-hidden="true"]:not(:has(:focus-visible)) {
+  --mast-transition: translate var(--mast-exit);
+  translate: 0 -100%;
+  pointer-events: none;
+}
+
+.elyx-masthead:has(:focus-visible) {
+  --mast-transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elyx-masthead,
+  .elyx-masthead[data-scroll-hidden="true"]:not(:has(:focus-visible)) {
+    --mast-transition: none;
+  }
 }
 
 .elyx-masthead[data-surface="cover"] {
@@ -139,10 +159,22 @@ body { font-family: var(--elyx-font); }
   filter: blur(var(--elyx-glass-blur));
 }
 
+/* Counter the masthead's travel so the sampled page stays aligned with the viewport. */
+.elyx-glass-scene {
+  position: absolute;
+  inset: var(--elyx-glass-overscan) 0;
+  translate: 0 0;
+  transition: var(--mast-transition);
+}
+
+.elyx-masthead[data-scroll-hidden="true"]:not(:has(:focus-visible)) .elyx-glass-scene {
+  translate: 0 100%;
+}
+
 .elyx-glass-section {
   position: absolute;
   inset-inline: 0;
-  inset-block-start: calc(var(--glass-section-start) + var(--glass-offset, 0px) + var(--elyx-glass-overscan) - var(--sample-shift));
+  inset-block-start: calc(var(--glass-section-start) + var(--glass-offset, 0px) - var(--sample-shift));
 }
 
 .elyx-mast-content {

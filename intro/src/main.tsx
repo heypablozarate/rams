@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import { createRoot } from 'react-dom/client';
 import './rams/styles.css';
 import SegmentedControl from './rams/components/motion-segmented-control';
+import { motionTokens } from './rams/components/motion-tokens';
 import { ComponentsPeek } from './components-peek';
 import { editionContent } from './edition-content';
 import { ElyxGlass } from './elyx-glass';
@@ -14,6 +15,11 @@ const catalog = import.meta.env.BASE_URL === '/rams/intro/'
   : 'https://lab.pablozarate.com/rams/catalog';
 const repo = 'https://github.com/heypablozarate/rams';
 const typefacePreference = 'rams-edition-typeface';
+const scrollDirectionTolerance = 4;
+const mastheadTiming = {
+  '--mast-enter': `${motionTokens.duration.standard}s cubic-bezier(${motionTokens.ease.enter.join(', ')})`,
+  '--mast-exit': `${motionTokens.duration.exit}s cubic-bezier(${motionTokens.ease.exit.join(', ')})`,
+} as CSSProperties;
 type Typeface = 'sans' | 'serif';
 const typefaceOptions = [
   { value: 'sans', label: 'sans' },
@@ -49,7 +55,32 @@ function Masthead({ sceneRef, typeface, onTypefaceChange }: {
   onTypefaceChange: (value: string) => void;
 }) {
   const [surface, setSurface] = useState<'cover' | 'ink' | 'paper'>('cover');
+  const [scrollHidden, setScrollHidden] = useState(false);
   const mastheadRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = document.scrollingElement;
+    if (!root) return;
+
+    // Ignore elastic overscroll and accumulate small deltas from the last peak or trough.
+    const position = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+    let anchor = position();
+    let hidden = false;
+    const update = () => {
+      const y = position();
+      anchor = hidden ? Math.max(anchor, y) : Math.min(anchor, y);
+      const nextHidden = y > 0 && (hidden
+        ? anchor - y < scrollDirectionTolerance
+        : y - anchor >= scrollDirectionTolerance);
+      if (nextHidden === hidden) return;
+      hidden = nextHidden;
+      anchor = y;
+      setScrollHidden(hidden);
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   useEffect(() => {
     const cover = sceneRef.current?.querySelector('#opening');
@@ -93,7 +124,8 @@ function Masthead({ sceneRef, typeface, onTypefaceChange }: {
     };
   }, [sceneRef]);
 
-  return <header ref={mastheadRef} id="masthead" className="elyx-masthead" data-surface={surface}>
+  return <header ref={mastheadRef} id="masthead" className="elyx-masthead" data-surface={surface}
+    data-scroll-hidden={scrollHidden} style={mastheadTiming}>
     <ElyxGlass mastheadRef={mastheadRef} sceneRef={sceneRef}/>
     <div className="elyx-mast-content">
       <a className="elyx-identity" href="#top">

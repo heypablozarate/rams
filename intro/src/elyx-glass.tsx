@@ -79,7 +79,7 @@ export function ElyxGlass({ mastheadRef, sceneRef }: {
 
     // Each channel samples only the sections behind the header and the blur kernel.
     const sections = Array.from(scene.querySelectorAll<HTMLElement>(':scope > main > *, :scope > footer'));
-    const windows = sample.querySelectorAll('.elyx-glass-window');
+    const samples = sample.querySelectorAll('.elyx-glass-scene');
     let geometry: { element: HTMLElement; start: number; end: number }[] = [];
     let active: typeof geometry = [];
 
@@ -91,7 +91,7 @@ export function ElyxGlass({ mastheadRef, sceneRef }: {
         end >= scrollTop - 64 && start <= scrollTop + sample.clientHeight + 64
       );
       if (next.length === active.length && next.every((section, index) => section === active[index])) return;
-      windows.forEach(clip => clip.replaceChildren(...next.map(({ element, start }) => {
+      samples.forEach(layer => layer.replaceChildren(...next.map(({ element, start }) => {
         const copy = element.cloneNode(true) as HTMLElement;
         copy.classList.add('elyx-glass-section');
         copy.removeAttribute('id');
@@ -122,20 +122,20 @@ export function ElyxGlass({ mastheadRef, sceneRef }: {
       window.removeEventListener('scroll', syncScroll);
       size.disconnect();
       delete sample.dataset.ready;
-      windows.forEach(window => window.replaceChildren());
+      samples.forEach(layer => layer.replaceChildren());
     };
   }, [usesScene, sceneRef]);
 
   if (usesScene) return <div ref={sampleRef} className="elyx-glass-sample" aria-hidden="true" inert>
     <div className="elyx-glass-band">
-      <div className="elyx-glass-window"/>
+      <div className="elyx-glass-window"><div className="elyx-glass-scene"/></div>
     </div>
     {sceneRims.map(rim => <div key={rim} className="elyx-glass-band elyx-glass-rim" data-rim={rim}>
       {channels.map(({ name, strength }) =>
         <div key={name} className="elyx-glass-plate" data-channel={name}
           style={{ '--sample-shift': `calc(var(--rim-shift) * ${strength})` } as React.CSSProperties}>
           <div className="elyx-glass-primary">
-            <div className="elyx-glass-window"/>
+            <div className="elyx-glass-window"><div className="elyx-glass-scene"/></div>
           </div>
         </div>
       )}
