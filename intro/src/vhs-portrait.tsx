@@ -90,7 +90,9 @@ export function VhsPortrait() {
     const image = photo.current;
     const canvas = artifact.current;
     if (!image?.naturalWidth || !canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const duration = parseFloat(getComputedStyle(figure).getPropertyValue('--rams-motion-emphasis-duration'));
+    const time = getComputedStyle(figure).getPropertyValue('--rams-motion-emphasis-duration').trim();
+    if (!time.endsWith('s')) return;
+    const duration = Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
     if (!Number.isFinite(duration) || duration <= 0) return;
     const context = canvas.getContext('2d');
     if (!context) return;
