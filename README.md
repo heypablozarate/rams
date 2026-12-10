@@ -1,70 +1,76 @@
 # RAMS by PabloZarate™
 
-RAMS is a design system for React. The catalog includes interactive component previews, usage and code, and guides for color, typography, shape, density, and motion. This edition uses the bundled Geist fonts.
+RAMS is a React design system distributed as source: install the components an application needs, keep their styles and usage contracts with the application, and compose them with that application's data and services. It includes foundations for color, typography, shape, density, and motion, alongside components and documented interaction rules.
 
-## Run the catalog
+Browse the public [RAMS catalog](https://lab.pablozarate.com/rams) to see the components, their examples, and the design foundations.
 
-Use Node.js 24 and npm. From the repository root, install the locked dependencies and start the development server.
+## Install RAMS in an application
+
+Start here when adding RAMS to another app. Clone the [RAMS GitHub repository](https://github.com/heypablozarate/rams) locally, then run the installer from its root. You need Node.js 22.12 or newer, and the consuming application needs React 19, TypeScript, and a build tool that supports CSS imports.
+
+```sh
+node public/rams-source/tools/install.mjs --target /path/to/your-app --items button,input,label --dry-run
+node public/rams-source/tools/install.mjs --target /path/to/your-app --items button,input,label
+```
+
+The dry run reports the files and dependency versions before changing the application. The installer copies the selected source, shared styles, guides, and usage contracts into `src/rams`; it does not install packages or overwrite a file with different bytes. Add the reported dependencies with the application's package manager, import `./rams/styles.css` once, then import the components from `./rams/components/<component>`.
+
+See the [source installation guide](public/rams-source/README.md#install) for the complete requirements, dependency plan, imports, and conflict behavior.
+
+## What to explore
+
+- The public [catalog](https://lab.pablozarate.com/rams) for interactive component examples and foundations.
+- The [source inventory](public/rams-source/rams.json) for available item IDs, dependencies, and generated usage contracts.
+- The [component and foundation guides](public/rams-source/README.md#find-a-pattern) when deciding which pattern fits an interaction.
+
+## Use the criteria with an agent
+
+RAMS gives an agent criteria to choose between similar components instead of selecting by name alone. For example, an agent implementing an export action can look up the choice between Tooltip and Popover:
+
+```sh
+node public/rams-source/tools/discover.mjs --query "tooltip or popover"
+node public/rams-source/tools/discover.mjs --item tooltip
+```
+
+The result directs a short, non-interactive explanation of an already named control to Tooltip, while a small panel containing editable settings belongs in Popover. The installer carries these contracts into `src/rams/usage`; read the canonical [Tooltip or Popover guidance](public/rams-source/docs/surfaces.md#tooltip-or-popover) and the selected component source before implementing it.
+
+## RAMS skills for coding agents
+
+Install the optional skills separately from components:
+
+```sh
+node public/rams-source/skills/install.mjs --target "/path/to/your-app"
+```
+
+The installer adds the RAMS workflow to the target project's active agent instructions. For activation-only mode, existing installations, and the available skills, see the [skills guide](public/rams-source/skills/README.md).
+
+## Develop the catalog
+
+The catalog is developed from this repository. Install the locked dependencies, then start or build the local site:
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
-## Build the static site
+To build and preview the static site instead:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-The build generates the catalog documents and source listings, checks TypeScript, and writes the static site to `dist/`. It verifies the code listings, the source package manifest, and the fonts in the finished site. A static host can serve that directory at the domain root. For deployment at a mounted path, set `RAMS_CATALOG_BASE=/rams/ npm run build` and serve the index at `/rams` with files beneath `/rams/`. Component pages use hash routes such as `/rams#/components/signature-pad`.
+`npm run build` type-checks the project, generates catalog documents and source listings, and writes the static site to `dist/`. For a mounted deployment path, use `RAMS_CATALOG_BASE=/rams/ npm run build`; component pages use hash routes such as `/rams#/components/signature-pad`.
 
-## Verify examples and usage contracts
+## Verify catalog and consumer examples
 
-After building the catalog, run `npm run docs:verify -- --negative`. The verification
-uses the source installer in a temporary React/TypeScript app with the dependencies
-reported by the installer. It checks published examples and the links, cited guides
-and generated contract content. The negative checks reject a missing import, an
-invalid variant and stale or broken usage references.
-
-Install Chromium with `node node_modules/playwright-core/cli.js install chromium`.
-Pass `--browser` to verify the installed examples in Chromium. Run
-`node scripts/check-example-browser.mjs --catalog-build dist` for the catalog
-previews. The browser report distinguishes mounting from behavior assertions.
-
-Regenerate the YAML with `node scripts/usage-contracts.mjs --write` after editing
-a source decision or guide, and rerun the build to verify the result. Open a
-family’s usage contract from its Documentation tab or use `get_component` in the
-local MCP. From a terminal, try
-`node public/rams-source/tools/discover.mjs --query 'tooltip or popover'`.
-Both options cite the Surfaces guide. Use `--item tooltip` or `--item popover`
-for the exact family contract path.
-
-## Edit the design library in Elyx
-
-Open the [`RAMS/`](RAMS/) folder as an Elyx project, then open `RAMS.elyx`. The public library uses bundled Geist fonts and includes 151 component families, 268 variants, and 1,871 registered states. The [RAMS introduction boards](RAMS/screens/rams-introduction.elyx) contain editable sans and serif compositions. See the [Elyx project guide](RAMS/README.md) for the canvas, documentation search and state boards.
-
-## Use RAMS skills
-
-Install the RAMS skills into your project with Node.js 22 or newer. From this checkout, run:
+After building, verify the published examples, source installer, guides, and generated contracts:
 
 ```sh
-node public/rams-source/skills/install.mjs --target "/path/to/app"
+npm run docs:verify -- --negative
 ```
 
-Open a new chat in the application project and ask to use RAMS. The installer sets up the project instructions for automatic selection and verification. For an existing app, use `--activate-only` to add the instructions without reinstalling. See the [skills guide](public/rams-source/skills/README.md).
-
-## Use a component
-
-Browse the [component catalog](https://lab.pablozarate.com/rams/catalog) and install selected components from this GitHub checkout:
-
-```sh
-node public/rams-source/tools/install.mjs --target /path/to/app --items button,input,label --dry-run
-node public/rams-source/tools/install.mjs --target /path/to/app --items button,input,label
-```
-
-Add the dependencies reported by the installer with your app's package manager. See the [source README](public/rams-source/README.md) for imports and requirements.
+For browser checks, install Chromium with `node node_modules/playwright-core/cli.js install chromium`, pass `--browser` to the documentation verification, and run `node scripts/check-example-browser.mjs --catalog-build dist` for the catalog previews. Regenerate contracts after editing a source decision or guide with `node scripts/usage-contracts.mjs --write`, then rebuild.
 
 ## Licenses
 
