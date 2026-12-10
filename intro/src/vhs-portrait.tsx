@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import portrait from '../../RAMS/resources/assets/rams-introduction-portrait.webp';
+import portrait from './assets/rams-introduction-portrait.webp';
 
 type Tape = { frame: HTMLCanvasElement; chroma: HTMLCanvasElement };
 
@@ -119,7 +119,7 @@ export function VhsPortrait() {
     frame.current = requestAnimationFrame(render);
   }
 
-  return <figure className="elyx-portrait"
+  return <figure className="intro-portrait"
     onPointerEnter={event => { if (event.pointerType === 'mouse') play(event.currentTarget); }}
     onPointerLeave={stop}>
     <img ref={photo} src={portrait} alt="Pablo Zárate" width="720" height="718" loading="lazy"
@@ -127,6 +127,6 @@ export function VhsPortrait() {
         const figure = event.currentTarget.parentElement;
         if (figure?.matches(':hover') && window.matchMedia('(hover: hover) and (pointer: fine)').matches) play(figure);
       }}/>
-    <canvas ref={artifact} className="elyx-vhs-artifact" aria-hidden="true" hidden/>
+    <canvas ref={artifact} className="intro-vhs-artifact" aria-hidden="true" hidden/>
   </figure>;
 }

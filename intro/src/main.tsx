@@ -5,10 +5,10 @@ import SegmentedControl from './rams/components/motion-segmented-control';
 import { motionTokens } from './rams/components/motion-tokens';
 import { ComponentsPeek } from './components-peek';
 import { editionContent } from './edition-content';
-import { ElyxGlass } from './elyx-glass';
+import { IntroGlass } from './intro-glass';
 import { VhsPortrait } from './vhs-portrait';
 import './edition.css';
-import './elyx-opening.css';
+import './intro-opening.css';
 
 const catalog = import.meta.env.BASE_URL === '/rams/intro/'
   ? '/rams/catalog'
@@ -46,7 +46,7 @@ function warmTypeface(value: string) {
 }
 
 function RamsWord({ className }: { className?: string }) {
-  return <strong className={className}><span className="elyx-ot-alternate">R</span>AMS</strong>;
+  return <strong className={className}><span className="intro-ot-alternate">R</span>AMS</strong>;
 }
 
 function Masthead({ sceneRef, typeface, onTypefaceChange }: {
@@ -124,36 +124,36 @@ function Masthead({ sceneRef, typeface, onTypefaceChange }: {
     };
   }, [sceneRef]);
 
-  return <header ref={mastheadRef} id="masthead" className="elyx-masthead" data-surface={surface}
+  return <header ref={mastheadRef} id="masthead" className="intro-masthead" data-surface={surface}
     data-scroll-hidden={scrollHidden} style={mastheadTiming}>
-    <ElyxGlass mastheadRef={mastheadRef} sceneRef={sceneRef}/>
-    <div className="elyx-mast-content">
-      <a className="elyx-identity" href="#top">
-        <RamsWord/>{' '}<span>by</span>{' '}<strong>PabloZarate<span className="elyx-trademark">™</span></strong>
+    <IntroGlass mastheadRef={mastheadRef} sceneRef={sceneRef}/>
+    <div className="intro-mast-content">
+      <a className="intro-identity" href="#top">
+        <RamsWord/>{' '}<span>by</span>{' '}<strong>PabloZarate<span className="intro-trademark">™</span></strong>
       </a>
-      <SegmentedControl className="elyx-typeface-picker" label="Typeface"
+      <SegmentedControl className="intro-typeface-picker" label="Typeface"
         options={typefaceOptions} value={typeface} onValueChange={onTypefaceChange} onOptionIntent={warmTypeface}/>
     </div>
   </header>;
 }
 function Opening() {
-  return <div id="opening" className="elyx-opening">
-    <section className="elyx-hero wrap" aria-labelledby="title">
+  return <div id="opening" className="intro-opening">
+    <section className="intro-hero wrap" aria-labelledby="title">
       <h1 id="title">
         make<br/>
-        beautiful <span className="elyx-ot-th">th</span>ings —{' '}<br className="elyx-desktop-break"/>
-        make thin<span className="elyx-ot-no-kern">g</span>s to be{' '}<br className="elyx-desktop-break"/>
-        used — <span className="elyx-hero-eliminate">eliminate</span>{' '}<br className="elyx-desktop-break"/>
-        ever<span className="elyx-ot-alternate">y</span>thin<span className="elyx-ot-standard">g</span>{' '}
-        <span className="elyx-ot-standard">t</span>hat <span className="elyx-ot-is">i</span>s{' '}<br className="elyx-desktop-break"/>
-        <span className="elyx-last-line"><span className="elyx-ot-standard">u</span>nnecess<span className="elyx-ot-standard">ar</span><span className="elyx-ot-alternate">y</span>.</span>
+        beautiful <span className="intro-ot-th">th</span>ings —{' '}<br className="intro-desktop-break"/>
+        make thin<span className="intro-ot-no-kern">g</span>s to be{' '}<br className="intro-desktop-break"/>
+        used — <span className="intro-hero-eliminate">eliminate</span>{' '}<br className="intro-desktop-break"/>
+        ever<span className="intro-ot-alternate">y</span>thin<span className="intro-ot-standard">g</span>{' '}
+        <span className="intro-ot-standard">t</span>hat <span className="intro-ot-is">i</span>s{' '}<br className="intro-desktop-break"/>
+        <span className="intro-last-line"><span className="intro-ot-standard">u</span>nnecess<span className="intro-ot-standard">ar</span><span className="intro-ot-alternate">y</span>.</span>
       </h1>
-      <div className="elyx-rail">
-        <p>Introducing <RamsWord/>. The{' '}<br className="elyx-desktop-break"/>
-          official Design Language{' '}<br className="elyx-desktop-break"/>
+      <div className="intro-rail">
+        <p>Introducing <RamsWord/>. The{' '}<br className="intro-desktop-break"/>
+          official Design Language{' '}<br className="intro-desktop-break"/>
           of <strong>PabloZarate™</strong></p>
-        <p>Built on the modernist{' '}<br className="elyx-desktop-break"/>
-          ethos and influenced by{' '}<br className="elyx-desktop-break"/>
+        <p>Built on the modernist{' '}<br className="intro-desktop-break"/>
+          ethos and influenced by{' '}<br className="intro-desktop-break"/>
           Dieter Rams.</p>
       </div>
     </section>
@@ -168,26 +168,26 @@ const introductionNotes = [
 ] as const;
 
 function Introduction() {
-  return <section id="introduction" className="elyx-intro" aria-label="About Pablo Zárate and RAMS">
-    <div className="wrap elyx-spread">
-      <p className="elyx-prose">
-        Pablo Zárate (a.k.a. <strong>PabloZarate<span className="elyx-rams">™</span></strong>) is a{' '}<br className="elyx-desktop-break"/>
-        designer and author from Buenos Aires,{' '}<br className="elyx-desktop-break"/>
-        Argentina. <RamsWord className="elyx-rams"/> is his design system. It is{' '}<br className="elyx-desktop-break"/>
-        inspired by the modernist way of thinking{' '}<br className="elyx-desktop-break"/>
-        and the International Design Style, better{' '}<br className="elyx-desktop-break"/>
+  return <section id="introduction" className="intro-intro" aria-label="About Pablo Zárate and RAMS">
+    <div className="wrap intro-spread">
+      <p className="intro-prose">
+        Pablo Zárate (a.k.a. <strong>PabloZarate<span className="intro-rams">™</span></strong>) is a{' '}<br className="intro-desktop-break"/>
+        designer and author from Buenos Aires,{' '}<br className="intro-desktop-break"/>
+        Argentina. <RamsWord className="intro-rams"/> is his design system. It is{' '}<br className="intro-desktop-break"/>
+        inspired by the modernist way of thinking{' '}<br className="intro-desktop-break"/>
+        and the International Design Style, better{' '}<br className="intro-desktop-break"/>
         known as Swiss Style.
       </p>
-      <div className="elyx-detail">
-        <ol className="elyx-notes" role="list">
+      <div className="intro-detail">
+        <ol className="intro-notes" role="list">
           {introductionNotes.map(([title, body], index) => <li key={title}>
-            <span className="elyx-numeral" aria-hidden="true">{index + 1}</span><h2>{title}</h2><p>{body}</p>
+            <span className="intro-numeral" aria-hidden="true">{index + 1}</span><h2>{title}</h2><p>{body}</p>
           </li>)}
         </ol>
         <VhsPortrait/>
       </div>
-      <div className="elyx-aside">
-        <div className="elyx-aside-copy">
+      <div className="intro-aside">
+        <div className="intro-aside-copy">
           <p>What's the difference between God and Pablo Zárate?</p>
           <p>God doesn't think he is Pablo Zárate.</p>
         </div>

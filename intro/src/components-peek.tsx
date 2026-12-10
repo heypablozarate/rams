@@ -24,7 +24,7 @@ const inks = [
 ];
 const earthDayPrints = editionContent.posters.filter(({ src }) => src.includes('/earthday-')).length;
 const printCollections = [
-  { key: 'studio', label: 'Studio prints', value: editionContent.posters.length - earthDayPrints, color: 'var(--elyx-cover)' },
+  { key: 'studio', label: 'Studio prints', value: editionContent.posters.length - earthDayPrints, color: 'var(--intro-cover)' },
   { key: 'earth-day', label: 'Earth Day', value: earthDayPrints, color: 'var(--carbon)' },
 ];
 const trackingMarks = [
