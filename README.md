@@ -36,6 +36,8 @@ The result directs a short, non-interactive explanation of an already named cont
 
 ## RAMS skills for coding agents
 
+Use [RAMS Design Evals](public/rams-source/skills/rams-design-evals/SKILL.md) to evaluate a flow against a brief or compare two implementations. Ask “Evaluate the checkout with RAMS Design Evals. Verify recovery after a failed submission and cite evidence for each finding.”
+
 Install the optional skills separately from components:
 
 ```sh

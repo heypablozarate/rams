@@ -29,6 +29,7 @@ const sdk = json("/rams-source/rams.json");
 const expectedSkills = [
   "skills/README.md",
   "skills/install.mjs",
+  "skills/rams-design-evals/SKILL.md",
   "skills/rams-implement/SKILL.md",
   "skills/rams-interface-review/SKILL.md",
   "skills/rams-learn-criteria/SKILL.md",

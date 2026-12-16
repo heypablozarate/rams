@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 const start = "<!-- RAMS AGENT START -->";
 const end = "<!-- RAMS AGENT END -->";
+const evaluation = "For RAMS Design Evals, brief-based audits or A/B evaluations, read `.agents/skills/rams-design-evals/SKILL.md` when present. Report evidence and untested criteria. Only edit the product if requested.";
 const instructions = [
   "When a task asks to use RAMS (including “usá RAMS”) or changes an existing RAMS view, apply the RAMS implementation workflow before editing.",
   "Inspect the project profile, current RAMS imports and shared style entry. Read `src/rams/AGENTS.md` and `src/rams/installation.json` when present. Respect any explicit RAMS Personal instructions.",
@@ -21,23 +22,27 @@ export function planAgentEntry(project) {
   if (previous && !Buffer.from(text).equals(previous)) throw Error("Agent instructions must use UTF-8: " + path);
 
   const newline = text.includes("\r\n") ? "\r\n" : "\n";
-  const block = [start, ...instructions, end].join(newline);
+  const legacy = [start, ...instructions, end].join(newline);
+  const block = [start, evaluation, ...instructions, end].join(newline);
   const first = text.indexOf(start);
   const last = text.indexOf(end);
+  let content;
   if (first !== -1 || last !== -1) {
+    const managed = text.slice(first, last + end.length);
     if (first < 0 || last < first || text.indexOf(start, first + 1) !== -1 || text.indexOf(end, last + 1) !== -1
-      || text.slice(first, last + end.length) !== block) {
+      || (managed !== block && managed !== legacy)) {
       throw Error("Managed RAMS instructions differ. Preserve the file and review the block: " + path);
     }
-    return { path, action: "keep", apply: () => {} };
+    if (managed === block) return { path, action: "keep", apply: () => {} };
+    content = text.slice(0, first) + block + text.slice(last + end.length);
+  } else {
+    const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
+    const original = text.slice(bom.length);
+    content = bom + block + newline + (original ? newline + original : "");
   }
-
-  const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
-  const original = text.slice(bom.length);
-  const content = bom + block + newline + (original ? newline + original : "");
   return {
     path,
-    action: previous ? "add" : "create",
+    action: first !== -1 ? "update" : previous ? "add" : "create",
     apply: () => {
       if (previous) {
         if (!lstatSync(destination).isFile() || !readFileSync(destination).equals(previous)) {

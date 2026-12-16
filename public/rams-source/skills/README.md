@@ -32,6 +32,7 @@ does not load them automatically.
 | Skill | Use it to |
 | --- | --- |
 | [rams-implement](rams-implement/SKILL.md) | Implement or fix a RAMS consumer with the exact components, rules, and checks for the task. |
+| [rams-design-evals](rams-design-evals/SKILL.md) | Evaluate a task against a brief or compare two implementations with evidence per criterion. |
 | [rams-interface-review](rams-interface-review/SKILL.md) | Compare action hierarchy, controls, and interface copy in a real view. |
 | [rams-preview-stress-test](rams-preview-stress-test/SKILL.md) | Test reachable edge cases, reflow, focus, and recovery. |
 | [rams-motion-review](rams-motion-review/SKILL.md) | Decide whether a transition helps and coordinate its parts. |
@@ -39,5 +40,19 @@ does not load them automatically.
 | [rams-touch-interaction](rams-touch-interaction/SKILL.md) | Check gestures, native scrolling, and mobile viewport behavior. |
 | [rams-motion-performance](rams-motion-performance/SKILL.md) | Diagnose a slow response or dropped frames in the consuming application. |
 | [rams-learn-criteria](rams-learn-criteria/SKILL.md) | Turn a specific design correction into a scoped project rule. |
+
+## Run a design evaluation
+
+After installation, ask the agent working in your app:
+
+> Use RAMS Design Evals to evaluate saving an address on mobile and desktop. Reopen the record to verify persistence. Check recovery after a failed save. Report evidence and untested paths without editing the app.
+
+For a comparison, supply the same brief and starting data for both builds:
+
+> Compare A and B with RAMS Design Evals. Identify regressions, explain the tradeoffs and give me a retest for each blocking issue.
+
+The skill uses the current agent and available browser or project tooling. It needs no dedicated server or API key. Screenshots support visual judgments only. An overall pass rate cannot override a broken task. Run the full skills installer to add the skill to older installations. The activation-only option updates instructions without copying skills.
+
+The separation of browser measurements and design judgment is inspired by [Doop Design Evals](https://github.com/doop-design/design-evals).
 
 RAMS adaptations draw on [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Jakub Krehel's interface review](https://github.com/jakubkrehel/skills), and [Impeccable](https://github.com/pbakaus/impeccable). Use the components, tokens, and design authority of the application you are working in.
