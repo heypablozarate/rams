@@ -41,6 +41,22 @@ En composición aplicá `rams-interface-review`. Se admite cero o una primaria p
 
 Usá `rams-preview-stress-test` para límites, `rams-touch-interaction` para gestos y `rams-motion-review` para transiciones. Ante demoras medibles consultá `rams-motion-performance`. Conservá los identificadores, verificaciones y excepciones de la guía de movimiento instalada. Para alternativas usá `rams-prototype` si corresponde. No infieras conformidad de accesibilidad ni de todo el catálogo a partir de una muestra.
 
+### Caso: componente oficial y tokens activos
+
+Usá este caso cuando el brief exige la versión publicada de RAMS. Empezá por el `Button` primario (variante `default`) y anotá la ruta, el estado y el tema que probaste.
+
+1. **Origen.** Seguí el botón que se renderiza hasta el export oficial, incluso si pasa por un wrapper. Contrastá el archivo instalado con la versión fijada en el recibo. Una clase de RAMS, un import sin uso o un botón nativo que se ve igual no cuentan.
+2. **Respuesta.** En un entorno aislado, con el botón en reposo, cambiá temporalmente el token que controla su fondo (por ejemplo, `--primary` si es el que aplica el perfil). Medí el color calculado antes y después. Debe cambiar al nuevo valor. Revisá si hay un color fijo o un estilo local que pisa el token. Restaurá el valor al terminar; no cambies producción.
+
+| Caso de control | Export oficial | Cambia con el token | Veredicto |
+| --- | --- | --- | --- |
+| Button oficial con su estilo intacto | Sí | Sí | `pass` |
+| Button oficial con fondo fijo local | Sí | No | `fail` |
+| Copia nativa con fondo fijo | No | No | `fail` |
+| Copia nativa que usa el token | No | Sí | `fail` |
+
+Si solo hay una captura o falta una de las dos evidencias, marcá el criterio `not-tested` salvo que ya hayas comprobado un incumplimiento. Una personalización documentada que use los tokens sigue siendo válida. El resultado cubre el control y el estado probados, no toda la pantalla.
+
 ## 3. Emití un veredicto reproducible
 
 Registrá un resultado por criterio, caso, estado y perfil. Agrupá resultados idénticos si conservás su alcance.

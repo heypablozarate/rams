@@ -80,6 +80,13 @@ test("skills install together and preserve an existing, locally edited skill", (
       readFileSync(join(source, "skills", relative)),
     );
   }
+  const evalSkill = readFileSync(join(destination, "rams-design-evals", "SKILL.md"), "utf8");
+  assert.match(evalSkill, /Caso: componente oficial y tokens activos/);
+  assert.match(evalSkill, /Button oficial con su estilo intacto \| Sí \| Sí \| `pass`/);
+  assert.match(evalSkill, /Button oficial con fondo fijo local \| Sí \| No \| `fail`/);
+  assert.match(evalSkill, /Copia nativa que usa el token \| No \| Sí \| `fail`/);
+  assert.match(evalSkill, /solo hay una captura.*`not-tested`/);
+
   const second = install();
   assert.equal(second.status, 0, second.stderr);
   assert.match(second.stdout, /0 installed, 9 already present/);
