@@ -1,84 +1,85 @@
 ---
 name: rams-design-evals
-description: Evaluá una pantalla o flujo contra un brief y los criterios de RAMS. Usá esta skill para Design Evals, auditorías con evidencia y comparaciones de versiones, prompts o modelos. Sirve con una app, código o capturas, con alcance explícito.
+description: Evaluate a screen or flow against a brief and RAMS design criteria. Use this skill for design evaluations, evidence-based audits, and comparisons of versions, prompts, or models. Works with an app, source code, or screenshots when the scope is explicit.
 ---
 
 # RAMS Design Evals
 
-Respondé primero qué puede lograr la persona, qué se lo impide y cómo lo comprobaste. Usá el agente actual y las herramientas disponibles. Evaluar por sí solo no autoriza modificar el producto, enviar información a otros servicios ni ejecutar acciones reales irreversibles.
+Start with what the person can accomplish, what gets in their way, and how you verified it. Use the current agent and available tools. An evaluation alone does not authorize product changes, sharing information with other services, or performing real actions that cannot be undone.
 
-## 1. Fijá el caso antes de juzgar
+## 1. Define the case before evaluating
 
-Leé el brief, las reglas del proyecto, el perfil y, si existen, `src/rams/AGENTS.md`, `src/rams/installation.json`, los contratos de uso, las guías y los estilos instalados. Verificá las implementaciones reales. Una adaptación autorizada del proyecto tiene prioridad sobre un valor por defecto.
+Read the brief, project rules, profile, and, where available, `src/rams/AGENTS.md`, `src/rams/installation.json`, usage contracts, guides, and installed styles. Verify the actual implementations. An authorized project adaptation takes precedence over a default.
 
-Escribí una ficha breve por tarea. Conservá la misma ficha para volver a medir.
+Write a brief case sheet for each task and reuse it when retesting.
 
-- **Caso y versión**. Identificador, objetivo de la persona, ruta, datos iniciales y restricciones. Si falta el brief, explicitá la tarea inferida. Preguntá sólo si dos interpretaciones cambiarían el veredicto.
-- **Recorrido**. Estado inicial, acción, cambio esperado, señal independiente de éxito, error y recuperación aplicables. Definí qué resultado invalidaría la solución.
-- **Condiciones**. Build, dispositivo o viewport, tema, densidad, tamaño de texto, movimiento y método de entrada. Elegí perfiles según el riesgo. Sin indicaciones, empezá por móvil y escritorio, y probá el ancho donde compiten los controles.
-- **Evidencia disponible**. Separá código, imagen, medición del navegador e interacción observada. Con sólo una captura podés juzgar composición visible. Dejá ejecución, persistencia, teclado y transiciones sin probar.
+- **Case and version.** Record the ID, user goal, route, starting data, and constraints. If there is no brief, state the task you inferred. Ask only if two plausible interpretations would change the verdict.
+- **Flow.** Record the starting state, action, expected change, independent evidence of success, and relevant error and recovery steps. Define what would invalidate the solution.
+- **Conditions.** Record the build, device or viewport, theme, density, text size, motion settings, and input method. Choose profiles based on risk. Unless instructed otherwise, start on mobile and desktop and test the width at which controls compete for space.
+- **Available evidence.** Distinguish source code, images, browser measurements, and observed interactions. A screenshot can establish visible composition. It cannot establish behavior, persistence, keyboard interaction, or transitions.
 
-## 2. Medí y después juzgá
+## 2. Measure, then evaluate
 
-Usá las guías hermanas instaladas según la tarea. Leelas directamente. Si falta alguna, aplicá los criterios siguientes y declaralo cuando limite la conclusión.
+Use the installed companion guides that apply to the task. Read them directly. If a guide is missing, apply the criteria below and say when the missing guide limits the conclusion.
 
-Primero anotá observaciones reproducibles. Si hay navegador, usá la vista real y sus datos de prueba. Registrá estado inicial, cambio, resultado y recuperación. Contrastá texto visible, geometría, foco, árbol accesible y datos antes y después. Un callback o un aviso de éxito por sí solos no prueban el resultado. En un servicio simulado limitá la conclusión al estado local.
+Start with reproducible observations. If a browser is available, use the actual view with test data. Record the starting state, change, result, and recovery. Compare visible text, geometry, focus, the accessibility tree, and data before and after. A callback or success message alone does not prove the result. When the service is mocked, limit conclusions to local state.
 
-Después evaluá cada dimensión con la pregunta correspondiente. Distinguí incumplimiento de una regla, obstáculo observado e hipótesis de diseño. Para cada juicio citá una señal concreta y su consecuencia para esa tarea. No atribuyas conductas a usuarios que no observaste.
+Then evaluate each dimension using the corresponding question. Distinguish a rule violation, an observed obstacle, and a design hypothesis. Cite a concrete observation and its consequence for the task for each judgment. Do not attribute behavior to users you did not observe.
 
-| Dimensión | Qué comprobar | Criterio de diseño |
+| Dimension | What to check | Design question |
 | --- | --- | --- |
-| Fundamentos | Compará roles semánticos, pares de color, fuente efectivamente cargada o fallback, escala, espaciado y radios con la autoridad instalada. | ¿La jerarquía se mantiene al cambiar de tema o ampliar texto? |
-| Composición | Contá candidatas primarias en la vista completa y revisá su peso visual, incluso enlaces, acciones fijas, deshabilitadas y en carga. | ¿El primer elemento que reclama atención corresponde al próximo paso? |
-| Interacción | Recorré inicio, resultado, interrupción, error y reintento alcanzables. Comprobá el dato afectado y la conservación del trabajo. | ¿Se entiende cómo avanzar, corregir o volver sin repetir trabajo? |
-| Movimiento | Verificá el rol, el destino final ante cambios rápidos y la preferencia de movimiento reducido durante la interacción. | ¿Ayuda a seguir el cambio sin demorar la tarea? |
-| Contenido | Contrastá etiquetas, instrucciones, errores y confirmaciones con la acción, el objeto y el alcance real del servicio. | ¿La persona dispone de la información necesaria justo antes de decidir? |
-| Accesibilidad | Revisá nombres y estados accesibles, recorrido por teclado, foco visible y restaurado, anuncios y contraste medible. | ¿Se conserva la información sin depender sólo del color, el gesto o el movimiento? |
-| Adaptación | Medí desborde del documento y recortes locales. Revisá texto largo, zoom, controles fijos y teclado virtual cuando corresponda. | ¿Se mantienen próximas las acciones y los datos que afectan? |
-| Criterio de diseño | Contrastá la decisión principal con el objetivo, las restricciones y una alternativa concreta más simple. | ¿Qué error, esfuerzo o incertidumbre evita la elección actual? Si la evidencia no alcanza, proponé una prueba discriminante. |
+| Foundations | Compare semantic roles, color pairings, the font actually loaded or its fallback, scale, spacing, and corner radii against the installed source of truth. | Does the hierarchy hold when the theme changes or text gets larger? |
+| Composition | Count potential primary actions across the full view and check their visual weight. Include links and fixed, disabled, or loading actions. | Does the element that draws attention first match the next step? |
+| Interaction | Test the start, outcome, interruptions, errors, and retries you can reach. Verify what data changed and whether the work was preserved. | Is it clear how to proceed, correct something, or go back without repeating work? |
+| Motion | Verify its role, where it settles after rapid changes, and the effect of reduced-motion preferences during the interaction. | Does it help people follow the change without delaying the task? |
+| Content | Compare labels, instructions, errors, and confirmations with the action, its subject, and what the service actually does. | Does the person have the information they need at the point of decision? |
+| Accessibility | Check accessible names and states, keyboard navigation, visible and restored focus, announcements, and measurable contrast. | Does the information remain available without relying solely on color, gesture, or motion? |
+| Adaptation | Measure document overflow and local clipping. Check long text, zoom, fixed controls, and the on-screen keyboard where relevant. | Do actions stay close to the data they affect? |
+| Design judgment | Compare the main decision against the goal, constraints, and a specific, simpler alternative. | What error, effort, or uncertainty does this choice avoid? If the evidence is insufficient, propose a test that would tell the alternatives apart. |
 
-En composición aplicá `rams-interface-review`. Se admite cero o una primaria por vista, contando encabezado, contenido, pie, scroll y overlays no modales. Sólo el modal superior con fondo inerte tiene ámbito propio. Repetí la revisión al cerrar. Una tarjeta no abre otro ámbito. Un selector DOM sólo identifica candidatas.
+For composition, apply `rams-interface-review`. Allow zero or one primary action per view, including the header, content, footer, scrollable areas, and non-modal overlays. Only the topmost modal with an inert background gets its own scope. Review again when it closes. A card does not get a separate scope. A DOM selector only identifies candidates.
 
-Usá `rams-preview-stress-test` para límites, `rams-touch-interaction` para gestos y `rams-motion-review` para transiciones. Ante demoras medibles consultá `rams-motion-performance`. Conservá los identificadores, verificaciones y excepciones de la guía de movimiento instalada. Para alternativas usá `rams-prototype` si corresponde. No infieras conformidad de accesibilidad ni de todo el catálogo a partir de una muestra.
+Use `rams-preview-stress-test` for edge cases, `rams-touch-interaction` for gestures, and `rams-motion-review` for transitions. For measurable delays, consult `rams-motion-performance`. Keep the IDs, checks, and exceptions from the installed motion guide. Use `rams-prototype` for alternatives when applicable. Do not infer accessibility compliance or coverage of the full catalog from a sample.
 
-### Caso: componente oficial y tokens activos
+<a id="caso-componente-oficial-y-tokens-activos"></a>
+### Case: official component and live tokens
 
-Usá este caso cuando el brief exige la versión publicada de RAMS. Empezá por el `Button` primario (variante `default`) y anotá la ruta, el estado y el tema que probaste.
+Use this case when the brief requires published RAMS. Start with the primary `Button` (`default` variant) and record the route, state, and theme tested.
 
-1. **Origen.** Seguí el botón que se renderiza hasta el export oficial, incluso si pasa por un wrapper. Contrastá el archivo instalado con la versión fijada en el recibo. Una clase de RAMS, un import sin uso o un botón nativo que se ve igual no cuentan.
-2. **Respuesta.** En un entorno aislado, con el botón en reposo, cambiá temporalmente el token que controla su fondo (por ejemplo, `--primary` si es el que aplica el perfil). Medí el color calculado antes y después. Debe cambiar al nuevo valor. Revisá si hay un color fijo o un estilo local que pisa el token. Restaurá el valor al terminar; no cambies producción.
+1. **Provenance.** Trace the rendered button back to the official export, including through wrappers. Compare the installed file with the release pinned in the installation receipt. A RAMS class name, an unused import, or a matching native button does not count.
+2. **Token response.** In an isolated environment, with the button at rest, temporarily change the token that controls its background (for example, `--primary` if the active profile uses it). Compare the computed background color before and after. It should resolve to the new value. Check for a hard-coded color or local style overriding the token. Restore the original value afterward; do not change production.
 
-| Caso de control | Export oficial | Cambia con el token | Veredicto |
+| Control case | Official export | Responds to token change | Verdict |
 | --- | --- | --- | --- |
-| Button oficial con su estilo intacto | Sí | Sí | `pass` |
-| Button oficial con fondo fijo local | Sí | No | `fail` |
-| Copia nativa con fondo fijo | No | No | `fail` |
-| Copia nativa que usa el token | No | Sí | `fail` |
+| Official Button with its styles intact | Yes | Yes | `pass` |
+| Official Button with a hard-coded local background | Yes | No | `fail` |
+| Native copy with a hard-coded background | No | No | `fail` |
+| Native copy that uses the token | No | Yes | `fail` |
 
-Si solo hay una captura o falta una de las dos evidencias, marcá el criterio `not-tested` salvo que ya hayas comprobado un incumplimiento. Una personalización documentada que use los tokens sigue siendo válida. El resultado cubre el control y el estado probados, no toda la pantalla.
+If only a screenshot is available or one of the checks lacks evidence, mark the criterion `not-tested` unless a violation has already been verified. Documented, token-driven customization is valid. The result applies to the control and state tested, not the entire screen.
 
-## 3. Emití un veredicto reproducible
+## 3. Give a reproducible verdict
 
-Registrá un resultado por criterio, caso, estado y perfil. Agrupá resultados idénticos si conservás su alcance.
+Record the result for each criterion, case, state, and profile. Group identical results only if their scope remains clear.
 
-- `pass` requiere evidencia directa del resultado esperado.
-- `fail` requiere una diferencia observada y su consecuencia. Si falla un paso, marcá los pasos dependientes no alcanzados como `not-tested`.
-- `not-tested` indica evidencia insuficiente, bloqueo del entorno o hipótesis sin verificar. Decí qué prueba falta.
-- `not-applicable` requiere justificar por qué el criterio queda fuera del caso.
+- `pass` requires direct evidence of the expected result.
+- `fail` requires an observed discrepancy and its consequence. When a step fails, mark dependent steps you could not reach as `not-tested`.
+- `not-tested` means insufficient evidence, an environment blocker, or an unverified hypothesis. Say what test is missing.
+- `not-applicable` requires a reason the criterion falls outside the case.
 
-Priorizá como **crítico** un bloqueo, pérdida de trabajo, resultado engañoso o exclusión de una vía necesaria. **Mayor** indica fricción relevante o incumplimiento verificable con alternativa disponible. **Menor** indica un defecto localizado sin impacto sustancial en la tarea. Separá la gravedad de la obligatoriedad de la regla.
+Use **critical** for a blocker, loss of work, misleading outcome, or exclusion from a necessary path. Use **major** for significant friction or a verifiable violation with an available alternative. Use **minor** for a localized issue that does not materially affect the task. Keep severity separate from whether a rule is mandatory.
 
-Una falla crítica o de una regla obligatoria bloquea la aceptación. Si falta verificar un requisito, el dictamen queda pendiente salvo que ya esté bloqueado. Con los requisitos cubiertos, informá los hallazgos restantes. No promedies dimensiones ni asignes un puntaje global.
+A critical failure or a violation of a mandatory rule blocks acceptance. If a requirement is unverified, the verdict remains pending unless acceptance is already blocked. Once the requirements are covered, report any remaining findings. Do not average the dimensions or assign an overall score.
 
-## 4. Compará y entregá
+## 4. Compare and report
 
-Para A/B mantené constantes brief, datos, perfiles y criterios. Ocultá la autoría cuando sea posible. Evaluá cada alternativa por separado antes de comparar. Si comparás prompts o modelos, registrá versión, condiciones y repeticiones disponibles. Una muestra describe esa salida. Si cambió el entorno, aislá la diferencia o dejá esa comparación pendiente.
+For A/B comparisons, keep the brief, data, profiles, and criteria constant. Hide authorship when possible. Evaluate each alternative independently before comparing. For prompt or model comparisons, record the version, conditions, and available repetitions. One sample describes only that output. If the environment changed, isolate the difference or leave the comparison pending.
 
-Entregá en el idioma del pedido, en este orden:
+Report in the language of the request, in this order:
 
-1. Dictamen por tarea y motivo principal. En A/B indicá mejoras, regresiones, empates y evidencia faltante. Recomendá una opción sólo si la diferencia relevante está respaldada.
-2. Cobertura de las ocho dimensiones con estados y referencias verificables a capturas, mediciones, rutas o pasos reproducibles. Mantené separados resultados medidos y juicio de diseño.
-3. Hallazgos ordenados por gravedad. Para cada uno indicá caso, perfil, estado, regla o expectativa, observación, impacto, ajuste mínimo y prueba de aceptación.
-4. Límites y próxima comprobación. Si se pide JSON, conservá los mismos campos y estados. No inventes enlaces, mediciones ni resultados.
+1. Verdict per task and the main reason. For A/B comparisons, report improvements, regressions, ties, and missing evidence. Recommend an option only when the relevant difference is supported.
+2. Coverage of all eight dimensions, with status and verifiable references to screenshots, measurements, routes, or reproducible steps. Separate measured results from design judgment.
+3. Findings in order of severity. For each, give the case, profile, state, rule or expectation, observation, impact, smallest useful change, and acceptance test.
+4. Limits and the next check. If JSON is requested, keep the same fields and status values. Do not invent links, measurements, or results.
 
-**Ejemplo hipotético**. Al guardar una dirección aparece “Guardado”, pero al reabrir la misma ficha vuelve el valor anterior. Si el brief exige persistencia y se verificó el mismo registro, interacción y contenido fallan. Es crítico por confirmación engañosa. Volvé a probar tras guardar, salir y reabrir. Con sólo la captura del aviso, la persistencia queda `not-tested`.
+**Hypothetical example.** After editing an address, a message says “Saved,” but reopening the same record brings back the old value. If the brief requires persistence and you verified the same record, interaction and content fail. This is critical because the confirmation is misleading. Retest by saving, leaving, and reopening. With only a screenshot of the message, persistence is `not-tested`.
