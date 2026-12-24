@@ -72,3 +72,24 @@ test("the MCP resolves the same decision and contract as the CLI", () => {
   assert.deepEqual(component.usageContract, discover("--item", "popover").usageContract);
   assert.ok(component.guide.markdown.includes('id="tooltip-or-popover"'));
 });
+
+test("mandatory interface quality travels with every RAMS contract and discovery result", () => {
+  const path = "docs/interface-quality.md";
+  assert.ok(manifest.coreFiles.includes(path));
+  const guide = read(path);
+  const ids = [...guide.matchAll(/^\| (IQ-\d{2}) \|/gm)].map(match => match[1]);
+  assert.deepEqual(ids, Array.from({ length: 10 }, (_, i) => `IQ-${String(i + 1).padStart(2, "0")}`));
+  assert.match(guide, /mandatory failures block acceptance/);
+  assert.match(read("AGENTS.md"), /\[interface quality requirements\]\(docs\/interface-quality.md\)/);
+  for (const item of Object.values(items)) assert.match(read(item.usageContract), /docs\/interface-quality\.md/);
+  const discovery = discover("--item", "button");
+  assert.ok(discovery.sharedRules.includes(path));
+  const request = (id, method, params) => ({ jsonrpc: "2.0", id, method, params });
+  const requests = [request(1,"initialize",{ protocolVersion:"2025-11-25",capabilities:{},clientInfo:{ name:"quality-test",version:"1" }}),{jsonrpc:"2.0",method:"notifications/initialized"},request(2,"tools/call",{name:"get_guidelines",arguments:{topic:"composition"}}),request(3,"tools/call",{name:"get_guidelines",arguments:{topic:"interface-quality"}})];
+  const replies = new Map(execFileSync(process.execPath,[join(sdk,"tools/mcp.mjs")],{input:requests.map(row=>JSON.stringify(row)).join("\n")+"\n",encoding:"utf8",timeout:15000}).trim().split("\n").map(line=>JSON.parse(line)).map(row=>[row.id,row.result]));
+  for (const id of [2,3]) {
+    assert.equal(replies.get(id).isError, undefined);
+    const result = JSON.parse(replies.get(id).content[0].text);
+    assert.equal(result.guides.find(entry=>entry.path===path).markdown,guide);
+  }
+});

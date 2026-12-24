@@ -10,7 +10,8 @@ const entry = fileURLToPath(new URL("./discover.mjs", import.meta.url));
 const manifest = JSON.parse(readFileSync(join(root, "rams.json"), "utf8"));
 const protocols = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const guides = new Map([
-  ["composition", ["AGENTS.md", "docs/foundations.md"]],
+  ["composition", ["AGENTS.md", "docs/foundations.md", "docs/interface-quality.md"]],
+  ["interface-quality", ["docs/interface-quality.md"]],
   ["foundations", ["docs/foundations.md"]],
   ["motion", ["docs/foundations.md"]],
 ]);
@@ -66,7 +67,7 @@ const tools = [
   },
   {
     name: "get_guidelines",
-    description: "Read composition before implementing RAMS in an app. It covers installed source, component choices, primary action scope and verification. Foundations and motion are available for focused lookups.",
+    description: "Read composition before implementing RAMS in an app. It covers installed source, component choices, primary action scope, mandatory interface quality and verification. Foundations, interface-quality and motion are available for focused lookups.",
     key: "topic",
     schema: { type: "string", enum: [...guides.keys()] },
     run: (topic) => ({

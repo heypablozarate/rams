@@ -1,5 +1,12 @@
 # Changelog
 
+## RAMS UI Research
+
+- Research interface decisions with verifiable evidence and actual RAMS contracts.
+- Connect the research brief to prototyping, implementation, and Design Evals.
+- Install the skill with the existing workflow; preserve previous managed instructions and local edits.
+- Publish ten mandatory interface quality requirements in core guidance, discovery, and usage contracts; each includes review evidence and applicable boundaries.
+
 ## Catalog verification and usage contracts
 
 - Generate a YAML contract per component family, with item IDs, variant guidance,

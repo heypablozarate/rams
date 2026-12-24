@@ -31,6 +31,7 @@ does not load them automatically.
 
 | Skill | Use it to |
 | --- | --- |
+| [rams-ui-research](rams-ui-research/SKILL.md) | Benchmark a real interaction before building, resolve RAMS patterns and define a verifiable acceptance case. |
 | [rams-implement](rams-implement/SKILL.md) | Implement or fix a RAMS consumer with the exact components, rules, and checks for the task. |
 | [rams-design-evals](rams-design-evals/SKILL.md) | Evaluate a task against a brief or compare two implementations with evidence per criterion. |
 | [rams-interface-review](rams-interface-review/SKILL.md) | Compare action hierarchy, controls, and interface copy in a real view. |
@@ -40,6 +41,12 @@ does not load them automatically.
 | [rams-touch-interaction](rams-touch-interaction/SKILL.md) | Check gestures, native scrolling, and mobile viewport behavior. |
 | [rams-motion-performance](rams-motion-performance/SKILL.md) | Diagnose a slow response or dropped frames in the consuming application. |
 | [rams-learn-criteria](rams-learn-criteria/SKILL.md) | Turn a specific design correction into a scoped project rule. |
+
+## Research before implementation
+
+Use RAMS UI Research for material design decisions that need evidence from real interfaces. It turns a bounded benchmark into RAMS component and state choices, with an acceptance case. Use `rams-prototype` to settle uncertain alternatives, `rams-implement` to build an authorized direction, and `rams-design-evals` to check the same case afterward. Research does not authorize application edits.
+
+> Use RAMS UI Research to decide how to insert media into the editor. Compare real interactions, resolve the official components, and give me the case we can evaluate after implementation.
 
 ## Run a design evaluation
 

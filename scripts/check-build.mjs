@@ -37,7 +37,8 @@ const expectedSkills = [
   "skills/rams-motion-review/SKILL.md",
   "skills/rams-preview-stress-test/SKILL.md",
   "skills/rams-prototype/SKILL.md",
-  "skills/rams-touch-interaction/SKILL.md"
+  "skills/rams-touch-interaction/SKILL.md",
+  "skills/rams-ui-research/SKILL.md"
 ];
 const declaredSkills = Object.keys(sdk.files).filter(path => path.startsWith("skills/")).sort();
 assert.deepEqual(declaredSkills, expectedSkills.sort(), "The SDK lists the complete skill package");

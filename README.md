@@ -34,7 +34,11 @@ node public/rams-source/tools/discover.mjs --item tooltip
 
 The result directs a short, non-interactive explanation of an already named control to Tooltip, while a small panel containing editable settings belongs in Popover. The installer carries these contracts into `src/rams/usage`; read the canonical [Tooltip or Popover guidance](public/rams-source/docs/surfaces.md#tooltip-or-popover) and the selected component source before implementing it.
 
+The [mandatory interface quality requirements](public/rams-source/docs/interface-quality.md) establish ten practical criteria for every RAMS consumer. The core installer includes them and the CLI/MCP return them with composition rules.
+
 ## RAMS skills for coding agents
+
+Use [RAMS UI Research](public/rams-source/skills/rams-ui-research/SKILL.md) to investigate an interface decision before implementation. Compare real patterns, resolve the official RAMS composition, and hand off an observable acceptance case. Ask “Research how to insert images in our editor with RAMS and recommend one interaction with evidence.”
 
 Use [RAMS Design Evals](public/rams-source/skills/rams-design-evals/SKILL.md) to evaluate a flow against a brief or compare two implementations. Ask “Evaluate the checkout with RAMS Design Evals. Verify recovery after a failed submission and cite evidence for each finding.”
 

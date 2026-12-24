@@ -133,6 +133,8 @@ export default function InstallationGuide() {
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-3 text-sm">
             <a className="underline" href={catalogAsset("/rams-source/AGENTS.md")}>Agent instructions</a>
+            <a className="underline" href={catalogAsset("/rams-source/docs/interface-quality.md")}>Interface quality requirements</a>
+            <a className="underline" href={catalogAsset("/rams-source/skills/rams-ui-research/SKILL.md")}>UI Research</a>
             <a className="underline" href={catalogAsset("/rams-source/docs/install-prompt.md")}>Installation prompt</a>
             <a className="underline" href={catalogAsset("/llms.txt")}>Agent reference</a>
           </div>

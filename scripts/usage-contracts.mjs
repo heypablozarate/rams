@@ -103,6 +103,7 @@ export function compileUsageContracts(items, version, read) {
   const ownDecisions = decisionSources(JSON.parse(read(choicesPath)), items, read);
   const commonRule = sourceOf("AGENTS.md");
   const foundations = sourceOf("docs/foundations.md");
+  const interfaceQuality = sourceOf("docs/interface-quality.md");
   const referenced = new Map();
 
   function record(path, contract) {
@@ -117,7 +118,7 @@ export function compileUsageContracts(items, version, read) {
       schemaVersion: 1,
       version,
       ...contract,
-      sharedRules: [commonRule, foundations],
+      sharedRules: [commonRule, foundations, interfaceQuality],
     }) + "\n");
   }
 

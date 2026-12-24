@@ -18,7 +18,7 @@ if(hash(bytes)!==manifest.files['agent-index.json']?.sha256) throw Error("Agent 
 const index=JSON.parse(bytes);
 if(index.format!=="rams-agent-index" || index.schemaVersion!==1 || index.version!==manifest.version || index.manifestItemsHash!==hash(JSON.stringify(manifest.items))) throw Error("Agent index does not match this source manifest.");
 if((options.profile && !options.project) || (options.project && !options.profile)) throw Error("Use --project and --profile together; profiles are never inferred.");
-const sharedRules=["AGENTS.md","docs/foundations.md"];
+const sharedRules=["AGENTS.md","docs/foundations.md","docs/interface-quality.md"];
 const profile=options.profile ? projectProfile(root,options.project,options.profile) : {kind:"default",inferred:false,fontProfile:"Geist",rules:sharedRules,stylesheets:["styles.css"],optionalPalette:"palette.css"};
 const verify=file=>{if(hash(readFileSync(join(root,file)))!==manifest.files[file]?.sha256)throw Error("Selected source or guide hash differs: "+file);};
 for(const file of [...sharedRules,"docs/profiles.md"])verify(file);

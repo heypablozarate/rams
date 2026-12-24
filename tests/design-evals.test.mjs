@@ -38,6 +38,7 @@ test("skills install together and preserve an existing, locally edited skill", (
     "preview-stress-test",
     "prototype",
     "touch-interaction",
+    "ui-research",
   ];
   const last = join(destination, "rams-touch-interaction", "SKILL.md");
   mkdirSync(join(last, ".."), { recursive: true });
@@ -52,14 +53,15 @@ test("skills install together and preserve an existing, locally edited skill", (
   rmSync(last);
   const first = install();
   assert.equal(first.status, 0, first.stderr);
-  assert.match(first.stdout, /9 installed, 0 already present/);
+  assert.match(first.stdout, /10 installed, 0 already present/);
   const instructions = join(project, "AGENTS.md");
   const active = readFileSync(instructions, "utf8");
   assert.match(active, /rams-design-evals\/SKILL.md/);
+  assert.match(active, /rams-ui-research\/SKILL.md/);
   // Upgrade the exact previous block and preserve the surrounding project instructions.
   const legacy = active
     .split("\n")
-    .filter((line) => !line.includes("rams-design-evals"))
+    .filter((line) => !line.includes("rams-design-evals") && !line.includes("rams-ui-research"))
     .join("\n");
   writeFileSync(
     instructions,
@@ -68,7 +70,7 @@ test("skills install together and preserve an existing, locally edited skill", (
   rmSync(join(destination, "rams-design-evals"), { recursive: true });
   const upgrade = install();
   assert.equal(upgrade.status, 0, upgrade.stderr);
-  assert.match(upgrade.stdout, /1 installed, 8 already present/);
+  assert.match(upgrade.stdout, /1 installed, 9 already present/);
   assert.equal(
     readFileSync(instructions, "utf8"),
     "Local prefix\r\n" + active.replaceAll("\n", "\r\n") + "Local suffix",
@@ -91,6 +93,34 @@ test("skills install together and preserve an existing, locally edited skill", (
 
   const second = install();
   assert.equal(second.status, 0, second.stderr);
-  assert.match(second.stdout, /0 installed, 9 already present/);
+  assert.match(second.stdout, /0 installed, 10 already present/);
   assert.equal(existsSync(join(project, "src")), false);
+});
+
+test("RAMS UI Research upgrades the prior managed block and supplies a verifiable handoff", (context) => {
+  const project = mkdtempSync(join(tmpdir(), "rams-ui-research-test-"));
+  context.after(() => rmSync(project, { recursive: true }));
+  const instructions = join(project, "AGENTS.md");
+  const run = (...args) => spawnSync(process.execPath, [join(source, "skills/install.mjs"), "--target", project, ...args], { encoding: "utf8" });
+  const install = run();
+  assert.equal(install.status, 0, install.stderr);
+  const active = readFileSync(instructions, "utf8");
+  const old = active.split("\n").filter(line => !line.includes("rams-ui-research")).join("\n");
+  writeFileSync(instructions, "Project rules\n\n" + old);
+  const skill = join(project, ".agents/skills/rams-ui-research/SKILL.md");
+  rmSync(skill);
+  const upgrade = run();
+  assert.equal(upgrade.status, 0, upgrade.stderr);
+  assert.match(upgrade.stdout, /1 installed, 9 already present/);
+  assert.equal(readFileSync(instructions, "utf8"), "Project rules\n\n" + active);
+  const content = readFileSync(skill, "utf8");
+  assert.match(content, /^---\nname: rams-ui-research\n/);
+  for (const requirement of [/usage contract/, /semantic styles/, /observed interaction/, /image only/, /zero or one primary action/, /acceptance case/, /rams-design-evals/, /neither changes code/, /Emil Kowalski/]) assert.match(content, requirement);
+  assert.equal(existsSync(join(project, "src")), false);
+  const altered = active.replace("Research alone does not authorize application edits.", "Locally modified rule.");
+  writeFileSync(instructions, altered);
+  const conflict = run("--activate-only");
+  assert.equal(conflict.status, 1);
+  assert.match(conflict.stderr, /Managed RAMS instructions differ/);
+  assert.equal(readFileSync(instructions, "utf8"), altered);
 });

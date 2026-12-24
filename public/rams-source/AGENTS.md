@@ -15,6 +15,14 @@ application's purpose, language, data and content to compose the experience.
   selected local guides. Discovery and installer commands live in the source checkout
   or recorded private kit. Use that source to add missing items.
 
+## Mandatory interface quality
+
+Read [interface quality requirements](docs/interface-quality.md): ten mandatory
+criteria for visual restraint, copy, single-modal flows, badges, stable loading,
+row interaction and evidence-based decisions. Apply them before implementation
+and when reviewing the actual consuming interface. A mandatory failure blocks
+acceptance; distinguish unverified behavior and justified non-applicability.
+
 ## Choose and compose
 
 1. Identify the task, the data it changes and the signal that confirms the result.

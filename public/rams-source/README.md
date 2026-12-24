@@ -122,7 +122,13 @@ Paste the [installation prompt](docs/install-prompt.md) into an agent with files
 After installation, open a new chat in your application and ask to use RAMS.
 The installer adds the workflow to the project's active agent instructions.
 For an older installation or an application that only needs agent guidance,
-see [RAMS skills and activation](skills/README.md).
+see [RAMS skills and activation](skills/README.md). For unresolved interface decisions,
+[RAMS UI Research](skills/rams-ui-research/SKILL.md) connects real evidence to the component
+contracts and supplies an acceptance case for [RAMS Design Evals](skills/rams-design-evals/SKILL.md).
+
+## Interface quality
+
+The [ten mandatory interface quality requirements](docs/interface-quality.md) apply to new and changed RAMS views and are installed with core guidance. They cover restraint, clear labels, single-modal flows, badges, stable layout and skeletons, actionable rows, and decisions grounded in real interfaces. Design Evals uses these requirements alongside component contracts.
 
 ## Foundations
 
