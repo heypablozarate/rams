@@ -59,7 +59,3 @@ For a comparison, supply the same brief and starting data for both builds:
 > Compare A and B with RAMS Design Evals. Identify regressions, explain the tradeoffs and give me a retest for each blocking issue.
 
 The skill uses the current agent and available browser or project tooling. It needs no dedicated server or API key. Screenshots support visual judgments only. An overall pass rate cannot override a broken task. Run the full skills installer to add the skill to older installations. The activation-only option updates instructions without copying skills.
-
-The separation of browser measurements and design judgment is inspired by [Doop Design Evals](https://github.com/doop-design/design-evals).
-
-RAMS adaptations draw on [Emil Kowalski's skills](https://github.com/emilkowalski/skills), [Jakub Krehel's interface review](https://github.com/jakubkrehel/skills), and [Impeccable](https://github.com/pbakaus/impeccable). Use the components, tokens, and design authority of the application you are working in.
