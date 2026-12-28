@@ -37,31 +37,3 @@ Lead with the recommended RAMS composition (or the specific unresolved choice) a
 Produce a compact acceptance case for the next stage: case ID, user goal, route, starting data, state/action, expected observable result, independent evidence of completion, failure/recovery, conditions (viewport, theme, input, text size and motion when relevant), and explicit rejection criteria. Distinguish required checks from design hypotheses. For example, when comparing an export settings control with Tooltip, resolve `tooltip` and `popover` against their canonical surface guidance. If configuration must remain interactive and editable before export, recommend the documented Popover composition; acceptance includes keyboard access, correct focus return and unchanged export settings on cancellation. This is an illustrative decision, not a researched result.
 
 Research itself neither changes code nor grants permission to install dependencies or publish. When alternatives need a controlled comparison, use `rams-prototype`. If implementation is authorized, pass the brief to `rams-implement`; preserve actual source, data and working flows. Use `rams-design-evals` afterward with the same case and conditions to verify the result, including provenance and token response if applicable. Without the relevant tools, hand off the unverified checks rather than declaring a pass. Keep a validated new decision scoped through `rams-learn-criteria` only when requested or appropriate to the active project's rules.
-
-## Inspiration
-
-The evidence-based benchmarking approach draws on [Emil Kowalski's UI Research](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/ui-research/SKILL.md). This RAMS skill adds the design system's component contracts, semantic foundations, composition decisions and acceptance-case handoff. See the [upstream license](https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/LICENSE).
-
-### Upstream MIT notice
-
-MIT License
-
-Copyright (c) 2026 Emil Kowalski
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
