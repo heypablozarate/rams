@@ -3,6 +3,7 @@ import {resolve,dirname,join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
 import {projectProfile} from "./project-profile.mjs";
+import {readPortableSource} from "./source-notices.mjs";
 
 const options={},args=process.argv.slice(2);
 for(let i=0;i<args.length;i++) {
@@ -20,7 +21,7 @@ if(index.format!=="rams-agent-index" || index.schemaVersion!==1 || index.version
 if((options.profile && !options.project) || (options.project && !options.profile)) throw Error("Use --project and --profile together; profiles are never inferred.");
 const sharedRules=["AGENTS.md","docs/foundations.md","docs/interface-quality.md"];
 const profile=options.profile ? projectProfile(root,options.project,options.profile) : {kind:"default",inferred:false,fontProfile:"Geist",rules:sharedRules,stylesheets:["styles.css"],optionalPalette:"palette.css"};
-const verify=file=>{if(hash(readFileSync(join(root,file)))!==manifest.files[file]?.sha256)throw Error("Selected source or guide hash differs: "+file);};
+const verify=file=>{if(hash(readPortableSource(root,file))!==manifest.files[file]?.sha256)throw Error("Selected source or guide hash differs: "+file);};
 for(const file of [...sharedRules,"docs/profiles.md"])verify(file);
 const choicesPath = "component-choices.json";
 verify(choicesPath);

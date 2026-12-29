@@ -17,6 +17,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/sdk-documentation.test.mjs
       - run: npm run build
       - name: Prepare Chromium for example verification
         run: node node_modules/playwright-core/cli.js install --with-deps chromium

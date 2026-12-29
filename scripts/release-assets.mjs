@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { refreshSdkDocumentation } from "./refresh-sdk-documentation.mjs";
 import { catalogFamilyAliases } from "../src/catalog/catalog-routes.ts";
 import {
   constants,
@@ -563,6 +564,7 @@ function renderViewerCatalog(catalog, structured, version) {
 }
 
 const json = (file) => JSON.parse(readFileSync(join(projectRoot, file), "utf8"));
+refreshSdkDocumentation(join(projectRoot, "public/rams-source"));
 const sourceManifest = json("public/rams-source/rams.json");
 const variants = json("src/catalog/catalog-data.json");
 const { version } = json("package.json");

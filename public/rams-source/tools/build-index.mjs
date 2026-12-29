@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,lstatSync,realpathSync} from "node:fs";
 import {join,resolve,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
+import {materializeSourceNotices} from "./source-notices.mjs";
 
 export function compileAgentIndex(items, version, readSource) {
   const entries=[];
@@ -61,6 +62,7 @@ if(process.argv[1] && realpathSync(resolve(process.argv[1]))===fileURLToPath(imp
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),".."));
   const manifestPath=join(root,'rams.json'),manifest=JSON.parse(readFileSync(manifestPath,'utf8'));
   if(manifest.format!=="rams-source-manifest" || manifest.schemaVersion!==1) throw Error("Unsupported source manifest");
+  materializeSourceNotices(root);
   for(const file of Object.keys(manifest.files)) {
     if(file!==".gitignore" && file!==".codex/config.toml" && (file.startsWith("/") || file.includes("\\") || file.split("/").some(part=>!part || part.startsWith(".")))) throw Error("Unsafe manifest path: "+file);
     let current=root;

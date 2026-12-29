@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { planAgentEntry } from "../tools/agent-entry.mjs";
+import { readPortableSource } from "../tools/source-notices.mjs";
 
 const usage = "From the source package: node skills/install.mjs --target <project-directory> [--activate-only]";
 const source = fileURLToPath(new URL("../", import.meta.url));
@@ -56,6 +57,21 @@ function install(target, activateOnly) {
   }
   if (!plan.length) throw new Error("No RAMS skills in the source manifest.");
 
+  // Keep the upstream MIT notice with an installed adapted skill, without
+  // requiring it to appear in the skill's instructional Markdown.
+  const noticePath = "licenses/EMIL-UI-RESEARCH-LICENSE.txt";
+  const research = plan.find(row => row.folder === join(destination, "rams-ui-research"));
+  let notice;
+  if (research) {
+    const entry = manifest.files[noticePath];
+    const bytes = readPortableSource(source, noticePath);
+    if (!entry || bytes.length !== entry.bytes || createHash("sha256").update(bytes).digest("hex") !== entry.sha256) {
+      throw Error("Source notice hash mismatch: " + noticePath);
+    }
+    const output = join(research.folder, "LICENSE.txt");
+    notice = {folder:research.folder, output, bytes, keep:existingSkill(output,bytes)};
+  }
+
   let installed = 0;
   for (const { folder, output, bytes, keep } of plan) {
     if (keep) continue;
@@ -66,6 +82,11 @@ function install(target, activateOnly) {
     } catch (error) {
       if (error.code !== "EEXIST" || !existingSkill(output, bytes)) throw error;
     }
+  }
+  if (notice && !notice.keep) {
+    mkdirSync(notice.folder, {recursive:true});
+    try { writeFileSync(notice.output, notice.bytes, {flag:"wx"}); }
+    catch (error) { if (error.code !== "EEXIST" || !existingSkill(notice.output,notice.bytes)) throw error; }
   }
   agentEntry.apply();
   console.log(`RAMS skills: ${installed} installed, ${plan.length - installed} already present in ${destination}`);

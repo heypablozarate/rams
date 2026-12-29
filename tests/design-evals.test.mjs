@@ -115,7 +115,10 @@ test("RAMS UI Research upgrades the prior managed block and supplies a verifiabl
   assert.equal(readFileSync(instructions, "utf8"), "Project rules\n\n" + active);
   const content = readFileSync(skill, "utf8");
   assert.match(content, /^---\nname: rams-ui-research\n/);
-  for (const requirement of [/usage contract/, /semantic styles/, /observed interaction/, /image only/, /zero or one primary action/, /acceptance case/, /rams-design-evals/, /neither changes code/, /Emil Kowalski/]) assert.match(content, requirement);
+  for (const requirement of [/usage contract/, /semantic styles/, /observed interaction/, /image only/, /zero or one primary action/, /acceptance case/, /rams-design-evals/, /neither changes code/]) assert.match(content, requirement);
+  const notice = readFileSync(join(skill, "..", "LICENSE.txt"));
+  assert.match(notice.toString("utf8"), /Copyright \(c\) 2026 Emil Kowalski/);
+  assert.deepEqual(notice, readFileSync(join(source, "licenses/EMIL-UI-RESEARCH-LICENSE.txt")));
   assert.equal(existsSync(join(project, "src")), false);
   const altered = active.replace("Research alone does not authorize application edits.", "Locally modified rule.");
   writeFileSync(instructions, altered);

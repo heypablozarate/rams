@@ -3,6 +3,7 @@ import { resolve, dirname, relative, sep, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { planAgentEntry } from './agent-entry.mjs';
+import { readPortableSource } from './source-notices.mjs';
 
 const args=process.argv.slice(2),options={};
 for(let i=0;i<args.length;i++){
@@ -42,7 +43,7 @@ if(existsSync(receiptPath)) {
 }
 for(const file of [...files].sort()){
  const entry=manifest.files[file];if(!entry)throw new Error(`Missing file metadata: ${file}`);
- const from=safe(source,file),to=safe(app,'src/rams/'+file),bytes=readFileSync(from);
+ const from=safe(source,file),to=safe(app,'src/rams/'+file),bytes=readPortableSource(source,file);
  if(digest(bytes)!==entry.sha256)throw new Error(`Source hash mismatch: ${file}`);
  if(existsSync(to)&&digest(readFileSync(to))!==entry.sha256)throw new Error(`Existing file differs: ${to}. Keep your changes and resolve the conflict before installing.`);
  plan.push({file,from,to,copy:!existsSync(to),bytes});
