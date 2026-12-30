@@ -1111,9 +1111,9 @@
   "tag-input": {
     "props": [
       [
-        "label",
+        "label?",
         "string",
-        ""
+        "Use the built-in label or provide an external label with id or an accessible name."
       ],
       [
         "value?",
@@ -1131,9 +1131,79 @@
         ""
       ],
       [
+        "inputValue?",
+        "string",
+        "Pending text, separate from the committed values."
+      ],
+      [
+        "onInputValueChange?",
+        "(value: string) => void",
+        "Update the controlled draft as the user types or commits it."
+      ],
+      [
+        "splitOnPaste?",
+        "boolean",
+        "Commit comma or line separated values together, including any pending text."
+      ],
+      [
+        "commitOnBlur?",
+        "boolean",
+        "Commit the draft when focus leaves the field."
+      ],
+      [
+        "backspaceBehavior?",
+        "\"select\" | \"remove\"",
+        "Select or remove the last tag on Backspace in an empty input."
+      ],
+      [
+        "name?",
+        "string",
+        "Name of the text input. Use the committed array for submission."
+      ],
+      [
+        "required?",
+        "boolean",
+        "Require input when there are no committed tags."
+      ],
+      [
+        "readOnly?",
+        "boolean",
+        "Display values without editing or removal."
+      ],
+      [
+        "disabled?",
+        "boolean",
+        "Disable input and tag removal."
+      ],
+      [
+        "aria-label?",
+        "string",
+        "Accessible name when there is no visible label."
+      ],
+      [
+        "aria-labelledby?",
+        "string",
+        "IDs of the naming elements."
+      ],
+      [
+        "aria-describedby?",
+        "string",
+        "Help and validation message IDs."
+      ],
+      [
+        "aria-invalid?",
+        "AriaAttributes[\"aria-invalid\"]",
+        "Validation state of the input."
+      ],
+      [
         "placeholder?",
         "string",
         ""
+      ],
+      [
+        "placeholderWhenPopulated?",
+        "string",
+        "Optional prompt when tags are present and the draft is empty."
       ],
       [
         "description?",
@@ -1148,7 +1218,11 @@
     ],
     "defaults": {
       "defaultValue": "[]",
-      "placeholder": "\"Add a tag\""
+      "placeholder": "\"Add a tag\"",
+      "splitOnPaste": "false",
+      "commitOnBlur": "true",
+      "backspaceBehavior": "\"select\"",
+      "placeholderWhenPopulated": "\"\""
     },
     "exports": [
       "TagInput"
@@ -6753,6 +6827,11 @@
         "Initial content as Markdown, used when no HTML value is given."
       ],
       [
+        "listPaste?",
+        "\"inline\" | \"split\"",
+        "Choose whether pasted paragraphs stay in one list item or create sibling items."
+      ],
+      [
         "onValueChange?",
         "(value: string, details: RichTextValue) => void",
         ""
@@ -6802,7 +6881,8 @@
       "placeholder": "\"Start writing\"",
       "blockHint": "\"Type / for blocks\"",
       "readOnly": "false",
-      "autoFocus": "false"
+      "autoFocus": "false",
+      "listPaste": "\"inline\""
     },
     "exports": [
       "normalizeUrl",

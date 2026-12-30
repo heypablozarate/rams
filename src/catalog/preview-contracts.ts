@@ -1952,13 +1952,13 @@ const contracts: Record<string, PreviewContract> = {
   },
   "motion-tag-input": {
     "demonstrates": [
-      "Create and remove tags as a list of values."
+      "Paste keywords together and remove individual tags to filter the index."
     ],
     "limits": [
       "The control captures or displays values; the app determines business rules, storage, and remote validation."
     ],
     "checks": [
-      "Edit the sample value, clear it where applicable, and check the label, help text, and visible state."
+      "Paste river, line together. Confirm that each appears once, then remove a tag and check the results."
     ]
   },
   "motion-file-dropzone": {
@@ -2657,13 +2657,13 @@ const contracts: Record<string, PreviewContract> = {
   },
   "motion-rich-text-editor": {
     "demonstrates": [
-      "Edit content with blocks and formatting while retaining an exportable representation."
+      "Paste multiple paragraphs into a bullet and inspect the resulting list and Markdown."
     ],
     "limits": [
       "Editing and messages stay in sample state; synchronization, moderation, and persistence belong to the app."
     ],
     "checks": [
-      "Edit the content and confirm or cancel when available; check the local result and text representation."
+      "Paste two paragraphs into a bullet. Check both items, undo once, then redo and inspect the Markdown."
     ]
   },
   "motion-billing-toggle": {

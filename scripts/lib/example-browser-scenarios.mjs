@@ -334,6 +334,46 @@ async function progressChecklist({ root }) {
   await expect(progress).toHaveJSProperty("value", (2 / 3) * 100);
 }
 
+async function pasteLines(target, text) {
+  await target.evaluate((element, lines) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", lines);
+    element.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }));
+  }, text);
+}
+
+async function archiveTags({ root }) {
+  const input = root.getByLabel("Archive filters", { exact: true });
+  await input.focus();
+  await pasteLines(input, "River, line\r\nline");
+  await expect(root.getByRole("button", { name: /^Remove river$/i })).toHaveCount(1);
+  const remove = root.getByRole("button", { name: "Remove line", exact: true });
+  await expect(remove).toHaveCount(1);
+  await expect(input).toHaveValue("");
+  await expect(input).toBeFocused();
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+  await expect(input).toBeFocused();
+}
+
+async function proofListPaste({ root }) {
+  const editor = root.getByLabel("Edit the Edition 18 proof notes", { exact: true });
+  const items = editor.locator("li");
+  await expect(items).toHaveCount(2);
+  const before = await items.allTextContents();
+  await editor.focus();
+  await items.first().evaluate((item) => {
+    const selection = window.getSelection();
+    selection.selectAllChildren(item);
+  });
+  await pasteLines(editor, "First check\n\nSecond check");
+  await expect(items).toHaveText(["First check", "Second check", before[1]]);
+  await editor.press("Control+z");
+  await expect(items).toHaveText(before);
+  await editor.press("Control+Shift+z");
+  await expect(items).toHaveText(["First check", "Second check", before[1]]);
+}
+
 async function indexSearch({ root }) {
   const search = root.getByRole("searchbox", {
     name: "Search the print index",
@@ -541,6 +581,8 @@ export const exampleScenarios = {
   "motion-pagination": proofPagination,
   "baseline-progress-demo": progressChecklist,
   "motion-search-field": indexSearch,
+  "motion-tag-input": archiveTags,
+  "motion-rich-text-editor": proofListPaste,
   "baseline-sidebar-demo": archiveSidebar,
   "baseline-sidebar-controlled": archiveSidebar,
   "motion-plan-comparison": planComparison,
