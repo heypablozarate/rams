@@ -334,8 +334,9 @@ export function MotionArchiveTagInputDemo() {
         label="Archive filters"
         value={tags}
         onValueChange={setTags}
+        splitOnPaste
         placeholder="Add a keyword"
-        description="Enter or comma adds a filter. Every tag must match."
+        description="Press Enter or paste a list of keywords. All filters must match."
       />
       <output style={note}>
         {matches.length} {matches.length === 1 ? "edition" : "editions"} ·{" "}

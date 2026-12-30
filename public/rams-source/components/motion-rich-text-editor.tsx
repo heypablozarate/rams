@@ -11,6 +11,7 @@ import type { Transition, Variants } from "motion/react";
 import { ArrowLeft, Bold, Check, Code, Heading1, Heading2, Heading3, Italic, Link, List, ListOrdered, Minus, Pilcrow, Quote, SquareCode, Strikethrough, Unlink } from "lucide-react";
 import { motionTokens } from "./motion-tokens";
 import { richTextEditorGeometry as geometry } from "./rich-text-editor-geometry";
+import { planListPaste } from "./rich-text-list-paste";
 import styles from "./motion-rich-text-editor.module.css";
 
 /* ------------------------------------------------------------------------------------------------
@@ -185,6 +186,10 @@ const BLOCK_TAGS = new Set(["P", "H1", "H2", "H3", "LI", "PRE", "BLOCKQUOTE", "D
 
 /** Keeps only the tags the editor understands and drops every attribute except safe link targets. Bold and italic spans from other editors become marks. */
 export function sanitizeHtml(html: string) {
+  return sanitizeBlocks(html, false).innerHTML;
+}
+
+function sanitizeBlocks(html: string, preserveRows: boolean) {
   const source = new DOMParser().parseFromString(html, "text/html").body;
   const out = document.createElement("div");
   const convert = (from: Node, into: Node) => {
@@ -195,6 +200,7 @@ export function sanitizeHtml(html: string) {
       if (DROP.has(element.nodeName)) return;
       const style = element.getAttribute("style") ?? "";
       let tag = INLINE_MAP[element.nodeName] ?? BLOCK_MAP[element.nodeName];
+      if (preserveRows && element.nodeName === "DIV") tag = "div";
       if (element.nodeName === "B" && /font-weight:\s*(normal|[1-4]00)/.test(style)) tag = "";
       if (element.nodeName === "SPAN") tag = /font-weight:\s*(bold|[6-9]00)/.test(style) ? "strong" : /font-style:\s*italic/.test(style) ? "em" : /line-through/.test(style) ? "s" : "";
       if (!tag) { convert(element, into); return; }
@@ -220,12 +226,12 @@ export function sanitizeHtml(html: string) {
     if (!run) { run = document.createElement("p"); fixed.appendChild(run); }
     run.appendChild(node);
   });
-  fixed.querySelectorAll("li > p").forEach(paragraph => replaceNode(paragraph, ...Array.from(paragraph.childNodes)));
+  if (!preserveRows) fixed.querySelectorAll("li > p").forEach(paragraph => replaceNode(paragraph, ...Array.from(paragraph.childNodes)));
   // The editor keeps typed whitespace, so formatting whitespace between blocks and list items has to go.
   [fixed, ...Array.from(fixed.querySelectorAll("ul, ol, blockquote, li"))].forEach(parent => Array.from(parent.childNodes).forEach(node => {
     if (isText(node) && !node.data.trim() && (parent === fixed || parent.nodeName === "UL" || parent.nodeName === "OL" || (node.previousSibling && BLOCK_TAGS.has(node.previousSibling.nodeName)) || (node.nextSibling && BLOCK_TAGS.has(node.nextSibling.nodeName)))) node.remove();
   }));
-  return fixed.innerHTML;
+  return fixed;
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -349,6 +355,76 @@ function blockAt(root: HTMLElement, node: Node | null): HTMLElement | null {
 }
 
 const visibleText = (element: Node) => (element.textContent ?? "").replace(ZWSP, "");
+
+/** Walk only sanitized nodes. Reopen inline marks after a line break, even
+ * when a clipboard producer wraps several paragraphs in one styled span. */
+function clipboardRows(html: string, text: string): Node[][] {
+  const rows: Node[][] = [];
+  if (html) {
+    const root = sanitizeBlocks(html, true);
+    let row = document.createDocumentFragment();
+    const marks: HTMLElement[] = [];
+    const wrappers: Node[] = [];
+    const flush = () => {
+      if (visibleText(row).trim()) rows.push(Array.from(row.childNodes));
+      row = document.createDocumentFragment();
+      wrappers.length = 0;
+    };
+    const visit = (node: Node) => {
+      if (isText(node)) {
+        for (let i = wrappers.length; i < marks.length; i++) {
+          wrappers.push((wrappers[i - 1] ?? row).appendChild(marks[i]!.cloneNode()));
+        }
+        (wrappers.at(-1) ?? row).appendChild(node.cloneNode());
+      } else if (isElement(node)) {
+        if (BLOCK_TAGS.has(node.nodeName) || node.nodeName === "BR") {
+          flush();
+          if (node.nodeName === "PRE") {
+            for (const line of visibleText(node).split(/\r\n?|\n/)) {
+              const code = document.createElement("code");
+              code.textContent = line;
+              rows.push([code]);
+            }
+          } else node.childNodes.forEach(visit);
+          flush();
+        } else {
+          marks.push(node);
+          node.childNodes.forEach(visit);
+          marks.pop();
+          if (wrappers.length > marks.length) wrappers.pop();
+        }
+      }
+    };
+    root.childNodes.forEach(visit);
+    flush();
+    if (rows.length) return rows;
+  }
+  // A plain clipboard has one item per physical line. Parsing the whole
+  // string as Markdown would join adjacent lines into a single paragraph.
+  const paragraphs = text.split(/\r\n?|\n/).map(line => {
+    const item = line.replace(/^\s*(?:[-*+•]|\d+[.)])\s+(?=\S)/, "");
+    return "<p>" + inlineMarkdown(item) + "</p>";
+  });
+  return Array.from(sanitizeBlocks(paragraphs.join(""), true).children, p => Array.from(p.childNodes));
+}
+
+function planItemPaste(item: HTMLElement, range: Range, html: string, text: string) {
+  const before = range.cloneRange();
+  before.setStart(item, 0);
+  before.setEnd(range.startContainer, range.startOffset);
+  const after = range.cloneRange();
+  after.setStart(range.endContainer, range.endOffset);
+  after.setEnd(item, item.childNodes.length);
+  const placeholder = !visibleText(item) && item.querySelectorAll("br").length === 1 && !item.querySelector("ul, ol");
+  const side = (part: Range) => placeholder ? [] : Array.from(part.cloneContents().childNodes)
+    .filter(node => visibleText(node) || isElement(node) && (node.nodeName === "BR" || node.matches("ol, ul") || node.querySelector("br, ul, ol")));
+  return planListPaste<Node[]>(clipboardRows(html, text), {
+    prefix: side(before), suffix: side(after),
+    text: nodes => nodes.map(visibleText).join(""),
+    append: (left, right) => left.concat(right),
+    size: nodes => nodes.length,
+  });
+}
 
 function ensureFilled(element: HTMLElement) {
   if (element.nodeName === "HR") return;
@@ -577,6 +653,8 @@ export interface RichTextEditorProps {
   defaultValue?: string;
   /** Initial content as Markdown, used when no HTML value is given. */
   defaultMarkdown?: string;
+  /** In a list item, turn nonempty pasted paragraphs or lines into sibling items. */
+  listPaste?: "inline" | "split";
   onValueChange?: (value: string, details: RichTextValue) => void;
   /** Reports whether undo and redo are available, for your own toolbar. */
   onHistoryChange?: (state: { canUndo: boolean; canRedo: boolean }) => void;
@@ -595,7 +673,15 @@ type SlashItem = { type: BlockType; label: string; hint: string; keywords: strin
 type Slash = { node: Text; offset: number; query: string; x: number; y: number; above: boolean; max: number };
 type Snapshot = { html: string; selection: Offsets | null; kind: "type" | "command"; at: number };
 
-const icon = { size: "var(--rams-detail-motion-button-glyph-size)", strokeWidth: "var(--rams-detail-motion-button-glyph-stroke)", "aria-hidden": true } as const;
+// WebKit expects lengths in the SVG attributes. Resolve token values as CSS.
+const icon = {
+  style: {
+    width: "var(--rams-detail-motion-button-glyph-size)",
+    height: "var(--rams-detail-motion-button-glyph-size)",
+    strokeWidth: "var(--rams-detail-motion-button-glyph-stroke)",
+  },
+  "aria-hidden": true,
+} as const;
 const SLASH_ITEMS: SlashItem[] = [
   { type: "p", label: "Text", hint: "", keywords: "paragraph plain body", icon: <Pilcrow {...icon} /> },
   { type: "h1", label: "Heading 1", hint: "#", keywords: "title h1 large", icon: <Heading1 {...icon} /> },
@@ -663,13 +749,14 @@ function ToolButton({ label, pressed, shortcut, onPress, children }: { label: st
  */
 export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(function RichTextEditor({
   value, defaultValue, defaultMarkdown, onValueChange: onChange, onHistoryChange, placeholder = "Start writing", blockHint = "Type / for blocks",
-  readOnly = false, autoFocus = false, "aria-label": ariaLabel = "Editor", className, style,
+  readOnly = false, listPaste = "inline", autoFocus = false, "aria-label": ariaLabel = "Editor", className, style,
 }, ref) {
   const reduced = !!useReducedMotion();
   const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
+  const composing = useRef(false);
   const dragging = useRef(false);
   const lastInput = useRef("");
   const lastEmitted = useRef<string | null>(null);
@@ -1293,12 +1380,37 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
     if (readOnly) return;
     event.preventDefault();
     const editor = editorRef.current!;
+    const selection = window.getSelection();
+    if (!selection?.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    if (!editor.contains(range.startContainer) || !editor.contains(range.endContainer)) return;
     const html = event.clipboardData.getData("text/html");
     const text = event.clipboardData.getData("text/plain");
+    const item = listPaste === "split" ? blockAt(editor, range.startContainer) : null;
+    if (item?.nodeName === "LI" && item.parentElement?.matches("ul, ol") && blockAt(editor, range.endContainer) === item) {
+      if (composing.current || (!html && !text.replace(ZWSP, "").trim())) return;
+      if (html || /[\r\n]/.test(text)) {
+        const plan = planItemPaste(item, range, html, text);
+        if (!plan.length) return;
+        record("command"); // Save the pre-paste selection for a single undo.
+        run(() => {
+          let current = item;
+          for (const { first, content, caret } of plan) {
+            if (!first) {
+              const next = document.createElement("li");
+              insertAfter(current, next);
+              current = next;
+            }
+            const replacement = document.createDocumentFragment();
+            for (const node of content) replacement.appendChild(node);
+            current.replaceChildren(replacement);
+            if (caret !== null) placeCaret(current, caret);
+          }
+        });
+        return;
+      }
+    }
     run(() => {
-      const selection = window.getSelection();
-      if (!selection?.rangeCount) return;
-      const range = selection.getRangeAt(0);
       range.deleteContents();
       const block = blockAt(editor, range.startContainer);
       const markdownish = /(^|\n)\s*(#{1,3}\s|[-*+]\s|\d+[.)]\s|>|```)|\*\*|`[^`]+`|\[[^\]]+\]\(/.test(text);
@@ -1532,7 +1644,8 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       onPaste={onPaste}
       onDrop={event => event.preventDefault()}
       onPointerDown={() => { dragging.current = true; }}
-      onCompositionEnd={() => { record("type", true); emit(); }}
+      onCompositionStart={() => { composing.current = true; }}
+      onCompositionEnd={() => { composing.current = false; record("type", true); emit(); }}
     />
     <span className={styles.srOnly} aria-live="polite">{announce}</span>
 
@@ -1582,7 +1695,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
                 spellCheck={false}
               />
               {formats.link && <OwnButton variant="ghost" type="button" className={styles.tool} aria-label="Remove link" onClick={() => applyLink(true)}><Unlink {...icon} /></OwnButton>}
-              <OwnButton variant="ghost" type="submit" className={styles.apply} aria-label="Apply link" data-ready={!!linkDraft.trim() || undefined}><Check size="var(--rams-detail-motion-button-glyph-size)" strokeWidth="var(--rams-detail-rich-editor-confirm-glyph-stroke)" aria-hidden="true" /></OwnButton>
+              <OwnButton variant="ghost" type="submit" className={styles.apply} aria-label="Apply link" data-ready={!!linkDraft.trim() || undefined}><Check style={{ ...icon.style, strokeWidth: "var(--rams-detail-rich-editor-confirm-glyph-stroke)" }} aria-hidden="true" /></OwnButton>
             </form>
           </Face>}
         </AnimatePresence>

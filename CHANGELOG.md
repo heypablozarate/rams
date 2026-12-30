@@ -1,5 +1,10 @@
 # Changelog
 
+## Authoring controls
+
+- Tag Input can commit several pasted values together, keep a controlled draft and remove a tag with one Backspace. It respects composition and retains two-step removal by default.
+- Rich Text Editor accepts separate pasted list items with inline formatting and one-step undo. The same placement helper is available to custom document models.
+
 ## RAMS UI Research
 
 - Research interface decisions with verifiable evidence and actual RAMS contracts.

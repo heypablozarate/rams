@@ -2,7 +2,7 @@
   "format": "rams-agent-index",
   "schemaVersion": 1,
   "version": "0.2.0",
-  "manifestItemsHash": "ab0c10c2ba70d2d37f552f6efeb47ecdbb82e8dfbeba2b7dbe3db9ca6abc1d06",
+  "manifestItemsHash": "f480fb3ea218768595f54d27f254718c199cf2110eac08fbf96c86022fe9002f",
   "entry": "llms.txt",
   "rules": "AGENTS.md",
   "foundations": "docs/foundations.md",
@@ -6265,23 +6265,23 @@
       "declarations": [
         {
           "name": "BlockType",
-          "line": 20,
+          "line": 21,
           "declaration": "export type BlockType = \"p\" | \"h1\" | \"h2\" | \"h3\" | \"ul\" | \"ol\" | \"blockquote\" | \"pre\" | \"hr\";"
         },
         {
           "name": "RichTextValue",
-          "line": 554,
+          "line": 630,
           "declaration": "export interface RichTextValue {\n  html: string;\n  markdown: string;\n  text: string;\n  empty: boolean;\n}"
         },
         {
           "name": "RichTextEditorHandle",
-          "line": 561,
+          "line": 637,
           "declaration": "export interface RichTextEditorHandle {\n  focus: () => void;\n  getHTML: () => string;\n  getMarkdown: () => string;\n  getText: () => string;\n  setHTML: (html: string) => void;\n  setMarkdown: (markdown: string) => void;\n  clear: () => void;\n  undo: () => void;\n  redo: () => void;\n  element: HTMLDivElement | null;\n}"
         },
         {
           "name": "RichTextEditorProps",
-          "line": 574,
-          "declaration": "export interface RichTextEditorProps {\n  /** Controlled HTML. The editor only rewrites its content when this differs from what it last emitted. */\n  value?: string;\n  defaultValue?: string;\n  /** Initial content as Markdown, used when no HTML value is given. */\n  defaultMarkdown?: string;\n  onValueChange?: (value: string, details: RichTextValue) => void;\n  /** Reports whether undo and redo are available, for your own toolbar. */\n  onHistoryChange?: (state: { canUndo: boolean; canRedo: boolean }) => void;\n  placeholder?: string;\n  /** The hint on an empty line while typing. */\n  blockHint?: string;\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  \"aria-label\"?: string;\n  className?: string;\n  style?: CSSProperties;\n}"
+          "line": 650,
+          "declaration": "export interface RichTextEditorProps {\n  /** Controlled HTML. The editor only rewrites its content when this differs from what it last emitted. */\n  value?: string;\n  defaultValue?: string;\n  /** Initial content as Markdown, used when no HTML value is given. */\n  defaultMarkdown?: string;\n  /** In a list item, turn nonempty pasted paragraphs or lines into sibling items. */\n  listPaste?: \"inline\" | \"split\";\n  onValueChange?: (value: string, details: RichTextValue) => void;\n  /** Reports whether undo and redo are available, for your own toolbar. */\n  onHistoryChange?: (state: { canUndo: boolean; canRedo: boolean }) => void;\n  placeholder?: string;\n  /** The hint on an empty line while typing. */\n  blockHint?: string;\n  readOnly?: boolean;\n  autoFocus?: boolean;\n  \"aria-label\"?: string;\n  className?: string;\n  style?: CSSProperties;\n}"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",
@@ -6297,6 +6297,7 @@
         "components/use-motion-preference.ts",
         "components/motion-tokens.ts",
         "components/rich-text-editor-geometry.ts",
+        "components/rich-text-list-paste.ts",
         "components/motion-rich-text-editor.module.css"
       ]
     },
@@ -8682,7 +8683,7 @@
         {
           "name": "TagInputProps",
           "line": 34,
-          "declaration": "export interface TagInputProps {\n  label: string;\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n  placeholder?: string;\n  description?: string;\n  id?: string;\n}"
+          "declaration": "export interface TagInputProps {\n  /** Provide a label here, an associated external label and id, or an ARIA name. */\n  label?: string;\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n  /** Control the pending text separately from committed tags. */\n  inputValue?: string;\n  onInputValueChange?: (value: string) => void;\n  /** Split comma- or line-separated text on paste and draft confirmation, in a single edit. */\n  splitOnPaste?: boolean;\n  commitOnBlur?: boolean;\n  backspaceBehavior?: \"select\" | \"remove\";\n  name?: string;\n  required?: boolean;\n  readOnly?: boolean;\n  disabled?: boolean;\n  \"aria-label\"?: string;\n  \"aria-labelledby\"?: string;\n  \"aria-describedby\"?: string;\n  \"aria-invalid\"?: AriaAttributes[\"aria-invalid\"];\n  placeholder?: string;\n  /** A short hint in the empty text input alongside committed tags. */\n  placeholderWhenPopulated?: string;\n  description?: string;\n  id?: string;\n}"
         }
       ],
       "apiScope": "Explicit local value/type declarations; inspect source for inherited, inferred and re-exported props.",

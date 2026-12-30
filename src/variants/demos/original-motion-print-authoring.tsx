@@ -157,6 +157,7 @@ export function PrintProofRichTextEditorDemo() {
       <RichTextEditor
         aria-label="Edit the Edition 18 proof notes"
         defaultMarkdown={proofNoteMarkdown}
+        listPaste="split"
         placeholder="Write proof notes…"
         blockHint="Type / for a block"
         onValueChange={(_html, details) => setOutput(details)}
@@ -165,7 +166,7 @@ export function PrintProofRichTextEditorDemo() {
       <p role="status" style={noteStyle}>
         {output
           ? `${output.text.length} characters in the current local draft · undo ${history.canUndo ? "available" : "unavailable"} · redo ${history.canRedo ? "available" : "unavailable"}.`
-          : "Edit the sample note to report its current text and history state."}
+          : "Paste several lines into a bullet to create separate items."}
       </p>
       {output && (
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--rams-detail-preview-authoring-result-gap)" }}>
